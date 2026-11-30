@@ -159,3 +159,7 @@ broken without a rebuild.
 - Drag threshold is 6px before `hasMoved` is set; `hasMoved` reset deferred with `requestAnimationFrame`
 - Navigation blocked via `click` listener on the inner `<a>` (not the card div) when `hasMoved` is true
 - Both `pointerup` and `pointercancel` call the shared `endDrag` function
+
+## Bookshelf (`/bookshelf`)
+
+Virtual-library style: books render as 3D spines on shelves (Currently reading / Read / To read), click a spine for the detail view (deep-linkable via `#slug`). Data is `assets/data/library.json` (only `medium: "Book"` entries); add a `cover` path (`/assets/books/*.jpg`, editable in Pages CMS) to give a spine its cover strip + colour. Shared renderer: `assets/spines.js` + `assets/spines.css`; page logic in `assets/bookshelf.js`. The homepage `/bookshelf` box shows a zoomed-down copy of the shelf via `assets/home-shelf.js`.

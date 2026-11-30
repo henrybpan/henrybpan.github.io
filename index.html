@@ -15,6 +15,8 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
   <link rel="stylesheet" href="/assets/minimal.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Karla:wght@700&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="/assets/spines.css">
   <style>
     /* Separate layout owners: edit desktop styles without affecting mobile. */
     .home-desktop { display: none !important; }
@@ -233,21 +235,8 @@
       justify-content: center;
       overflow: hidden;
     }
-.home-desktop .books img {
-      width: min(3.9rem, 6.5svh);
-      height: min(5.85rem, 8svh);
-      object-fit: cover;
-      border-radius: 3px;
-      box-shadow: 0 6px 14px rgba(28, 28, 28, 0.22);
-      margin: 0 -0.55rem;
-      transition: transform 0.2s ease;
-    }
-.home-desktop .books img:nth-child(1) { transform: rotate(-10deg) translateY(6px); }
-.home-desktop .books img:nth-child(2) { transform: rotate(-3deg); z-index: 1; }
-.home-desktop .books img:nth-child(3) { transform: rotate(4deg); z-index: 2; }
-.home-desktop .books img:nth-child(4) { transform: rotate(11deg) translateY(6px); z-index: 3; }
-.home-desktop .box:hover .books img:nth-child(1) { transform: rotate(-14deg) translate(-6px, 4px); }
-.home-desktop .box:hover .books img:nth-child(4) { transform: rotate(15deg) translate(6px, 4px); }
+.home-desktop .books { align-items: stretch; }
+.home-desktop .box:hover .mini-shelf .spine:nth-child(3n+1) .spine-body { transform: translateZ(30px) translateY(-6px); }
 .home-desktop .affiliates img {
       position: absolute;
       width: min(72%, 11svh);
@@ -461,12 +450,7 @@
         <a class="box" href="/bookshelf/">
           <span class="box-path">/bookshelf</span>
           <span class="box-arrow" aria-hidden="true">→</span>
-          <span class="box-media books" aria-hidden="true">
-            <img src="/assets/books/zero-to-one.jpg" alt="" loading="lazy">
-            <img src="/assets/books/the-war-of-art.jpg" alt="" loading="lazy">
-            <img src="/assets/books/the-shadow-drawing.jpg" alt="" loading="lazy">
-            <img src="/assets/books/siddhartha.jpg" alt="" loading="lazy">
-          </span>
+          <span class="box-media books" aria-hidden="true" data-mini-shelf></span>
           <span class="box-title">Bookshelf</span>
         </a>
         <a class="box" href="/affiliates/">
@@ -487,6 +471,7 @@
       </nav>
     </div>
   </main>
+  <script type="module" src="/assets/home-shelf.js"></script>
   <script>
     // Open the YouTube app on phones, with the normal video URL as a fallback.
     (function () {

@@ -1,0 +1,107 @@
+/* Book spines — shared by /bookshelf and the homepage preview box.
+   Markup is built by /assets/spines.js (buildSpine). */
+
+.shelf { position: relative; }
+.shelf-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 4rem max(4rem, calc((100vw - 80rem) / 2)) 1.5rem;
+  perspective: 1400px;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  justify-content: safe center;
+  user-select: none;
+}
+.shelf-row::-webkit-scrollbar { display: none; }
+.shelf-fade { pointer-events: none; position: absolute; top: 0; bottom: 0; width: clamp(4rem, 8vw, 8rem); z-index: 2; }
+.shelf-fade--l { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+.shelf-fade--r { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+.shelf-plank { height: 1px; background: linear-gradient(to right, transparent, oklch(0.28 0.008 80 / .35), transparent); }
+.shelf-shadow { height: clamp(1.5rem, 6vh, 6rem); background: linear-gradient(to bottom, oklch(0.28 0.008 80 / .08), transparent); }
+
+.spine {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 2px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--spine-ink);
+}
+.spine-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom;
+  transform: translateZ(var(--depth, 0px)) rotate(var(--lean, 0deg));
+  transition: transform .5s cubic-bezier(0, 0, .2, 1);
+  background: var(--spine);
+}
+.spine:hover .spine-body,
+.spine:focus-visible .spine-body { transform: translateZ(60px) translateY(-10px) rotate(0deg); }
+.spine:focus-visible { outline: none; }
+.spine:focus-visible .spine-face { outline: 2px solid currentColor; outline-offset: -4px; }
+
+.spine-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .5);
+  transition: box-shadow .7s;
+}
+.spine:hover .spine-face { box-shadow: 0 26px 44px -22px rgba(0, 0, 0, .55); }
+.spine-face > * { pointer-events: none; position: absolute; }
+
+.spine-cover { top: 0; left: 0; height: 100%; width: auto; max-width: none; opacity: .7; }
+.spine-tint { inset: 0; background: var(--spine); opacity: .62; }
+.spine-rule { left: 3px; right: 3px; height: 1px; background: var(--spine-rule); }
+.spine-rule--top { top: 13px; opacity: .6; }
+.spine-rule--bottom { bottom: 30px; opacity: .5; }
+.spine-title-wrap { left: 0; right: 0; top: 20px; bottom: 34px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0 3px; }
+.spine-title {
+  writing-mode: vertical-rl;
+  line-height: 1;
+  max-height: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .18);
+}
+.spine--sans .spine-title { font-family: Karla, ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .02em; }
+.spine--serif .spine-title { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 16px; }
+.spine--mono .spine-title { font-family: 'Space Mono', ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.spine-foot {
+  left: 0; right: 0; bottom: 9px;
+  text-align: center;
+  font-family: 'Space Mono', ui-monospace, monospace;
+  font-size: 6px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .55;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.spine-cloth {
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.05) 1px 2px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, rgba(0,0,0,.04) 1px 2px);
+}
+.spine-shade { inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,.14) 22%, rgba(255,255,255,.1) 48%, rgba(0,0,0,.12) 76%, rgba(0,0,0,.34) 100%); }
+.spine-gloss { inset: 0; opacity: .2; background: linear-gradient(rgba(255,246,224,.22), rgba(255,246,224,0) 14%), linear-gradient(0deg, rgba(0,0,0,.16), rgba(0,0,0,0) 8%); }
+
+/* Homepage preview: the real shelf at full size, zoomed down by home.js to fit */
+.mini-shelf { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.mini-shelf .shelf-row { padding: 0 1rem; overflow: hidden; justify-content: center; flex-wrap: nowrap; }
+.mini-shelf .spine { cursor: inherit; }
+.mini-shelf .spine:hover .spine-body { transform: translateZ(var(--depth, 0px)) rotate(var(--lean, 0deg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .spine-body, .spine-face { transition: none; }
+  .spine:hover .spine-body, .spine:focus-visible .spine-body { transform: translateZ(var(--depth, 0px)); }
+}

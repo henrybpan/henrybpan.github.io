@@ -3,69 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Books, reviews, and recommendations from Henry Pan.">
-
+  <meta name="description" content="Books Henry Pan is reading, has read, and wants to read.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <title>Bookshelf — Henry Pan</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="/assets/minimal.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Karla:wght@400;700&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="/assets/spines.css">
   <style>
-    .wrap { max-width: 62rem; }
-    .eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--mut); margin-bottom: .6rem; }
-    .intro { max-width: 42rem; color: var(--mut); margin: -.5rem 0 2rem; }
-    .disclosure { color: var(--mut); font-size: .85rem; line-height: 1.6; margin: 1.5rem 0; max-width: 65ch; }
-    .page-nav { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-    .page-nav a { color: var(--ink); text-underline-offset: .2em; }
-    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
-    .button { display: inline-block; background: var(--ink); color: var(--paper); padding: .8rem 1.2rem; border-radius: .35rem; font-weight: 700; text-decoration: none; }
+    :root {
+      --bg: oklch(0.895 0.004 95);
+      --fg: oklch(0.28 0.008 80);
+      --fg-mut: oklch(0.28 0.008 80 / .6);
+      --accent: oklch(0.52 0.11 45);
+      --rule: oklch(0.28 0.008 80 / .18);
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'Space Mono', ui-monospace, monospace;
+      --sans: Karla, ui-sans-serif, system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--fg); font-family: var(--sans); min-height: 100vh; overflow-x: hidden; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
+    :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
-    .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: 2rem; }
-    .book-cover { aspect-ratio: 3 / 4; display: grid; place-items: center; padding: 1.3rem; background: color-mix(in srgb, var(--paper), white 35%); border: 1px solid var(--rule); border-radius: .5rem; margin-bottom: 1rem; }
-    .book-cover img { width: 100%; height: 100%; min-height: 0; object-fit: contain; filter: drop-shadow(.3rem .5rem .4rem #0002); }
-    .book-card h2 { font-size: 1.1rem; }
-    .book-card p { color: var(--mut); font-size: .9rem; }
-    .book-card a { color: var(--ink); text-decoration: none; }
-    .book-card a:hover h2 { text-decoration: underline; }
-    .status { display: inline-block; font-size: .75rem; margin-top: .7rem; border: 1px solid var(--rule); border-radius: 2rem; padding: .2rem .65rem; color: var(--mut); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .22em; font-size: 11px; }
 
+    .home-link { position: fixed; top: 1.25rem; left: 1.5rem; z-index: 30; text-decoration: none; color: var(--fg-mut); }
+    .home-link:hover { color: var(--fg); }
+
+    header { text-align: center; padding: clamp(4.5rem, 11vh, 6rem) 1.5rem 0; }
+    header .eyebrow { color: var(--fg-mut); letter-spacing: .28em; }
+    h1 { font-family: var(--display); font-weight: 300; font-style: italic; font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: .95; letter-spacing: .02em; margin-top: 1.5rem; }
+    .count { color: var(--accent); margin-top: 1.6rem; }
+
+    .controls { width: min(45rem, calc(100% - 3rem)); margin: 2.5rem auto 0; }
+    .search { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .6rem 0; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.25rem; color: var(--fg); }
+    .search::placeholder { color: var(--fg-mut); }
+    .search:focus { outline: none; border-bottom-color: var(--fg); }
+    .filters { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
+    .chip { background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .45rem .9rem; cursor: pointer; letter-spacing: .12em; transition: background-color .2s, color .2s, border-color .2s; }
+    .chip:hover { border-color: var(--fg); }
+    .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+    main { position: relative; z-index: 0; isolation: isolate; }
+    .shelf-section { margin-top: clamp(2.5rem, 6vh, 4rem); }
+    .shelf-head { text-align: center; padding: 1.75rem 1rem; background: oklch(0.28 0.008 80 / .035); margin-bottom: .5rem; }
+    .shelf-head .mono { color: var(--fg-mut); letter-spacing: .28em; }
+    .shelf-head h2 { font-family: var(--display); font-weight: 400; font-style: italic; font-size: clamp(1.8rem, 3vw, 2.3rem); }
+    .shelf-head .count { margin-top: .7rem; }
+    .empty { text-align: center; color: var(--fg-mut); font-family: var(--display); font-style: italic; font-size: 1.2rem; padding: 3rem 1rem; }
+
+    footer { text-align: center; padding: 4rem 1rem 3rem; color: var(--fg-mut); }
+    footer a { text-decoration: none; margin: 0 .75rem; }
+    footer a:hover { color: var(--fg); }
+
+    /* ---- detail view ---- */
+    .detail { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 2rem; background: oklch(0.895 0.004 95 / .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+    .detail.open { opacity: 1; visibility: visible; }
+    .detail-inner { display: grid; grid-template-columns: minmax(0, 17.5rem) minmax(0, 38rem); gap: clamp(2rem, 6vw, 6rem); align-items: start; width: min(64rem, 100%); transform: translateY(12px); transition: transform .45s cubic-bezier(0, 0, .2, 1); }
+    .detail.open .detail-inner { transform: none; }
+    .detail-cover { width: 100%; aspect-ratio: 2 / 3; border-radius: 2px; box-shadow: 0 30px 50px -24px rgba(0,0,0,.55); background: var(--spine, #555); overflow: hidden; display: grid; place-items: center; }
+    .detail-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .detail-cover .placeholder { font-family: var(--display); font-style: italic; color: #faf7f0; font-size: 1.8rem; padding: 1.5rem; text-align: center; }
+    .detail-meta { padding-top: .5rem; }
+    .detail-meta .mono { color: var(--fg-mut); }
+    .detail-title { font-family: var(--display); font-weight: 400; font-size: clamp(2.4rem, 4.5vw, 3.4rem); line-height: 1.05; margin-top: .9rem; }
+    .detail-author { font-family: var(--display); font-style: italic; color: var(--accent); font-size: 1.35rem; margin-top: .6rem; }
+    .detail-notes { margin-top: 1.4rem; line-height: 1.6; font-size: 1rem; max-width: 34rem; white-space: pre-line; }
+    .detail-tags { margin-top: 1.4rem; display: grid; gap: .65rem; letter-spacing: .14em; }
+    .detail-nav { display: flex; flex-wrap: wrap; gap: 1.6rem; margin-top: 2.4rem; align-items: center; }
+    .detail-nav button, .detail-nav a { background: none; border: 0; cursor: pointer; text-decoration: none; letter-spacing: .2em; }
+    .detail-nav button:hover, .detail-nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+    .detail-nav .close { margin-left: auto; color: var(--accent); }
+
+    @media (max-width: 720px) {
+      .detail { place-items: start center; overflow-y: auto; }
+      .detail-inner { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 1rem; }
+      .detail-cover { width: min(12rem, 60vw); }
+      .detail-nav .close { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .detail, .detail-inner { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <a class="home-link" href="/">← Henry Pan</a>
-    <h1 class="title">Bookshelf</h1>
-    <p class="intro">Books I’ve read, with my reviews coming soon.</p>
-    <p class="disclosure">I may earn a commission if you buy a book through my links.</p>
-    <h2 class="section-label">Currently reading</h2>
-    <div class="book-grid">
-      <!-- Once a review is ready, wrap the cover and title in an anchor to /bookshelf/<slug>/. -->
-      <article class="book-card">
-        <div class="book-cover"><img src="/assets/books/zero-to-one.jpg" alt="Cover of Zero to One by Peter Thiel" width="300" height="400" loading="lazy"></div>
-        <h2>Zero to One</h2>
-        <p>Peter Thiel</p>
-        <span class="status">Reading</span>
-      </article>
-      <article class="book-card">
-        <div class="book-cover"><img src="/assets/books/the-war-of-art.jpg" alt="Cover of The War of Art by Steven Pressfield" width="300" height="400" loading="lazy"></div>
-        <h2>The War of Art</h2>
-        <p>Steven Pressfield</p>
-        <span class="status">Reading</span>
-      </article>
-      <article class="book-card">
-        <div class="book-cover"><img src="/assets/books/the-shadow-drawing.jpg" alt="Cover of The Shadow Drawing by Francesca Fiorani" width="300" height="400" loading="lazy"></div>
-        <h2>The Shadow Drawing</h2>
-        <p>Francesca Fiorani</p>
-        <span class="status">Reading</span>
-      </article>
-      <article class="book-card">
-        <div class="book-cover"><img src="/assets/books/siddhartha.jpg" alt="Cover of Siddhartha by Hermann Hesse" width="300" height="400" loading="lazy"></div>
-        <h2>Siddhartha</h2>
-        <p>Hermann Hesse</p>
-        <span class="status">Reading</span>
-      </article>
+  <a class="home-link mono" href="/">← Henry Pan</a>
+
+  <header>
+    <p class="eyebrow mono">Henry Pan</p>
+    <h1>Bookshelf</h1>
+    <p class="count mono" id="total-count" aria-live="polite">&nbsp;</p>
+  </header>
+
+  <div class="controls">
+    <label class="visually-hidden" for="search">Search books</label>
+    <input class="search" id="search" type="search" placeholder="Search books" autocomplete="off">
+    <div class="filters" role="group" aria-label="Filter by status">
+      <button class="chip mono" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip mono" type="button" data-filter="Reading" aria-pressed="false">Reading</button>
+      <button class="chip mono" type="button" data-filter="Read" aria-pressed="false">Read</button>
+      <button class="chip mono" type="button" data-filter="To read" aria-pressed="false">To read</button>
     </div>
-    <nav class="page-nav" aria-label="More from Henry"><a href="/">Home</a><a href="/affiliates/">Affiliates</a><a href="/bookshelf/">Bookshelf</a></nav>
-  </main>
+  </div>
+
+  <main id="shelves"></main>
+
+  <footer class="mono">
+    <a href="/">Home</a><a href="/affiliates/">Affiliates</a><a href="/now/">Now</a>
+  </footer>
+
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="detail-inner">
+      <div class="detail-cover" id="detail-cover"></div>
+      <div class="detail-meta">
+        <p class="mono" id="detail-status"></p>
+        <h2 class="detail-title" id="detail-title"></h2>
+        <p class="detail-author" id="detail-author"></p>
+        <p class="detail-notes" id="detail-notes"></p>
+        <div class="detail-tags mono" id="detail-tags"></div>
+        <div class="detail-nav mono">
+          <button type="button" id="detail-prev">← Previous</button>
+          <button type="button" id="detail-next">Next →</button>
+          <a id="detail-lookup" target="_blank" rel="noopener noreferrer">Look it up ↗</a>
+          <button type="button" class="close" id="detail-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/bookshelf.js"></script>
 </body>
 </html>

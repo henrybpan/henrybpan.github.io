@@ -4,35 +4,40 @@
     "author": "Dale Carnegie",
     "medium": "Book",
     "status": "Reading",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/how-to-win-friends.jpg"
   },
   {
     "title": "Red Notice",
     "author": "Bill Browder",
     "medium": "Book",
     "status": "Reading",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/red-notice.jpg"
   },
   {
     "title": "The Creative Act",
     "author": "Rick Rubin",
     "medium": "Book",
     "status": "Reading",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/creative-act.jpg"
   },
   {
     "title": "The Shadow Drawing",
     "author": "Francesca Fiorani",
     "medium": "Book",
     "status": "Reading",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/the-shadow-drawing.jpg"
   },
   {
     "title": "The War of Art",
     "author": "Steven Pressfield",
     "medium": "Book",
     "status": "Reading",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/the-war-of-art.jpg"
   },
   {
     "title": "A Little Life",
@@ -46,70 +51,80 @@
     "author": "Anthony Bourdain",
     "medium": "Book",
     "status": "To read",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/kitchen-confidential.jpg"
   },
   {
     "title": "Ogilvy on Advertising",
     "author": "David Ogilvy",
     "medium": "Book",
     "status": "To read",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/ogilvy-on-advertising.jpg"
   },
   {
     "title": "Antifragile",
     "author": "Nassim Nicholas Taleb",
     "medium": "Book",
     "status": "To read",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/antifragile.jpg"
   },
   {
     "title": "Thinking, Fast and Slow",
     "author": "Daniel Kahneman",
     "medium": "Book",
     "status": "To read",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/thinking-fast-and-slow.jpg"
   },
   {
     "title": "Confessions",
     "author": "Augustine of Hippo",
     "medium": "Book",
     "status": "To read",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/confessions.jpg"
   },
   {
     "title": "Augustine of Hippo: A Biography",
     "author": "Peter Brown",
     "medium": "Book",
     "status": "To read",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/augustine-of-hippo.jpg"
   },
   {
     "title": "Christ and Culture",
     "author": "H. Richard Niebuhr",
     "medium": "Book",
     "status": "To read",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/christ-and-culture.jpg"
   },
   {
     "title": "The Sports Gene",
     "author": "David Epstein",
     "medium": "Book",
     "status": "To read",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/sports-gene.jpg"
   },
   {
     "title": "Zero to One",
     "author": "Peter Thiel",
     "medium": "Book",
     "status": "Reading",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/zero-to-one.jpg"
   },
   {
     "title": "Siddhartha",
     "author": "Hermann Hesse",
     "medium": "Book",
     "status": "Reading",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/siddhartha.jpg"
   },
   {
     "title": "The Godfather",
