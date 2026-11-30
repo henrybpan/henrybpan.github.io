@@ -1,5 +1,5 @@
 // Homepage /bookshelf box: a zoomed-down copy of the real shelf, spines out.
-import { loadBooks, buildSpine } from './spines.js';
+import { loadBooks, buildSpine } from './spines.js?v=2';
 
 const ORDER = { Reading: 0, Read: 1, 'To read': 2 };
 const SPINE_HEIGHT = 260; // tallest spine plus a little headroom

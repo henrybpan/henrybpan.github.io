@@ -1,4 +1,4 @@
-import { loadBooks, buildSpine } from './spines.js';
+import { loadBooks, buildSpine } from './spines.js?v=2';
 
 const SHELVES = [
   { status: 'Reading', title: 'Currently reading' },
@@ -37,25 +37,26 @@ function matches(book) {
   return hay.includes(filters.query);
 }
 
+const ORDER = SHELVES.map((x) => x.status);
+const rank = (b) => { const i = ORDER.indexOf(b.status); return i === -1 ? ORDER.length : i; };
+
+// One shelf: every book, Reading → Read → To read; filters just take books off it.
 function render() {
   const root = $('shelves');
   root.replaceChildren();
-  visible = [];
-  SHELVES.forEach((s) => {
-    const list = books.filter((b) => b.status === s.status && matches(b));
-    if (!list.length) return;
-    visible.push(...list);
-    const section = el('section', 'shelf-section');
-    section.setAttribute('aria-label', s.title);
-    const head = el('div', 'shelf-head');
-    head.append(el('h2', null, s.title), el('p', 'count mono', plural(list.length)));
-    section.append(head, buildShelf(list));
-    root.append(section);
-  });
-  if (!visible.length) root.append(el('p', 'empty', 'Nothing on the shelf matches that.'));
+  visible = books.filter(matches).sort((a, b) => rank(a) - rank(b));
+  $('total-count').textContent = plural(visible.length);
+  if (!visible.length) {
+    root.append(el('p', 'empty', 'Nothing on the shelf matches that.'));
+    return;
+  }
+  const section = el('section', 'shelf-section');
+  section.setAttribute('aria-label', 'Bookshelf');
+  section.append(buildShelf(visible));
+  root.append(section);
 }
 
-const STATUS_LABEL = { Reading: 'Currently reading', Read: 'Read', 'To read': 'To read' };
+const STATUS_LABEL = Object.fromEntries(SHELVES.map((x) => [x.status, x.title]));
 
 function fillDetail(book) {
   const cover = $('detail-cover');
@@ -154,7 +155,6 @@ async function init() {
     $('shelves').append(el('p', 'empty', 'The shelf didn’t load. Try refreshing.'));
     return;
   }
-  $('total-count').textContent = plural(books.length);
   render();
   const slug = location.hash.slice(1);
   if (slug) open(visible.findIndex((b) => b.slug === slug), { push: false });

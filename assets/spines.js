@@ -1,11 +1,10 @@
 // Shared book-spine renderer for /bookshelf and the homepage preview box.
-// Books come from assets/data/library.json (edited in Pages CMS). Each spine
-// is the left strip of the cover, tinted with the cover's dominant colour,
-// with cloth texture, hairlines and shading layered on top.
+// Books come from assets/data/library.json (edited in Pages CMS). A book with a
+// `spine` photo shows that photo; otherwise the spine is typeset in a solid
+// bookcloth colour sampled from its cover.
 
 const LIBRARY_URL = '/assets/data/library.json';
 const FALLBACK_COLORS = ['#5b4636', '#2f3e46', '#7a2e2e', '#3d5a40', '#1f2a44', '#8a6d3b', '#4a3b52'];
-const TITLE_FONTS = ['sans', 'serif', 'mono'];
 
 export const slugify = (s) =>
   String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_-]+/g, '-');
@@ -36,11 +35,10 @@ export function spineMetrics(book) {
   const seed = hash(book.title);
   const lenBias = Math.min(book.title.length, 40) / 40; // longer titles → a bit wider
   return {
-    width: Math.round(pick(seed, 0, 22, 34) + lenBias * 8),
-    height: Math.round(pick(seed, 7, 205, 250)),
-    lean: (pick(seed, 13, -2.2, 2.2)).toFixed(2),
-    depth: Math.round(pick(seed, 19, -8, 6)),
-    font: TITLE_FONTS[seed % TITLE_FONTS.length],
+    width: Math.round(pick(seed, 0, 26, 34) + lenBias * 8),
+    height: Math.round(pick(seed, 7, 215, 245)),
+    lean: (pick(seed, 13, -1.2, 1.2)).toFixed(2),
+    depth: Math.round(pick(seed, 19, -6, 4)),
     fallback: FALLBACK_COLORS[seed % FALLBACK_COLORS.length],
   };
 }
@@ -63,21 +61,65 @@ function coverColor(img) {
       const w = 0.05 + sat * sat;
       r += data[i] * w; g += data[i + 1] * w; b += data[i + 2] * w; total += w;
     }
-    return [Math.round(r / total), Math.round(g / total), Math.round(b / total)];
+    return clothTone([r / total, g / total, b / total]);
   } catch (err) {
     console.warn('spines: could not sample cover colour', err);
     return null;
   }
 }
 
+// Pull a sampled colour into the range of real bookcloth: no neon, no near-white.
+function clothTone([r, g, b]) {
+  const [h, s, l] = rgbToHsl(r / 255, g / 255, b / 255);
+  return hslToRgb(h, Math.min(s, 0.5), Math.min(Math.max(l, 0.16), 0.58));
+}
+
+function rgbToHsl(r, g, b) {
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h;
+  if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+  else if (max === g) h = ((b - r) / d + 2) / 6;
+  else h = ((r - g) / d + 4) / 6;
+  return [h, s, l];
+}
+
+function hslToRgb(h, s, l) {
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  const ch = (t) => {
+    const u = (t + 1) % 1;
+    if (u < 1 / 6) return p + (q - p) * 6 * u;
+    if (u < 1 / 2) return q;
+    if (u < 2 / 3) return p + (q - p) * (2 / 3 - u) * 6;
+    return p;
+  };
+  return [ch(h + 1 / 3), ch(h), ch(h - 1 / 3)].map((v) => Math.round(v * 255));
+}
+
 const luminance = ([r, g, b]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
 function applyColor(spine, rgb) {
-  const light = luminance(rgb) > 0.6;
+  const light = luminance(rgb) > 0.55;
   spine.style.setProperty('--spine', `rgb(${rgb.join(',')})`);
-  spine.style.setProperty('--spine-ink', light ? '#1d1a16' : '#faf7f0');
-  spine.style.setProperty('--spine-rule', light ? 'rgba(0,0,0,.28)' : 'rgba(255,255,255,.4)');
+  spine.style.setProperty('--spine-ink', light ? '#1d1a16' : '#f3ecdd');
+  spine.style.setProperty('--spine-rule', light ? 'rgba(0,0,0,.3)' : 'rgba(243,236,221,.45)');
+}
+
+// Sample the cover off-screen; the cover itself never shows on the spine.
+function tintFromCover(spine, src) {
+  const img = new Image();
+  img.decoding = 'async';
+  img.addEventListener('load', () => {
+    const rgb = coverColor(img);
+    if (rgb) applyColor(spine, rgb);
+  });
+  img.src = src;
 }
 
 function el(tag, className, text) {
@@ -89,13 +131,32 @@ function el(tag, className, text) {
 
 const surname = (author) => (author ? author.split(/\s+/).pop() : '');
 
+// A real spine photo (book.spine), shown as-is.
+function photoFace(face, book, onFail) {
+  const img = el('img', 'spine-photo');
+  img.alt = '';
+  img.decoding = 'async';
+  img.loading = 'lazy';
+  img.addEventListener('error', onFail);
+  img.src = book.spine;
+  face.append(img, el('span', 'spine-edge'));
+}
+
+// The typeset spine: solid bookcloth colour, one typeface, two hairlines.
+function typeFace(face, book) {
+  face.append(el('span', 'spine-rule spine-rule--top'), el('span', 'spine-rule spine-rule--bottom'));
+  const titleWrap = el('span', 'spine-title-wrap');
+  titleWrap.append(el('span', 'spine-title', book.title));
+  face.append(titleWrap, el('span', 'spine-foot', surname(book.author)), el('span', 'spine-edge'));
+}
+
 /**
  * Build one spine. `tag` is 'button' on /bookshelf (opens the detail view) and
  * 'span' in the homepage preview, which is already wrapped in a link.
  */
 export function buildSpine(book, { tag = 'button', scale = 1 } = {}) {
   const m = spineMetrics(book);
-  const spine = el(tag, `spine spine--${m.font}`);
+  const spine = el(tag, 'spine');
   if (tag === 'button') {
     spine.type = 'button';
     spine.setAttribute('aria-label', `${book.title}${book.author ? ` by ${book.author}` : ''}`);
@@ -109,24 +170,17 @@ export function buildSpine(book, { tag = 'button', scale = 1 } = {}) {
 
   const body = el('span', 'spine-body');
   const face = el('span', 'spine-face');
-  if (book.cover) {
-    const img = el('img', 'spine-cover');
-    img.alt = '';
-    img.decoding = 'async';
-    img.loading = 'lazy';
-    img.addEventListener('load', () => {
-      const rgb = coverColor(img);
-      if (rgb) applyColor(spine, rgb);
+  if (book.cover) tintFromCover(spine, book.cover);
+  if (book.spine) {
+    spine.classList.add('spine--photo');
+    photoFace(face, book, () => {
+      spine.classList.remove('spine--photo');
+      face.replaceChildren();
+      typeFace(face, book);
     });
-    img.addEventListener('error', () => img.remove());
-    img.src = book.cover;
-    face.append(img);
+  } else {
+    typeFace(face, book);
   }
-  face.append(el('span', 'spine-tint'), el('span', 'spine-rule spine-rule--top'), el('span', 'spine-rule spine-rule--bottom'));
-  const titleWrap = el('span', 'spine-title-wrap');
-  titleWrap.append(el('span', 'spine-title', book.title));
-  face.append(titleWrap, el('span', 'spine-foot', surname(book.author)));
-  face.append(el('span', 'spine-cloth'), el('span', 'spine-shade'), el('span', 'spine-gloss'));
   body.append(face);
   spine.append(body);
   return spine;

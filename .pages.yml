@@ -46,10 +46,15 @@ content:
         label: Lindy — all-time favorite
         type: boolean
       - name: cover
-        label: Cover image (books — shows on the bookshelf spine)
+        label: Cover image (books — detail view + spine colour)
         type: image
         options:
           path: assets/books
+      - name: spine
+        label: Spine photo (optional — a real photo of the book's spine)
+        type: image
+        options:
+          path: assets/books/spines
       - name: url
         label: Link (optional, for online essays)
         type: string
