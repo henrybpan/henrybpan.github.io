@@ -44,7 +44,8 @@
     "author": "Hanya Yanagihara",
     "medium": "Book",
     "status": "Read",
-    "lindy": false
+    "lindy": false,
+    "cover": "/assets/books/a-little-life.jpg"
   },
   {
     "title": "Kitchen Confidential",

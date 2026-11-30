@@ -1,4 +1,4 @@
-import { loadBooks, buildSpine } from './spines.js?v=3';
+import { loadBooks, buildSpine } from './spines.js?v=4';
 
 const SHELVES = [
   { status: 'Reading', title: 'Currently reading' },
@@ -72,8 +72,13 @@ function fillDetail(book, index) {
     const img = el('img');
     img.src = book.cover;
     img.alt = `Cover of ${book.title}`;
+    img.addEventListener('load', () => {
+      if (img.naturalWidth) book3d().style.setProperty('--ar', `${img.naturalWidth} / ${img.naturalHeight}`);
+    });
+    book3d().style.removeProperty('--ar');
     cover.append(img);
   } else {
+    book3d().style.removeProperty('--ar');
     cover.append(el('span', 'placeholder', book.title));
   }
   $('detail-spine-title').textContent = book.title;
@@ -98,21 +103,73 @@ function fillDetail(book, index) {
   $('detail-next').hidden = visible.length < 2;
 }
 
-// The 3D book turns to follow the pointer.
-const REST = { rx: 4, ry: -16 };
+// The 3D book: spins in from spine-on, then follows the pointer across the
+// window, and can be grabbed and spun. Numbers mirror the sipdrake library.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const SPIN_MS = 900;
+const MAX_DRAG_RX = 45;
+const REST = { ry: 22, rx: 3 };
+let shownAt = 0;
+let drag = null;
+let spun = false;
+
+const book3d = () => $('detail-book3d');
+
+function setAngles(book, ry, rx) {
+  book.style.setProperty('--ry', `${ry.toFixed(1)}deg`);
+  book.style.setProperty('--rx', `${rx.toFixed(1)}deg`);
+}
 
 function tiltBook(e) {
-  if (reducedMotion.matches || e.pointerType === 'touch') return;
-  const nx = e.clientX / innerWidth - 0.5;
-  const ny = e.clientY / innerHeight - 0.5;
-  const book = $('detail-book3d');
-  book.style.setProperty('--ry', `${(REST.ry + nx * 32).toFixed(1)}deg`);
-  book.style.setProperty('--rx', `${(REST.rx - ny * 20).toFixed(1)}deg`);
+  if (drag) {
+    const dx = e.clientX - drag.x;
+    const rx = Math.max(-MAX_DRAG_RX, Math.min(MAX_DRAG_RX, drag.rx - (e.clientY - drag.y) * 0.35));
+    setAngles(drag.book, drag.ry + dx * 0.6, rx);
+    if (Math.abs(dx) > 4) spun = true;
+    return;
+  }
+  if (reducedMotion.matches || e.pointerType === 'touch' || spun || Date.now() - shownAt < SPIN_MS) return;
+  const book = book3d();
+  book.classList.add('is-follow');
+  setAngles(book, 20 + (e.clientX / innerWidth - 0.5) * 56, (e.clientY / innerHeight - 0.5) * -18);
 }
 
 function resetTilt() {
-  const book = $('detail-book3d');
+  if (drag || spun) return;
+  const book = book3d();
+  book.classList.remove('is-follow');
+  book.style.removeProperty('--ry');
+  book.style.removeProperty('--rx');
+}
+
+const currentAngle = (book, prop, fallback) => parseFloat(book.style.getPropertyValue(prop)) || fallback;
+
+function startDrag(e) {
+  if (e.button > 0) return;
+  const book = book3d();
+  drag = { book, x: e.clientX, y: e.clientY, ry: currentAngle(book, '--ry', REST.ry), rx: currentAngle(book, '--rx', REST.rx) };
+  book.classList.add('is-follow', 'is-drag');
+  e.currentTarget.classList.add('is-grabbing');
+}
+
+function endDrag() {
+  if (!drag) return;
+  drag.book.classList.remove('is-drag');
+  $('detail-book').classList.remove('is-grabbing');
+  drag = null;
+}
+
+// Each book spins in from spine-on, like pulling it off the shelf.
+function spinIn() {
+  const book = book3d();
+  spun = false;
+  shownAt = Date.now();
+  book.classList.remove('is-follow');
+  book.classList.add('is-drag');
+  book.style.setProperty('--ry', '90deg');
+  book.style.setProperty('--rx', '0deg');
+  void book.offsetWidth;
+  book.classList.remove('is-drag');
   book.style.removeProperty('--ry');
   book.style.removeProperty('--rx');
 }
@@ -138,8 +195,8 @@ function open(index, { push = true } = {}) {
   if (current === -1) lastFocus = document.activeElement;
   current = index;
   hideTip();
-  resetTilt();
   fillDetail(visible[index], index);
+  spinIn();
   detail.hidden = false;
   requestAnimationFrame(() => detail.classList.add('open'));
   document.body.style.overflow = 'hidden';
@@ -171,6 +228,9 @@ function wire() {
   $('detail-close').addEventListener('click', close);
   $('detail').addEventListener('pointermove', tiltBook);
   $('detail').addEventListener('pointerleave', resetTilt);
+  $('detail-book').addEventListener('pointerdown', startDrag);
+  $('detail').addEventListener('pointerup', endDrag);
+  $('detail').addEventListener('pointercancel', endDrag);
   $('shelves').addEventListener('pointerover', (e) => {
     const spine = e.target.closest('.spine');
     if (spine && e.pointerType !== 'touch') showTip(spine);

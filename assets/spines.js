@@ -4,6 +4,9 @@
 // bookcloth colour sampled from its cover.
 
 const LIBRARY_URL = '/assets/data/library.json';
+// Bump when cover files are replaced in place, so browsers and Cloudflare refetch them.
+const COVER_VERSION = 2;
+const versioned = (src) => (src && src.startsWith('/') && !src.includes('?') ? `${src}?v=${COVER_VERSION}` : src);
 const FALLBACK_COLORS = ['#5b4636', '#2f3e46', '#7a2e2e', '#3d5a40', '#1f2a44', '#8a6d3b', '#4a3b52'];
 
 export const slugify = (s) =>
@@ -28,7 +31,7 @@ export async function loadBooks() {
   if (!Array.isArray(items)) throw new Error('library.json is not a list');
   return items
     .filter((b) => b && b.medium === 'Book' && typeof b.title === 'string' && b.title.trim())
-    .map((b) => ({ ...b, slug: slugify(b.title), status: b.status || 'Read' }));
+    .map((b) => ({ ...b, cover: versioned(b.cover), spine: versioned(b.spine), slug: slugify(b.title), status: b.status || 'Read' }));
 }
 
 export function spineMetrics(book) {
