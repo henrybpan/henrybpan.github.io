@@ -58,11 +58,16 @@ function render() {
 
 const STATUS_LABEL = Object.fromEntries(SHELVES.map((x) => [x.status, x.title]));
 
-function fillDetail(book) {
+function fillDetail(book, index) {
+  const detail = $('detail');
+  const spine = document.querySelector(`.spine[data-slug="${book.slug}"]`);
+  ['--spine', '--spine-ink'].forEach((prop) => {
+    const value = spine ? spine.style.getPropertyValue(prop) : '';
+    if (value) detail.style.setProperty(prop, value);
+    else detail.style.removeProperty(prop);
+  });
   const cover = $('detail-cover');
   cover.replaceChildren();
-  const spine = document.querySelector(`.spine[data-slug="${book.slug}"]`);
-  if (spine) cover.style.setProperty('--spine', spine.style.getPropertyValue('--spine'));
   if (book.cover) {
     const img = el('img');
     img.src = book.cover;
@@ -71,6 +76,8 @@ function fillDetail(book) {
   } else {
     cover.append(el('span', 'placeholder', book.title));
   }
+  $('detail-spine-title').textContent = book.title;
+  $('detail-pos').textContent = `${index + 1} / ${visible.length}`;
   $('detail-status').textContent = STATUS_LABEL[book.status] || book.status;
   $('detail-title').textContent = book.title;
   $('detail-author').textContent = book.author || '';
@@ -91,12 +98,48 @@ function fillDetail(book) {
   $('detail-next').hidden = visible.length < 2;
 }
 
+// The 3D book turns to follow the pointer.
+const REST = { rx: 4, ry: -16 };
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function tiltBook(e) {
+  if (reducedMotion.matches || e.pointerType === 'touch') return;
+  const nx = e.clientX / innerWidth - 0.5;
+  const ny = e.clientY / innerHeight - 0.5;
+  const book = $('detail-book3d');
+  book.style.setProperty('--ry', `${(REST.ry + nx * 32).toFixed(1)}deg`);
+  book.style.setProperty('--rx', `${(REST.rx - ny * 20).toFixed(1)}deg`);
+}
+
+function resetTilt() {
+  const book = $('detail-book3d');
+  book.style.removeProperty('--ry');
+  book.style.removeProperty('--rx');
+}
+
+// Hover info: title + author floating above the spine.
+function showTip(spine) {
+  const book = visible.find((b) => b.slug === spine.dataset.slug);
+  if (!book) return;
+  const tip = $('spine-tip');
+  tip.replaceChildren(document.createTextNode(book.title));
+  if (book.author) tip.append(el('span', null, book.author));
+  const r = spine.getBoundingClientRect();
+  tip.style.left = `${r.left + r.width / 2}px`;
+  tip.style.top = `${r.top}px`;
+  tip.classList.add('show');
+}
+
+const hideTip = () => $('spine-tip').classList.remove('show');
+
 function open(index, { push = true } = {}) {
   if (index < 0 || index >= visible.length) return;
   const detail = $('detail');
   if (current === -1) lastFocus = document.activeElement;
   current = index;
-  fillDetail(visible[index]);
+  hideTip();
+  resetTilt();
+  fillDetail(visible[index], index);
   detail.hidden = false;
   requestAnimationFrame(() => detail.classList.add('open'));
   document.body.style.overflow = 'hidden';
@@ -126,7 +169,17 @@ function wire() {
   $('detail-prev').addEventListener('click', () => step(-1));
   $('detail-next').addEventListener('click', () => step(1));
   $('detail-close').addEventListener('click', close);
-  $('detail').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+  $('detail').addEventListener('pointermove', tiltBook);
+  $('detail').addEventListener('pointerleave', resetTilt);
+  $('shelves').addEventListener('pointerover', (e) => {
+    const spine = e.target.closest('.spine');
+    if (spine && e.pointerType !== 'touch') showTip(spine);
+  });
+  $('shelves').addEventListener('pointerout', (e) => {
+    if (!e.relatedTarget || !e.target.closest('.spine')?.contains(e.relatedTarget)) hideTip();
+  });
+  $('shelves').addEventListener('scroll', hideTip, true);
+  addEventListener('scroll', hideTip, { passive: true });
   document.addEventListener('keydown', (e) => {
     if (current === -1) return;
     if (e.key === 'Escape') close();
