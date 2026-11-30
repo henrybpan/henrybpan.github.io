@@ -1,8 +1,10 @@
 // Homepage /bookshelf box: a zoomed-down copy of the real shelf, spines out.
-import { loadBooks, buildSpine } from './spines.js?v=2';
+import { loadBooks, buildSpine } from './spines.js?v=3';
 
 const ORDER = { Reading: 0, Read: 1, 'To read': 2 };
 const SPINE_HEIGHT = 260; // tallest spine plus a little headroom
+const SPINE_GAP = 2;
+const SHADOW_HEIGHT = 14;
 
 async function init() {
   const slot = document.querySelector('[data-mini-shelf]');
@@ -22,13 +24,17 @@ async function init() {
   sorted.forEach((book) => row.append(buildSpine(book, { tag: 'span' })));
   const plank = document.createElement('span');
   plank.className = 'shelf-plank';
-  plank.style.display = 'block';
-  wrap.append(row, plank);
+  const shadow = document.createElement('span');
+  shadow.className = 'shelf-shadow';
+  wrap.append(row, plank, shadow);
   slot.replaceChildren(wrap);
 
+  // Same shelf as /bookshelf, scaled down so every spine fits the box.
+  const naturalWidth = [...row.children].reduce((sum, s) => sum + s.offsetWidth + SPINE_GAP, 0);
   const fit = () => {
-    const h = slot.clientHeight;
-    if (h) row.style.zoom = String(Math.min(1, (h - 4) / SPINE_HEIGHT));
+    const h = slot.clientHeight - SHADOW_HEIGHT;
+    const w = slot.clientWidth - 8;
+    if (h > 0 && w > 0) row.style.zoom = String(Math.min(1, h / SPINE_HEIGHT, w / naturalWidth));
   };
   fit();
   new ResizeObserver(fit).observe(slot);

@@ -93,7 +93,9 @@
 
 /* Homepage preview: the real shelf at full size, zoomed down by home-shelf.js to fit */
 .mini-shelf { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
-.mini-shelf .shelf-row { padding: 0 1rem; overflow: hidden; justify-content: center; flex-wrap: nowrap; }
+.mini-shelf .shelf-row { padding: 0; overflow: visible; justify-content: center; flex-wrap: nowrap; }
+.mini-shelf .shelf-plank, .mini-shelf .shelf-shadow { display: block; flex-shrink: 0; }
+.mini-shelf .shelf-shadow { height: 14px; }
 .mini-shelf .spine { cursor: inherit; }
 .mini-shelf .spine:hover .spine-body { transform: translateZ(var(--depth, 0px)) rotate(var(--lean, 0deg)); }
 

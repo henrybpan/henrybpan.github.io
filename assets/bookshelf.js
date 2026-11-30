@@ -1,4 +1,4 @@
-import { loadBooks, buildSpine } from './spines.js?v=2';
+import { loadBooks, buildSpine } from './spines.js?v=3';
 
 const SHELVES = [
   { status: 'Reading', title: 'Currently reading' },

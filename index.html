@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
   <link rel="stylesheet" href="/assets/minimal.css?v=2">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Karla:wght@700&family=Space+Mono&display=swap">
-  <link rel="stylesheet" href="/assets/spines.css?v=2">
+  <link rel="stylesheet" href="/assets/spines.css?v=3">
   <style>
     /* Separate layout owners: edit desktop styles without affecting mobile. */
     .home-desktop { display: none !important; }
@@ -193,8 +193,12 @@
 
 .home-desktop .boxes {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-rows: minmax(0, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      grid-template-areas:
+        "now now video video"
+        "now now shelf shelf"
+        "write write aff contact";
       gap: 1rem;
       height: calc(100svh - 2 * clamp(2.5rem, 6vh, 4.5rem));
     }
@@ -268,10 +272,17 @@
       20%, 60% { transform: rotate(16deg); }
       40%, 80% { transform: rotate(-8deg); }
     }
-.home-desktop .substack-mark { width: 3.6rem; height: 3.6rem; fill: #ff6719; transition: transform 0.2s ease; }
-.home-desktop .box:hover .substack-mark { transform: rotate(-6deg) scale(1.06); }
 
-.home-desktop .box-video { grid-column: span 2; grid-row: span 2; padding: 0; overflow: hidden; gap: 0; }
+.home-desktop .box-video { grid-area: video; padding: 0; overflow: hidden; gap: 0; }
+.home-desktop .box-photo { grid-area: now; }
+.home-desktop .box-books { grid-area: shelf; }
+.home-desktop .box-writing { grid-area: write; }
+.home-desktop .box-aff { grid-area: aff; }
+.home-desktop .box-contact { grid-area: contact; }
+.home-desktop .essays { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
+.home-desktop .essay-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border-bottom: 1px solid var(--rule); font-size: 0.85rem; line-height: 1.35; }
+.home-desktop .essay-row:last-child { border-bottom: 0; }
+.home-desktop .essay-when { color: var(--mut); font-size: 0.78rem; white-space: nowrap; }
 .home-desktop .video-preview {
       position: relative;
       display: block;
@@ -286,9 +297,11 @@
 
     @media (min-width: 760px) and (max-width: 1100px) {
 .home-desktop { grid-template-columns: minmax(16rem, 1fr) minmax(0, 1fr); }
-.home-desktop .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-desktop .box-video { grid-row: span 1; }
-.home-desktop .box-photo { grid-column: span 2; }
+.home-desktop .boxes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      grid-template-areas: "now video" "now shelf" "write aff" "write contact";
+    }
     }
 
     @media (min-width: 760px) and (max-height: 820px) {
@@ -300,6 +313,7 @@
 .home-desktop .about-label { margin-top: 1.2rem; margin-bottom: 0.45rem; }
 .home-desktop .prose p { margin-bottom: 0.55em; }
 .home-desktop .prose li { margin-bottom: 0.2em; }
+.home-desktop .essay-row { padding: 0.2rem 0; font-size: 0.8rem; }
     }
     @media (min-width: 760px) and (max-width: 1100px) and (max-height: 820px) {
 .home-desktop { padding-block: 1.5rem; }
@@ -363,7 +377,7 @@
     <ul class="links">
       <li><a href="/about/">About</a></li>
       <li><a href="/now/">Now</a></li>
-      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/writings/">Writing</a></li>
       <li><a href="/affiliates/">Affiliates</a></li>
       <li><a href="/bookshelf/">Bookshelf</a></li>
       <li><a href="/contact/">Contact</a></li>
@@ -441,19 +455,25 @@
             <span class="box-path">/now</span>
           </span>
         </a>
-        <a class="box" href="/newsletter/">
-          <span class="box-path">/newsletter</span>
+        <a class="box box-writing" href="/writings/">
+          <span class="box-path">/writings</span>
           <span class="box-arrow" aria-hidden="true">→</span>
-          <span class="box-media" aria-hidden="true"><svg class="substack-mark" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></span>
-          <span class="box-title">Newsletter</span>
+          <span class="box-media essays" aria-hidden="true">
+            <span class="essay-row"><span>the case for homegirls</span><span class="essay-when">Nov 2026</span></span>
+            <span class="essay-row"><span>how to make your first video</span><span class="essay-when">Nov 2025</span></span>
+            <span class="essay-row"><span>why do people watch me?</span><span class="essay-when">Jul 2025</span></span>
+            <span class="essay-row"><span>on burnout</span><span class="essay-when">Jul 2025</span></span>
+            <span class="essay-row"><span>pursuing greatness</span><span class="essay-when">Jul 2025</span></span>
+          </span>
+          <span class="box-title">Writing</span>
         </a>
-        <a class="box" href="/bookshelf/">
+        <a class="box box-books" href="/bookshelf/">
           <span class="box-path">/bookshelf</span>
           <span class="box-arrow" aria-hidden="true">→</span>
           <span class="box-media books" aria-hidden="true" data-mini-shelf></span>
           <span class="box-title">Bookshelf</span>
         </a>
-        <a class="box" href="/affiliates/">
+        <a class="box box-aff" href="/affiliates/">
           <span class="box-path">/affiliates</span>
           <span class="box-arrow" aria-hidden="true">→</span>
           <span class="box-media affiliates" aria-hidden="true">
@@ -462,7 +482,7 @@
           </span>
           <span class="box-title">Affiliates</span>
         </a>
-        <a class="box" href="/contact/">
+        <a class="box box-contact" href="/contact/">
           <span class="box-path">/contact</span>
           <span class="box-arrow" aria-hidden="true">→</span>
           <span class="box-media" aria-hidden="true"><span class="emoji">👋</span></span>
@@ -471,7 +491,7 @@
       </nav>
     </div>
   </main>
-  <script type="module" src="/assets/home-shelf.js?v=2"></script>
+  <script type="module" src="/assets/home-shelf.js?v=3"></script>
   <script>
     // Open the YouTube app on phones, with the normal video URL as a fallback.
     (function () {
