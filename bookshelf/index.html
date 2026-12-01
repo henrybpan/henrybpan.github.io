@@ -6,20 +6,19 @@
   <meta name="description" content="Books Henry Pan is reading, has read, and wants to read.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <title>Bookshelf — Henry Pan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Bebas+Neue&family=Karla:wght@400;700&family=Space+Mono&display=swap">
-  <link rel="stylesheet" href="/assets/spines.css?v=3">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+  <link rel="stylesheet" href="/assets/spines.css?v=4">
   <style>
+    @font-face { font-family: 'Advercase'; src: url('/assets/fonts/advercase-bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
     :root {
       --bg: oklch(0.895 0.004 95);
       --fg: oklch(0.28 0.008 80);
       --fg-mut: oklch(0.28 0.008 80 / .6);
       --accent: oklch(0.52 0.11 45);
       --rule: oklch(0.28 0.008 80 / .18);
-      --display: 'Cormorant Garamond', Georgia, serif;
-      --mono: 'Space Mono', ui-monospace, monospace;
-      --sans: Karla, ui-sans-serif, system-ui, sans-serif;
+      --sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --display: 'Advercase', var(--sans);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-font-smoothing: antialiased; }
@@ -29,18 +28,18 @@
     :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .22em; font-size: 11px; }
+    .mono { font-family: var(--sans); font-weight: 500; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; }
 
     .home-link { position: fixed; top: 1.25rem; left: 1.5rem; z-index: 30; text-decoration: none; color: var(--fg-mut); }
     .home-link:hover { color: var(--fg); }
 
     header { text-align: center; padding: clamp(4.5rem, 11vh, 6rem) 1.5rem 0; }
     header .eyebrow { color: var(--fg-mut); letter-spacing: .28em; }
-    h1 { font-family: var(--display); font-weight: 300; font-style: italic; font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: .95; letter-spacing: .02em; margin-top: 1.5rem; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1; letter-spacing: 0; margin-top: 1.5rem; }
     .count { color: var(--accent); margin-top: 1.6rem; }
 
     .controls { width: min(45rem, calc(100% - 3rem)); margin: 2.5rem auto 0; }
-    .search { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .6rem 0; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.25rem; color: var(--fg); }
+    .search { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .6rem 0; text-align: center; font-family: var(--sans); font-size: 1.05rem; color: var(--fg); }
     .search::placeholder { color: var(--fg-mut); }
     .search:focus { outline: none; border-bottom-color: var(--fg); }
     .filters { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
@@ -50,7 +49,7 @@
 
     main { position: relative; z-index: 0; isolation: isolate; }
     .shelf-section { margin-top: clamp(2.5rem, 6vh, 4rem); }
-    .empty { text-align: center; color: var(--fg-mut); font-family: var(--display); font-style: italic; font-size: 1.2rem; padding: 3rem 1rem; }
+    .empty { text-align: center; color: var(--fg-mut); font-family: var(--sans); font-size: 1rem; padding: 3rem 1rem; }
 
     footer { text-align: center; padding: 4rem 1rem 3rem; color: var(--fg-mut); }
     footer a { text-decoration: none; margin: 0 .75rem; }
@@ -65,10 +64,10 @@
     .detail { --ink: #c9c6c0; position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; overflow-y: auto; color: var(--ink); background: color-mix(in oklab, var(--spine, #333) 18%, #0a0910); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
     .detail.open { opacity: 1; visibility: visible; }
     .detail-bar { display: flex; align-items: center; gap: .5rem; padding: 1rem 2rem; }
-    .detail-btn, .detail-pos, .detail-buy { font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: .08em; }
-    .detail-btn { background: none; border: 1px solid currentColor; color: var(--ink); padding: .5rem .9rem .4rem; font-size: 1.05rem; cursor: pointer; transition: background-color .2s, color .2s; }
+    .detail-btn, .detail-pos, .detail-buy { font-family: var(--sans); font-weight: 500; text-transform: uppercase; letter-spacing: .12em; }
+    .detail-btn { background: none; border: 1px solid currentColor; color: var(--ink); padding: .5rem .9rem; font-size: .78rem; cursor: pointer; transition: background-color .2s, color .2s; }
     .detail-btn:hover { background: var(--ink); color: #0a0910; }
-    .detail-pos { min-width: 4.5rem; text-align: center; font-size: 1rem; }
+    .detail-pos { min-width: 4.5rem; text-align: center; font-size: .78rem; }
     .detail-close { margin-left: auto; }
     .detail-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5.7rem); align-items: center; width: min(75rem, calc(100% - 4rem)); margin: 0 auto; padding: 1rem 0 3rem; }
     .detail-book { justify-self: end; perspective: 1800px; cursor: grab; touch-action: pan-y; user-select: none; }
@@ -82,22 +81,22 @@
     .book3d-front { inset: 0; transform: translateZ(calc(var(--d) / 2)); background: var(--spine, #555); overflow: hidden; display: grid; place-items: center; }
     .book3d-front img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .book3d-front::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.25) 0, rgba(255,255,255,.15) 1.5%, rgba(0,0,0,0) 4%, rgba(0,0,0,0) 100%); }
-    .book3d-front .placeholder { font-family: 'Bebas Neue', Impact, sans-serif; color: #f4f1ec; font-size: 2.4rem; line-height: .95; padding: 1.5rem; text-align: center; text-transform: uppercase; }
+    .book3d-front .placeholder { font-family: var(--display); font-weight: 700; color: #f4f1ec; font-size: 2rem; line-height: 1.05; padding: 1.5rem; text-align: center; }
     .book3d-back { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); background: var(--spine, #555); filter: brightness(.75); }
     .book3d-spine { top: 0; height: 100%; width: var(--d); left: calc(var(--d) / -2); transform: rotateY(-90deg); background-color: var(--spine, #555); background-image: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.08) 45%, rgba(0,0,0,.3)); color: var(--spine-ink, #f4f1ec); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .book3d-spine span { writing-mode: vertical-rl; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 12px; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 90%; }
+    .book3d-spine span { writing-mode: vertical-rl; font-family: var(--sans); font-weight: 500; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 90%; }
     .book3d-pages { top: 1.5%; height: 97%; width: var(--d); left: calc(100% - var(--d) / 2); transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #ece6d8 0 1px, #d9d2c2 1px 2px); }
     .detail-shadow { width: 80%; height: 24px; margin: 1.5rem auto 0; border-radius: 50%; background: radial-gradient(rgba(0,0,0,.5), rgba(0,0,0,0) 70%); }
     .detail-info { max-width: 34rem; }
-    .detail-title { font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(3rem, 5.1vw, 4.8rem); line-height: .92; color: var(--ink); }
+    .detail-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 4.2vw, 3.8rem); line-height: 1.02; color: var(--ink); }
     .detail-author { margin-top: 1rem; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
     .detail-marks { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); }
     .detail-marks:empty { display: none; }
-    .detail-status { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.6rem; letter-spacing: .06em; }
+    .detail-status { font-family: var(--display); font-weight: 700; font-size: 1.3rem; }
     .detail-notes { margin-top: .75rem; line-height: 1.6; font-size: .95rem; opacity: .85; white-space: pre-line; }
     .detail-tags { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
     .detail-tags a { text-underline-offset: .3em; }
-    .detail-buy { display: inline-flex; gap: .6rem; margin-top: 1.8rem; font-size: 1.25rem; color: var(--ink); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: .2rem; }
+    .detail-buy { display: inline-flex; gap: .6rem; margin-top: 1.8rem; font-size: .85rem; color: var(--ink); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: .2rem; }
     .detail-buy:hover { opacity: .75; }
     .detail :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 

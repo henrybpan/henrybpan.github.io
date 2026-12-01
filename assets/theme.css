@@ -15,11 +15,13 @@
   font-display: swap;
 }
 
+@font-face { font-family: 'Advercase'; src: url('/assets/fonts/advercase-bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+
 :root {
-  --font-display: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
-  --font-body:    'EB Garamond', Georgia, serif;
-  --font-caps:    'Inter Tight', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-camel:   'Iqbal Camel', 'Cormorant Garamond', serif;
+  --font-display: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  --font-body:    'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-caps:    'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-camel:   'Iqbal Camel', 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
 
   --paper:    #ece8de;
   --paper-2:  #e3ddd0;
@@ -195,7 +197,6 @@ a { color: var(--ink); }
 }
 .cartouche-tag {
   font-family: var(--font-display);
-  font-style: italic;
   font-size: 1rem;
   color: var(--ink-mut);
 }
@@ -353,8 +354,7 @@ a { color: var(--ink); }
 .socials a:hover { color: var(--ember); transform: translateY(-1px); }
 .socials svg { width: 18px; height: 18px; display: block; }
 .colophon-line {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font-body);
   font-size: 0.88rem;
   color: var(--ink-dim);
 }
