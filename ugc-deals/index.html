@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>UGC Deals — Henry Pan</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/minimal.css?v=2">
+  <style>
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper, #f7f8f4); color: var(--ink, #17211d); font-family: Satoshi, system-ui, -apple-system, sans-serif; }
+    [hidden] { display: none !important; }
+    .wrap { width: 100%; max-width: 62rem; margin-inline: auto; padding: 28px 16px 36px; }
+    .home-link { color: var(--mut, #65716b); }
+    .eyebrow { margin: 28px 0 7px; color: var(--mut, #65716b); font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .title { margin: 0; font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1.05; letter-spacing: -.045em; }
+    .intro { max-width: 38rem; margin: 14px 0 5px; font-size: 1.08rem; line-height: 1.5; }
+    .disclosure { margin: 0; color: var(--mut, #65716b); font-size: .9rem; }
+    .controls { display: flex; align-items: center; gap: 12px; margin: 24px 0 16px; }
+    .search { width: 100%; min-width: 0; min-height: 48px; padding: 11px 14px; border: 1px solid var(--rule, #dce2dc); border-radius: 12px; background: var(--paper, #fff); color: var(--ink, #17211d); font: inherit; }
+    .count { flex: 0 0 auto; color: var(--mut, #65716b); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .deal-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .deal-card { display: flex; align-items: flex-start; gap: 13px; padding: 16px; border: 1px solid var(--rule, #dce2dc); border-radius: 16px; background: var(--paper, #fff); box-shadow: 0 2px 8px rgb(23 33 29 / 4%); }
+    .deal-logo { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 12px; object-fit: cover; background: var(--rule, #dce2dc); }
+    .deal-content { min-width: 0; flex: 1; }
+    .deal-content h2 { margin: 1px 0 0; font-size: 1.08rem; line-height: 1.3; }
+    .deal-subtitle { margin: 2px 0 0; color: var(--mut, #65716b); font-size: .87rem; }
+    .deal-pay { margin: 11px 0; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+    .pills li { padding: 5px 9px; border: 1px solid var(--rule, #dce2dc); border-radius: 999px; color: var(--ink, #17211d); font-size: .78rem; line-height: 1.2; }
+    .bonus { margin: 0 0 13px; color: var(--mut, #65716b); font-size: .88rem; }
+    .bonus summary { min-height: 32px; display: flex; align-items: center; cursor: pointer; font-weight: 500; }
+    .bonus table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: left; font-size: .85rem; }
+    .bonus th, .bonus td { padding: 6px 8px; border-bottom: 1px solid var(--rule, #dce2dc); }
+    .bonus th { color: var(--ink, #17211d); }
+    .apply { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; border-radius: 11px; background: var(--ink, #17211d); color: var(--paper, #fff); font-weight: 700; text-decoration: none; }
+    .apply:hover { opacity: .88; }
+    .empty { padding: 25px 0; color: var(--mut, #65716b); }
+    footer { margin-top: 28px; color: var(--mut, #65716b); font-size: .82rem; line-height: 1.5; }
+    @media (min-width: 700px) { .wrap { padding: 40px 24px 48px; } .deal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (prefers-reduced-motion: no-preference) { .apply { transition: opacity .15s ease; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="home-link" href="/">← Home</a>
+    <p class="eyebrow">Paid creator campaigns</p>
+    <h1 class="title">UGC Deals</h1>
+    <p class="intro">Brands paying creators right now. Tap a deal to apply through my link.</p>
+    <p class="disclosure">I may earn a referral bonus when you join through these links.</p>
+    <div class="controls">
+      <label class="sr-only" for="deal-search">Search deals by brand</label>
+      <input class="search" id="deal-search" type="search" placeholder="Search brands…" autocomplete="off">
+      <span class="count" id="deal-count" aria-live="polite">50 deals</span>
+    </div>
+    <section class="deal-grid" id="deal-grid" aria-label="Creator deals">
+      <article class="deal-card" data-search="higgsfield ai higgsfield ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/9d47ae4f-d3ad-4696-8111-582a6e5903ce/08e6210f-8511-484f-a7d4-d235eb0f2bc0.png" alt="Higgsfield AI logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Higgsfield AI</h2>
+          <p class="deal-pay">View bonuses across 10 tiers, up to $10,050</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (10)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$53</td></tr>
+              <tr><td>10,000</td><td>$80</td></tr>
+              <tr><td>50,000</td><td>$200</td></tr>
+              <tr><td>100,000</td><td>$350</td></tr>
+              <tr><td>250,000</td><td>$800</td></tr>
+              <tr><td>500,000</td><td>$1,550</td></tr>
+              <tr><td>1,000,000</td><td>$3,050</td></tr>
+              <tr><td>1,500,000</td><td>$4,550</td></tr>
+              <tr><td>1,666,667</td><td>$5,050</td></tr>
+              <tr><td>5,000,000</td><td>$10,050</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=HIGGSFAQ7U" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="atria ai atria ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/56d74f03-4fcf-402c-8e45-0c7dfdcdc6d7/7911cc2d-c5be-47e7-97dc-0d5ea72476b6.png" alt="Atria AI logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Atria AI</h2>
+          <p class="deal-pay">CPM $2 per 1,000 views after 1,000 views, capped at 100,000 views plus 12 bonus tiers</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Max $10,000 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$50</td></tr>
+              <tr><td>10,000</td><td>$70</td></tr>
+              <tr><td>25,000</td><td>$100</td></tr>
+              <tr><td>50,000</td><td>$150</td></tr>
+              <tr><td>100,000</td><td>$250</td></tr>
+              <tr><td>250,000</td><td>$500</td></tr>
+              <tr><td>500,000</td><td>$1,000</td></tr>
+              <tr><td>1,000,000</td><td>$3,000</td></tr>
+              <tr><td>2,000,000</td><td>$4,000</td></tr>
+              <tr><td>3,000,000</td><td>$5,000</td></tr>
+              <tr><td>4,000,000</td><td>$7,000</td></tr>
+              <tr><td>5,000,000</td><td>$9,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=ATRIAA335F" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="picsart picsart">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/80ddc88b-6c1c-402c-aa11-c220adc912db/f97db9c4-79c7-40b1-9221-7c837cf99c41.jpeg" alt="Picsart logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Picsart</h2>
+          <p class="deal-pay">View bonuses across 11 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Max $10,050 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (11)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$50</td></tr>
+              <tr><td>10,000</td><td>$75</td></tr>
+              <tr><td>50,000</td><td>$120</td></tr>
+              <tr><td>100,000</td><td>$250</td></tr>
+              <tr><td>250,000</td><td>$400</td></tr>
+              <tr><td>500,000</td><td>$800</td></tr>
+              <tr><td>1,000,000</td><td>$1,500</td></tr>
+              <tr><td>2,000,000</td><td>$2,500</td></tr>
+              <tr><td>3,000,000</td><td>$3,000</td></tr>
+              <tr><td>5,000,000</td><td>$5,000</td></tr>
+              <tr><td>10,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=PICSAR2ZG6" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="artlist artlist">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/51dc9f19-4a59-452d-8f08-4dce04bb3857/e5ecf5eb-7427-46d6-8d32-2a5171b72c38.png" alt="Artlist logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Artlist</h2>
+          <p class="deal-pay">View bonuses across 11 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 35 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (11)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$50</td></tr>
+              <tr><td>10,000</td><td>$75</td></tr>
+              <tr><td>50,000</td><td>$120</td></tr>
+              <tr><td>100,000</td><td>$250</td></tr>
+              <tr><td>250,000</td><td>$400</td></tr>
+              <tr><td>500,000</td><td>$800</td></tr>
+              <tr><td>1,000,000</td><td>$1,500</td></tr>
+              <tr><td>2,000,000</td><td>$2,500</td></tr>
+              <tr><td>3,000,000</td><td>$3,000</td></tr>
+              <tr><td>5,000,000</td><td>$5,000</td></tr>
+              <tr><td>10,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=ARTLIS3QXM" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="fish audio fish audio">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/1d53242f-8794-429c-bd60-46b357b38fde/9bfaf00b-fc18-4ce0-a529-dc559e85ffe9.png" alt="Fish Audio logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Fish Audio</h2>
+          <p class="deal-pay">View bonuses across 11 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $45 per post after 1,000 views</li>
+            <li>Max $10,050 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (11)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$20</td></tr>
+              <tr><td>25,000</td><td>$50</td></tr>
+              <tr><td>50,000</td><td>$100</td></tr>
+              <tr><td>100,000</td><td>$250</td></tr>
+              <tr><td>250,000</td><td>$500</td></tr>
+              <tr><td>500,000</td><td>$1,000</td></tr>
+              <tr><td>1,000,000</td><td>$2,000</td></tr>
+              <tr><td>2,000,000</td><td>$4,000</td></tr>
+              <tr><td>3,000,000</td><td>$6,000</td></tr>
+              <tr><td>4,000,000</td><td>$8,000</td></tr>
+              <tr><td>5,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=FISHAUG7UJ" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="matic robots matic robots">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/33474333-05c5-4833-8990-97bf7e56c8e3/d57e20cd-5cd6-46b5-af74-b709dc3b75fb.png" alt="Matic Robots logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Matic Robots</h2>
+          <p class="deal-pay">CPM $2 per 1,000 views after 1,000 views, capped at 500,000 views plus 10 bonus tiers</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Max $5,000 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (10)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$50</td></tr>
+              <tr><td>5,000</td><td>$60</td></tr>
+              <tr><td>10,000</td><td>$90</td></tr>
+              <tr><td>25,000</td><td>$140</td></tr>
+              <tr><td>50,000</td><td>$240</td></tr>
+              <tr><td>100,000</td><td>$540</td></tr>
+              <tr><td>250,000</td><td>$1,040</td></tr>
+              <tr><td>500,000</td><td>$2,040</td></tr>
+              <tr><td>1,000,000</td><td>$2,705</td></tr>
+              <tr><td>2,000,000</td><td>$3,370</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=MATICRAXZB" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="melius melius">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/f2983bcb-564a-4c17-9940-6b78ee5798b8/a442a51d-f92a-4726-a806-8fa106a92275.png" alt="Melius logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Melius</h2>
+          <p class="deal-pay">View bonuses across 9 tiers, up to $8,500</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Max $8,500 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (9)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$45</td></tr>
+              <tr><td>10,000</td><td>$70</td></tr>
+              <tr><td>50,000</td><td>$170</td></tr>
+              <tr><td>100,000</td><td>$300</td></tr>
+              <tr><td>250,000</td><td>$680</td></tr>
+              <tr><td>500,000</td><td>$1,300</td></tr>
+              <tr><td>1,000,000</td><td>$2,600</td></tr>
+              <tr><td>1,500,000</td><td>$3,850</td></tr>
+              <tr><td>5,000,000</td><td>$8,500</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=MELIUSXAHS" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="entropy entropy">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/557feb1f-0739-4718-8f63-af03d69ba6a3/f2640aed-dcf1-4f1b-91a3-fc59e5d66416.png" alt="Entropy logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Entropy</h2>
+          <p class="deal-pay">View bonuses across 7 tiers, up to $1,965</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $50 per post after 1,250 views</li>
+            <li>Max $2,015 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (7)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$25</td></tr>
+              <tr><td>25,000</td><td>$65</td></tr>
+              <tr><td>50,000</td><td>$80</td></tr>
+              <tr><td>100,000</td><td>$200</td></tr>
+              <tr><td>250,000</td><td>$500</td></tr>
+              <tr><td>500,000</td><td>$1,015</td></tr>
+              <tr><td>1,000,000</td><td>$1,965</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=ENTROPQ27W" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="syren from synthesia synthesia">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/5d703368-8ef4-434c-b689-bad3dfee4a80/374efe5e-153b-40d3-b56a-6eb6a3b275b1.png" alt="Syren From Synthesia logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Syren From Synthesia</h2>
+          <p class="deal-subtitle">Synthesia</p>
+          <p class="deal-pay">View bonuses across 7 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $50 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (7)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$20</td></tr>
+              <tr><td>50,000</td><td>$100</td></tr>
+              <tr><td>100,000</td><td>$200</td></tr>
+              <tr><td>250,000</td><td>$500</td></tr>
+              <tr><td>500,000</td><td>$1,000</td></tr>
+              <tr><td>1,000,000</td><td>$2,000</td></tr>
+              <tr><td>5,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=SYRENFUT42" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="foundable foundable">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/646a7044-0fbd-462b-a38a-25b315bb3e00/2f4ea09f-c029-43d1-91bf-2a8805c7ecd6.png" alt="Foundable logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Foundable</h2>
+          <p class="deal-pay">View bonuses across 13 tiers, up to $5,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (13)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$40</td></tr>
+              <tr><td>10,000</td><td>$50</td></tr>
+              <tr><td>25,000</td><td>$60</td></tr>
+              <tr><td>50,000</td><td>$80</td></tr>
+              <tr><td>100,000</td><td>$100</td></tr>
+              <tr><td>250,000</td><td>$205</td></tr>
+              <tr><td>500,000</td><td>$380</td></tr>
+              <tr><td>1,000,000</td><td>$730</td></tr>
+              <tr><td>2,000,000</td><td>$900</td></tr>
+              <tr><td>3,000,000</td><td>$1,100</td></tr>
+              <tr><td>4,000,000</td><td>$1,300</td></tr>
+              <tr><td>5,000,000</td><td>$2,000</td></tr>
+              <tr><td>10,000,000</td><td>$5,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=FOUNDAAMUG" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="capcut capcut">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/a57bdc44-5f6e-43ea-9d11-0f6f41b92beb/db140f05-4535-4560-b28a-04da58877363.png" alt="CapCut logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>CapCut</h2>
+          <p class="deal-pay">View bonuses across 8 tiers, up to $2,950</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $50 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (8)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$30</td></tr>
+              <tr><td>50,000</td><td>$70</td></tr>
+              <tr><td>100,000</td><td>$200</td></tr>
+              <tr><td>250,000</td><td>$350</td></tr>
+              <tr><td>500,000</td><td>$750</td></tr>
+              <tr><td>1,000,000</td><td>$1,450</td></tr>
+              <tr><td>2,000,000</td><td>$2,450</td></tr>
+              <tr><td>3,000,000</td><td>$2,950</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=CAPCUT3CQ9" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="davinci | ugc davinci ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/97dbb4e8-14d8-4fd3-af21-bdbdb9374ff2/8c46c31c-d7df-426b-97e4-f87e8976dc4f.jpeg" alt="DaVinci | UGC logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>DaVinci | UGC</h2>
+          <p class="deal-subtitle">DaVinci AI</p>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $50 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$0</td></tr>
+              <tr><td>10,000</td><td>$30</td></tr>
+              <tr><td>25,000</td><td>$75</td></tr>
+              <tr><td>50,000</td><td>$150</td></tr>
+              <tr><td>100,000</td><td>$300</td></tr>
+              <tr><td>250,000</td><td>$750</td></tr>
+              <tr><td>500,000</td><td>$1,500</td></tr>
+              <tr><td>1,000,000</td><td>$3,000</td></tr>
+              <tr><td>2,000,000</td><td>$5,000</td></tr>
+              <tr><td>3,000,000</td><td>$6,000</td></tr>
+              <tr><td>4,000,000</td><td>$8,000</td></tr>
+              <tr><td>5,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=DAVINCNCW2" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="figma weave weave">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/8de58a6b-fcb9-4dac-968d-9465993166f0/81df66d3-f2a2-422d-a670-3a70fd131199.jpeg" alt="Figma Weave logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Figma Weave</h2>
+          <p class="deal-subtitle">Weave</p>
+          <p class="deal-pay">View bonuses across 8 tiers, up to $8,500</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $50 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (8)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$30</td></tr>
+              <tr><td>50,000</td><td>$130</td></tr>
+              <tr><td>100,000</td><td>$240</td></tr>
+              <tr><td>250,000</td><td>$680</td></tr>
+              <tr><td>500,000</td><td>$1,300</td></tr>
+              <tr><td>1,000,000</td><td>$2,600</td></tr>
+              <tr><td>1,500,000</td><td>$3,850</td></tr>
+              <tr><td>5,000,000</td><td>$8,500</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=FIGMAWW4BU" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="invo x lp creator program invo">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/5bb9aecf-39df-4084-ab1e-9c3a298a92ba/7ff2078d-e821-468d-ab60-aa86827b4dbb.png" alt="Invo x LP Creator Program logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Invo x LP Creator Program</h2>
+          <p class="deal-subtitle">Invo</p>
+          <p class="deal-pay">CPM $2 per 1,000 views after 1,000 views, capped at 1,000,000 views</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $50 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <a class="apply" href="https://launchpoint.sh/ios?code=INVOXL2WWC" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="krea ai krea.ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/c10058f7-5b87-43dc-aaec-874d0fe720b9/f6aed198-7f69-4a06-84ec-a6986f50cdcd.png" alt="Krea AI logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Krea AI</h2>
+          <p class="deal-subtitle">Krea.Ai</p>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>15-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$55</td></tr>
+              <tr><td>10,000</td><td>$80</td></tr>
+              <tr><td>25,000</td><td>$125</td></tr>
+              <tr><td>50,000</td><td>$200</td></tr>
+              <tr><td>100,000</td><td>$350</td></tr>
+              <tr><td>250,000</td><td>$800</td></tr>
+              <tr><td>500,000</td><td>$1,550</td></tr>
+              <tr><td>1,000,000</td><td>$3,050</td></tr>
+              <tr><td>2,000,000</td><td>$5,050</td></tr>
+              <tr><td>3,000,000</td><td>$6,000</td></tr>
+              <tr><td>4,000,000</td><td>$7,000</td></tr>
+              <tr><td>5,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=KREAAIGHKD" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="heygen ai heygen">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/ddfbad1d-bd8b-4a9a-8586-605e197cf1c1/85596f12-920d-4fff-b199-e4b97a6581c4.png" alt="HeyGen AI logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>HeyGen AI</h2>
+          <p class="deal-subtitle">HeyGen</p>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$50</td></tr>
+              <tr><td>10,000</td><td>$80</td></tr>
+              <tr><td>25,000</td><td>$125</td></tr>
+              <tr><td>50,000</td><td>$200</td></tr>
+              <tr><td>100,000</td><td>$350</td></tr>
+              <tr><td>250,000</td><td>$800</td></tr>
+              <tr><td>500,000</td><td>$1,550</td></tr>
+              <tr><td>1,000,000</td><td>$3,050</td></tr>
+              <tr><td>2,000,000</td><td>$5,050</td></tr>
+              <tr><td>3,000,000</td><td>$6,000</td></tr>
+              <tr><td>4,000,000</td><td>$7,000</td></tr>
+              <tr><td>5,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=HEYGEN9KT5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="gacha gacha">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/bc57160e-4931-45ec-9b19-32176e1f2c4a/b0c88a55-55e3-437a-9492-333d599445ec.jpg" alt="Gacha logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Gacha</h2>
+          <p class="deal-pay">View bonuses across 8 tiers, up to $2,040</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $40 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (8)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$55</td></tr>
+              <tr><td>50,000</td><td>$115</td></tr>
+              <tr><td>100,000</td><td>$190</td></tr>
+              <tr><td>250,000</td><td>$415</td></tr>
+              <tr><td>500,000</td><td>$790</td></tr>
+              <tr><td>1,000,000</td><td>$1,040</td></tr>
+              <tr><td>2,000,000</td><td>$1,540</td></tr>
+              <tr><td>3,000,000</td><td>$2,040</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=GACHAJTTG" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="openart clipping openart ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/campaigns/a8be498c-d4f3-4605-95a8-9239f08b5907/product-images/7a2359eb-d1b5-430f-9819-1b57c9f9e359.png" alt="OpenArt Clipping logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>OpenArt Clipping</h2>
+          <p class="deal-subtitle">OpenArt AI</p>
+          <p class="deal-pay">View bonuses across 11 tiers, up to $1,500</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 70 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (11)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$15</td></tr>
+              <tr><td>10,000</td><td>$35</td></tr>
+              <tr><td>30,000</td><td>$50</td></tr>
+              <tr><td>100,000</td><td>$150</td></tr>
+              <tr><td>250,000</td><td>$250</td></tr>
+              <tr><td>500,000</td><td>$400</td></tr>
+              <tr><td>1,000,000</td><td>$600</td></tr>
+              <tr><td>2,000,000</td><td>$900</td></tr>
+              <tr><td>3,000,000</td><td>$1,000</td></tr>
+              <tr><td>4,000,000</td><td>$1,200</td></tr>
+              <tr><td>5,000,000</td><td>$1,500</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=OPENARSCKH" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="voyager voyager">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/c2d00909-c36e-4c63-be79-c228df4c1ece/83eeb43c-f9e5-444f-9b27-663cc873af07.jpg" alt="Voyager logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Voyager</h2>
+          <p class="deal-pay">View bonuses across 9 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $45 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (9)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$20</td></tr>
+              <tr><td>25,000</td><td>$65</td></tr>
+              <tr><td>50,000</td><td>$115</td></tr>
+              <tr><td>100,000</td><td>$235</td></tr>
+              <tr><td>250,000</td><td>$555</td></tr>
+              <tr><td>500,000</td><td>$1,055</td></tr>
+              <tr><td>1,000,000</td><td>$2,000</td></tr>
+              <tr><td>2,500,000</td><td>$4,000</td></tr>
+              <tr><td>5,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=VOYAGEDB2D" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="ruune ruune">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/7a8d7624-9d4a-430a-b2cd-a9e4e6b87eb6/2ccb597d-40a1-416e-b469-4acc49b76d27.png" alt="Ruune logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Ruune</h2>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $1,500</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$40</td></tr>
+              <tr><td>10,000</td><td>$50</td></tr>
+              <tr><td>25,000</td><td>$55</td></tr>
+              <tr><td>50,000</td><td>$65</td></tr>
+              <tr><td>100,000</td><td>$100</td></tr>
+              <tr><td>250,000</td><td>$205</td></tr>
+              <tr><td>500,000</td><td>$380</td></tr>
+              <tr><td>1,000,000</td><td>$730</td></tr>
+              <tr><td>2,000,000</td><td>$900</td></tr>
+              <tr><td>3,000,000</td><td>$1,100</td></tr>
+              <tr><td>4,000,000</td><td>$1,300</td></tr>
+              <tr><td>5,000,000</td><td>$1,500</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=RUUNE4G8Q" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="invo spanish program invo">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/5bb9aecf-39df-4084-ab1e-9c3a298a92ba/7ff2078d-e821-468d-ab60-aa86827b4dbb.png" alt="Invo Spanish Program logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Invo Spanish Program</h2>
+          <p class="deal-subtitle">Invo</p>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $1,500</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>15-day view tracking</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,500</td><td>$30</td></tr>
+              <tr><td>10,000</td><td>$40</td></tr>
+              <tr><td>25,000</td><td>$50</td></tr>
+              <tr><td>50,000</td><td>$65</td></tr>
+              <tr><td>100,000</td><td>$100</td></tr>
+              <tr><td>250,000</td><td>$205</td></tr>
+              <tr><td>500,000</td><td>$380</td></tr>
+              <tr><td>1,000,000</td><td>$730</td></tr>
+              <tr><td>2,000,000</td><td>$900</td></tr>
+              <tr><td>3,000,000</td><td>$1,100</td></tr>
+              <tr><td>4,000,000</td><td>$1,300</td></tr>
+              <tr><td>5,000,000</td><td>$1,500</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=INVOSPR29C" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="listful | paid ads listful">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/e7f6a88b-0834-468c-a135-e789baf2739f/946db3de-12a3-49f2-914f-6f94f79998e1.png" alt="Listful | Paid Ads logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Listful | Paid Ads</h2>
+          <p class="deal-subtitle">Listful</p>
+          <p class="deal-pay">Paid ads campaign. Pay is not published yet; ask before you film.</p>
+          <a class="apply" href="https://launchpoint.sh/ios?code=LISTFUUAEV" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="stash stash">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/328381a8-ef57-41c8-9cb8-64cbe6defea2/5ff4757f-4e8a-4f0f-9934-7d27e8b3ad6d.png" alt="STASH logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>STASH</h2>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$45</td></tr>
+              <tr><td>10,000</td><td>$75</td></tr>
+              <tr><td>25,000</td><td>$120</td></tr>
+              <tr><td>50,000</td><td>$195</td></tr>
+              <tr><td>100,000</td><td>$345</td></tr>
+              <tr><td>250,000</td><td>$795</td></tr>
+              <tr><td>500,000</td><td>$1,545</td></tr>
+              <tr><td>1,000,000</td><td>$2,000</td></tr>
+              <tr><td>2,000,000</td><td>$4,000</td></tr>
+              <tr><td>3,000,000</td><td>$6,000</td></tr>
+              <tr><td>4,000,000</td><td>$8,000</td></tr>
+              <tr><td>5,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=STASH72BN" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="town town">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/fc3d64cf-0383-405f-9eb6-515b6964f9bf/6964d9ad-887e-405a-ad75-6ec72fa11ef0.png" alt="Town logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Town</h2>
+          <p class="deal-pay">View bonuses across 8 tiers, up to $2,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $45 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 56 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (8)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$0</td></tr>
+              <tr><td>10,000</td><td>$65</td></tr>
+              <tr><td>25,000</td><td>$100</td></tr>
+              <tr><td>50,000</td><td>$160</td></tr>
+              <tr><td>100,000</td><td>$280</td></tr>
+              <tr><td>250,000</td><td>$600</td></tr>
+              <tr><td>500,000</td><td>$1,100</td></tr>
+              <tr><td>1,000,000</td><td>$2,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=TOWNGGC9" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="dupe dupe · bonus tiers program">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/7a8c1cc0-cc42-4a14-806b-779abb785a66/23d36ea9-1f23-48ff-8c95-296852516d50.png" alt="Dupe logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Dupe</h2>
+          <p class="deal-subtitle">Dupe · Bonus tiers program</p>
+          <p class="deal-pay">View bonuses across 13 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Max $10,000 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (13)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$40</td></tr>
+              <tr><td>10,000</td><td>$50</td></tr>
+              <tr><td>25,000</td><td>$60</td></tr>
+              <tr><td>50,000</td><td>$70</td></tr>
+              <tr><td>100,000</td><td>$100</td></tr>
+              <tr><td>250,000</td><td>$250</td></tr>
+              <tr><td>500,000</td><td>$380</td></tr>
+              <tr><td>1,000,000</td><td>$730</td></tr>
+              <tr><td>2,000,000</td><td>$900</td></tr>
+              <tr><td>3,000,000</td><td>$1,000</td></tr>
+              <tr><td>4,000,000</td><td>$2,000</td></tr>
+              <tr><td>5,000,000</td><td>$3,000</td></tr>
+              <tr><td>10,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=DUPEKMW4" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="flo flo">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/538216a3-ddfd-4fd0-86ed-a349fc01b912/31a68127-889c-46cd-8d01-69a092a02926.PNG" alt="Flo logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Flo</h2>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $1,500</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Max $1,500 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$40</td></tr>
+              <tr><td>10,000</td><td>$50</td></tr>
+              <tr><td>25,000</td><td>$55</td></tr>
+              <tr><td>50,000</td><td>$65</td></tr>
+              <tr><td>100,000</td><td>$100</td></tr>
+              <tr><td>250,000</td><td>$205</td></tr>
+              <tr><td>500,000</td><td>$380</td></tr>
+              <tr><td>1,000,000</td><td>$730</td></tr>
+              <tr><td>2,000,000</td><td>$900</td></tr>
+              <tr><td>3,000,000</td><td>$1,100</td></tr>
+              <tr><td>4,000,000</td><td>$1,300</td></tr>
+              <tr><td>5,000,000</td><td>$1,500</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=FLOHJQ7" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="boxed gg boxed gg">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/cde6f748-345c-407d-bebb-32bd1a0ed66f/f7c160aa-acca-4663-a53c-89c1a1cd0fb0.png" alt="Boxed GG logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Boxed GG</h2>
+          <p class="deal-pay">View bonuses across 9 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $50 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (9)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$30</td></tr>
+              <tr><td>25,000</td><td>$75</td></tr>
+              <tr><td>50,000</td><td>$150</td></tr>
+              <tr><td>100,000</td><td>$300</td></tr>
+              <tr><td>250,000</td><td>$750</td></tr>
+              <tr><td>500,000</td><td>$1,500</td></tr>
+              <tr><td>1,000,000</td><td>$3,000</td></tr>
+              <tr><td>2,500,000</td><td>$7,500</td></tr>
+              <tr><td>5,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=BOXEDGW5WM" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="opengame | ugc opengame">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/54ad8269-a8eb-4cd5-82c0-3871a32db328/bab96af5-31ee-4f71-a940-27a60b320037.png" alt="OpenGame | UGC logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>OpenGame | UGC</h2>
+          <p class="deal-subtitle">OpenGame</p>
+          <p class="deal-pay">View bonuses across 13 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 35 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (13)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$40</td></tr>
+              <tr><td>10,000</td><td>$65</td></tr>
+              <tr><td>25,000</td><td>$100</td></tr>
+              <tr><td>50,000</td><td>$160</td></tr>
+              <tr><td>100,000</td><td>$280</td></tr>
+              <tr><td>250,000</td><td>$600</td></tr>
+              <tr><td>500,000</td><td>$1,100</td></tr>
+              <tr><td>1,000,000</td><td>$1,500</td></tr>
+              <tr><td>2,000,000</td><td>$2,000</td></tr>
+              <tr><td>3,000,000</td><td>$3,000</td></tr>
+              <tr><td>4,000,000</td><td>$4,000</td></tr>
+              <tr><td>5,000,000</td><td>$5,000</td></tr>
+              <tr><td>10,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=OPENGAMJGJ" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="purepoker pure interactive">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/ec481f3e-f3a5-470d-9e12-510a1c1bde12/e1be87de-7fce-4051-923f-aad453642d35.png" alt="PurePoker logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>PurePoker</h2>
+          <p class="deal-subtitle">Pure Interactive</p>
+          <p class="deal-pay">View bonuses across 11 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 35 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (11)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$55</td></tr>
+              <tr><td>10,000</td><td>$70</td></tr>
+              <tr><td>50,000</td><td>$95</td></tr>
+              <tr><td>100,000</td><td>$150</td></tr>
+              <tr><td>250,000</td><td>$400</td></tr>
+              <tr><td>500,000</td><td>$800</td></tr>
+              <tr><td>1,000,000</td><td>$1,500</td></tr>
+              <tr><td>2,000,000</td><td>$2,200</td></tr>
+              <tr><td>3,000,000</td><td>$2,700</td></tr>
+              <tr><td>5,000,000</td><td>$5,000</td></tr>
+              <tr><td>10,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=PUREPO7YFY" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="openart ai openart ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/campaigns/a8be498c-d4f3-4605-95a8-9239f08b5907/product-images/7a2359eb-d1b5-430f-9819-1b57c9f9e359.png" alt="OpenArt AI logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>OpenArt AI</h2>
+          <p class="deal-pay">View bonuses across 10 tiers, up to $9,995</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $55 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 70 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (10)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$25</td></tr>
+              <tr><td>25,000</td><td>$65</td></tr>
+              <tr><td>50,000</td><td>$145</td></tr>
+              <tr><td>100,000</td><td>$295</td></tr>
+              <tr><td>250,000</td><td>$745</td></tr>
+              <tr><td>500,000</td><td>$1,495</td></tr>
+              <tr><td>1,000,000</td><td>$2,995</td></tr>
+              <tr><td>1,500,000</td><td>$4,495</td></tr>
+              <tr><td>1,700,000</td><td>$4,995</td></tr>
+              <tr><td>5,000,000</td><td>$9,995</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=OPENARFW7Y" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="jerry ai jerry ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/0e4c6c07-7d40-4fce-9d19-4d4ced0d9189/82d995ae-a28c-4305-afc9-ee72efdededd.png" alt="Jerry AI logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Jerry AI</h2>
+          <p class="deal-pay">View bonuses across 8 tiers, up to $5,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $40 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (8)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$25</td></tr>
+              <tr><td>25,000</td><td>$40</td></tr>
+              <tr><td>50,000</td><td>$65</td></tr>
+              <tr><td>100,000</td><td>$100</td></tr>
+              <tr><td>500,000</td><td>$380</td></tr>
+              <tr><td>1,000,000</td><td>$1,000</td></tr>
+              <tr><td>3,000,000</td><td>$3,000</td></tr>
+              <tr><td>5,000,000</td><td>$5,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=JERRYAPM57" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="dupe dupe · cpm program">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/7a8c1cc0-cc42-4a14-806b-779abb785a66/23d36ea9-1f23-48ff-8c95-296852516d50.png" alt="Dupe logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Dupe</h2>
+          <p class="deal-subtitle">Dupe · CPM program</p>
+          <p class="deal-pay">CPM $2 per 1,000 views after 1,000 views, capped at 1,000,000 views</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $5.56 per post</li>
+            <li>Max $3,000 per creator every 30 days</li>
+            <li>30-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <a class="apply" href="https://launchpoint.sh/ios?code=DUPEJ2MH" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="beacon - 1% better everyday beacon">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/bf937c88-e4eb-4b3f-a729-2e1a13f78875/091cf8c9-8417-454d-b239-4df33e806d7b.jpg" alt="Beacon - 1% Better Everyday logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Beacon - 1% Better Everyday</h2>
+          <p class="deal-subtitle">Beacon</p>
+          <p class="deal-pay">View bonuses across 11 tiers, up to $1,500</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $30 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (11)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$40</td></tr>
+              <tr><td>25,000</td><td>$50</td></tr>
+              <tr><td>50,000</td><td>$65</td></tr>
+              <tr><td>100,000</td><td>$100</td></tr>
+              <tr><td>250,000</td><td>$205</td></tr>
+              <tr><td>500,000</td><td>$380</td></tr>
+              <tr><td>1,000,000</td><td>$730</td></tr>
+              <tr><td>2,000,000</td><td>$900</td></tr>
+              <tr><td>3,000,000</td><td>$1,100</td></tr>
+              <tr><td>4,000,000</td><td>$1,300</td></tr>
+              <tr><td>5,000,000</td><td>$1,500</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=BEACONEMWS" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="kovo credit builder kovo">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/bbd60fd6-b59a-441e-9b7d-9604eb933669/a9a84b86-230a-45c4-901f-90bf60711212.png" alt="Kovo Credit Builder logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Kovo Credit Builder</h2>
+          <p class="deal-subtitle">Kovo</p>
+          <p class="deal-pay">View bonuses across 9 tiers, up to $4,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (9)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$40</td></tr>
+              <tr><td>10,000</td><td>$60</td></tr>
+              <tr><td>25,000</td><td>$95</td></tr>
+              <tr><td>50,000</td><td>$170</td></tr>
+              <tr><td>100,000</td><td>$250</td></tr>
+              <tr><td>250,000</td><td>$500</td></tr>
+              <tr><td>500,000</td><td>$1,000</td></tr>
+              <tr><td>1,000,000</td><td>$2,000</td></tr>
+              <tr><td>2,000,000</td><td>$4,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=KOVOCRGK6Y" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="fomo | fomo👀: cinematic &amp; talking-head ads for a social trading app fomo">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/31b6f338-90f4-4bc7-a88e-703f411d142d/d1ed73e4-c1b9-4c3c-92fa-aab3b987dbb3.png" alt="fomo | fomo👀: Cinematic &amp; talking-head ads for a social trading app logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>fomo | fomo👀: Cinematic &amp; talking-head ads for a social trading app</h2>
+          <p class="deal-subtitle">fomo</p>
+          <p class="deal-pay">Paid ads campaign. Pay is not published yet; ask before you film.</p>
+          <a class="apply" href="https://launchpoint.sh/ios?code=FOMOFOF2P9" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="liquid app liquid">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/351b0248-6ead-4741-bae6-e81726e7a91d/6ac119d3-c714-4644-adea-fb13c8cb186a.jpeg" alt="Liquid App logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Liquid App</h2>
+          <p class="deal-subtitle">Liquid</p>
+          <p class="deal-pay">View bonuses across 10 tiers, up to $10,035</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (10)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$39</td></tr>
+              <tr><td>10,000</td><td>$75</td></tr>
+              <tr><td>25,000</td><td>$135</td></tr>
+              <tr><td>50,000</td><td>$235</td></tr>
+              <tr><td>100,000</td><td>$435</td></tr>
+              <tr><td>250,000</td><td>$1,035</td></tr>
+              <tr><td>500,000</td><td>$2,035</td></tr>
+              <tr><td>1,000,000</td><td>$4,035</td></tr>
+              <tr><td>1,250,000</td><td>$5,035</td></tr>
+              <tr><td>2,500,000</td><td>$10,035</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=LIQUIDBRJ5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="creatify ugc creatify">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/1f499c13-ebec-48c5-b441-69d07356278d/31e1c7cd-2a41-43f6-9c79-f10948575458.png" alt="Creatify UGC logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Creatify UGC</h2>
+          <p class="deal-subtitle">Creatify</p>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$45</td></tr>
+              <tr><td>10,000</td><td>$60</td></tr>
+              <tr><td>25,000</td><td>$90</td></tr>
+              <tr><td>50,000</td><td>$150</td></tr>
+              <tr><td>100,000</td><td>$300</td></tr>
+              <tr><td>250,000</td><td>$750</td></tr>
+              <tr><td>500,000</td><td>$1,500</td></tr>
+              <tr><td>1,000,000</td><td>$2,500</td></tr>
+              <tr><td>2,000,000</td><td>$4,500</td></tr>
+              <tr><td>3,000,000</td><td>$6,500</td></tr>
+              <tr><td>4,000,000</td><td>$8,500</td></tr>
+              <tr><td>5,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=CREATIWHBU" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="free korean skincare + gym bag! glowbeast">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/a7654199-0be6-41a5-8c9e-edcea3be6ef4/e1ed6456-47c3-4323-9630-49f332e690f2.png" alt="Free Korean Skincare + Gym Bag! logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Free Korean Skincare + Gym Bag!</h2>
+          <p class="deal-subtitle">glowbeast</p>
+          <p class="deal-pay">$50 flat fee (total cap $50)</p>
+          <a class="apply" href="https://launchpoint.sh/ios?code=FREEKO4MCN" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="pure interactive | pure: poker &amp; mahjong pure interactive">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/ec481f3e-f3a5-470d-9e12-510a1c1bde12/e1be87de-7fce-4051-923f-aad453642d35.png" alt="Pure Interactive | Pure: Poker &amp; Mahjong logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Pure Interactive | Pure: Poker &amp; Mahjong</h2>
+          <p class="deal-subtitle">Pure Interactive</p>
+          <p class="deal-pay">Paid ads campaign. Pay is not published yet; ask before you film.</p>
+          <a class="apply" href="https://launchpoint.sh/ios?code=PUREINQ42C" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="suno ai music suno">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/5ccdc634-77eb-4308-a27b-bcd6dec4197c/21ac4da1-772f-41b9-a4fb-c37445d04d10.png" alt="Suno AI Music logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Suno AI Music</h2>
+          <p class="deal-subtitle">Suno</p>
+          <p class="deal-pay">View bonuses across 18 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (18)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$40</td></tr>
+              <tr><td>10,000</td><td>$70</td></tr>
+              <tr><td>25,000</td><td>$80</td></tr>
+              <tr><td>50,000</td><td>$95</td></tr>
+              <tr><td>100,000</td><td>$130</td></tr>
+              <tr><td>250,000</td><td>$235</td></tr>
+              <tr><td>500,000</td><td>$410</td></tr>
+              <tr><td>750,000</td><td>$575</td></tr>
+              <tr><td>1,000,000</td><td>$1,000</td></tr>
+              <tr><td>2,000,000</td><td>$2,000</td></tr>
+              <tr><td>3,000,000</td><td>$3,000</td></tr>
+              <tr><td>4,000,000</td><td>$4,000</td></tr>
+              <tr><td>5,000,000</td><td>$5,000</td></tr>
+              <tr><td>6,000,000</td><td>$6,000</td></tr>
+              <tr><td>7,000,000</td><td>$7,000</td></tr>
+              <tr><td>8,000,000</td><td>$8,000</td></tr>
+              <tr><td>9,000,000</td><td>$9,000</td></tr>
+              <tr><td>10,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=SUNOAIC9CV" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="uber eats grocery made easy uber">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/60eeb774-71ea-43fd-89b1-61cc8537c850/b48a87d8-07d5-46a1-8669-f94a694f9047.png" alt="Uber Eats Grocery Made Easy logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Uber Eats Grocery Made Easy</h2>
+          <p class="deal-subtitle">Uber</p>
+          <p class="deal-pay">$300 flat fee (total cap $300)</p>
+          <a class="apply" href="https://launchpoint.sh/ios?code=UBEREA4HJ5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="krea.ai | ads krea.ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/c10058f7-5b87-43dc-aaec-874d0fe720b9/f6aed198-7f69-4a06-84ec-a6986f50cdcd.png" alt="Krea.Ai | Ads logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Krea.Ai | Ads</h2>
+          <p class="deal-subtitle">Krea.Ai</p>
+          <p class="deal-pay">Paid ads campaign. Pay is not published yet; ask before you film.</p>
+          <a class="apply" href="https://launchpoint.sh/ios?code=KREAAIAMAA" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="betterspeak betterspeak">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/92d34a6b-3545-43a5-bff5-20a581bdc246/f6fd9eed-1896-448b-b744-d6202d757c88.png" alt="BetterSpeak logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>BetterSpeak</h2>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $1,500</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Spanish or bilingual videos</li>
+            <li>Base $45 per post after 1,000 views</li>
+            <li>Max $1,500 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>5,000</td><td>$20</td></tr>
+              <tr><td>10,000</td><td>$40</td></tr>
+              <tr><td>25,000</td><td>$50</td></tr>
+              <tr><td>50,000</td><td>$65</td></tr>
+              <tr><td>100,000</td><td>$100</td></tr>
+              <tr><td>250,000</td><td>$205</td></tr>
+              <tr><td>500,000</td><td>$380</td></tr>
+              <tr><td>1,000,000</td><td>$730</td></tr>
+              <tr><td>2,000,000</td><td>$900</td></tr>
+              <tr><td>3,000,000</td><td>$1,100</td></tr>
+              <tr><td>4,000,000</td><td>$1,300</td></tr>
+              <tr><td>5,000,000</td><td>$1,500</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=BETTERBE8A" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="openart ai | ads openart ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/campaigns/a8be498c-d4f3-4605-95a8-9239f08b5907/product-images/7a2359eb-d1b5-430f-9819-1b57c9f9e359.png" alt="OpenArt AI | Ads logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>OpenArt AI | Ads</h2>
+          <p class="deal-subtitle">OpenArt AI</p>
+          <p class="deal-pay">Paid ads campaign. Pay is not published yet; ask before you film.</p>
+          <a class="apply" href="https://launchpoint.sh/ios?code=OPENARFP9U" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="pump.fun | paid ads pump.fun">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/a205c8d8-bae9-44aa-97de-9f1f115d07ab/d40a771c-cc1e-462a-ab23-b3dea72dc477.png" alt="Pump.fun | Paid Ads logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Pump.fun | Paid Ads</h2>
+          <p class="deal-subtitle">Pump.fun</p>
+          <p class="deal-pay">Paid ads campaign. Pay is not published yet; ask before you film.</p>
+          <a class="apply" href="https://launchpoint.sh/ios?code=PUMPFU7NT6" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="laurence insights laurence">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/0ecf91b9-3da8-41d9-930c-f3344b150f65/d83b5f05-b68f-4baf-8a4d-9f4583ff5105.png" alt="Laurence Insights logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Laurence Insights</h2>
+          <p class="deal-subtitle">Laurence</p>
+          <p class="deal-pay">View bonuses across 10 tiers, up to $5,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $35 per post after 1,000 views</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (10)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$30</td></tr>
+              <tr><td>10,000</td><td>$65</td></tr>
+              <tr><td>50,000</td><td>$90</td></tr>
+              <tr><td>100,000</td><td>$150</td></tr>
+              <tr><td>250,000</td><td>$400</td></tr>
+              <tr><td>500,000</td><td>$800</td></tr>
+              <tr><td>1,000,000</td><td>$1,500</td></tr>
+              <tr><td>2,000,000</td><td>$2,200</td></tr>
+              <tr><td>3,000,000</td><td>$3,000</td></tr>
+              <tr><td>5,000,000</td><td>$5,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=LAURENMPMC" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="nansen ai campaign nansen ai">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/a0948f67-e426-48b4-af93-b8d7ea0028a6/c582cf69-9ba2-498a-b977-9a5c0aac0485.jpg" alt="Nansen AI Campaign logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Nansen AI Campaign</h2>
+          <p class="deal-subtitle">Nansen AI</p>
+          <p class="deal-pay">View bonuses across 12 tiers, up to $10,000</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>14-day view tracking</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (12)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$45</td></tr>
+              <tr><td>10,000</td><td>$65</td></tr>
+              <tr><td>25,000</td><td>$100</td></tr>
+              <tr><td>50,000</td><td>$160</td></tr>
+              <tr><td>100,000</td><td>$300</td></tr>
+              <tr><td>250,000</td><td>$600</td></tr>
+              <tr><td>500,000</td><td>$1,100</td></tr>
+              <tr><td>1,000,000</td><td>$1,500</td></tr>
+              <tr><td>2,000,000</td><td>$2,000</td></tr>
+              <tr><td>3,000,000</td><td>$3,000</td></tr>
+              <tr><td>5,000,000</td><td>$5,000</td></tr>
+              <tr><td>10,000,000</td><td>$10,000</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=NANSENBZK5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="polymarket polymarket">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/53cac6b4-1242-4ac7-84b5-f92bdebbba18/27399c67-6090-4d32-bec1-c130595cc8b7.png" alt="Polymarket logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Polymarket</h2>
+          <p class="deal-pay">View bonuses across 15 tiers, up to $9,955</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>Base $45 per post after 1,000 views</li>
+            <li>Max $10,000 per video</li>
+            <li>14-day view tracking</li>
+            <li>Up to 21 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (15)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>10,000</td><td>$30</td></tr>
+              <tr><td>50,000</td><td>$105</td></tr>
+              <tr><td>100,000</td><td>$255</td></tr>
+              <tr><td>250,000</td><td>$455</td></tr>
+              <tr><td>500,000</td><td>$755</td></tr>
+              <tr><td>1,000,000</td><td>$1,155</td></tr>
+              <tr><td>2,000,000</td><td>$1,955</td></tr>
+              <tr><td>3,000,000</td><td>$2,955</td></tr>
+              <tr><td>4,000,000</td><td>$3,955</td></tr>
+              <tr><td>5,000,000</td><td>$4,955</td></tr>
+              <tr><td>6,000,000</td><td>$5,955</td></tr>
+              <tr><td>7,000,000</td><td>$6,955</td></tr>
+              <tr><td>8,000,000</td><td>$7,955</td></tr>
+              <tr><td>9,000,000</td><td>$8,955</td></tr>
+              <tr><td>10,000,000</td><td>$9,955</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=POLYMA23HC" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="launchpoint ugc: growth launchpoint">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/93a63d20-d33c-4a03-8c55-6e0bc7544b57/efbe3eb2-1a31-46aa-a35e-61793a9394e0.png" alt="Launchpoint UGC: Growth logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>Launchpoint UGC: Growth</h2>
+          <p class="deal-subtitle">Launchpoint</p>
+          <p class="deal-pay">View bonuses across 13 tiers, up to $2,040.91</p>
+          <ul class="pills" aria-label="Deal details">
+            <li>7-day view tracking</li>
+            <li>Up to 35 posts per week</li>
+          </ul>
+          <details class="bonus">
+            <summary>See bonus tiers (13)</summary>
+            <table><thead><tr><th scope="col">Views</th><th scope="col">Bonus</th></tr></thead><tbody>
+              <tr><td>1,000</td><td>$45.45</td></tr>
+              <tr><td>5,000</td><td>$60.91</td></tr>
+              <tr><td>10,000</td><td>$85.91</td></tr>
+              <tr><td>30,000</td><td>$110.91</td></tr>
+              <tr><td>50,000</td><td>$190.91</td></tr>
+              <tr><td>100,000</td><td>$315.91</td></tr>
+              <tr><td>250,000</td><td>$490.91</td></tr>
+              <tr><td>500,000</td><td>$740.91</td></tr>
+              <tr><td>1,000,000</td><td>$1,140.91</td></tr>
+              <tr><td>2,000,000</td><td>$1,340.91</td></tr>
+              <tr><td>3,000,000</td><td>$1,540.91</td></tr>
+              <tr><td>4,000,000</td><td>$1,740.91</td></tr>
+              <tr><td>5,000,000</td><td>$2,040.91</td></tr>
+            </tbody></table>
+          </details>
+          <a class="apply" href="https://launchpoint.sh/ios?code=LAUNCHVXUM" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+      <article class="deal-card" data-search="histrips | ads histrips">
+        <img class="deal-logo" src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/c3c558d6-56cc-4a06-9538-0bc0b9f6e722/ddb831df-6458-4336-bf36-3e03d9be917a.jpeg" alt="HiStrips | Ads logo" width="48" height="48" loading="lazy">
+        <div class="deal-content">
+          <h2>HiStrips | Ads</h2>
+          <p class="deal-subtitle">HiStrips</p>
+          <p class="deal-pay">Earn 7.5% of the verified sales your ad videos drive. No public post needed; the brand reviews your videos.</p>
+          <a class="apply" href="https://launchpoint.sh/ios?code=HISTRIHU3A" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+        </div>
+      </article>
+    </section>
+    <p class="empty" id="empty-state" hidden>No matching deals.</p>
+    <footer>Every deal needs brand approval after you join, and some brands start new creators on a lower trial pay plan. Pay terms come from Launchpoint and can change. Check the deal page before you film.</footer>
+  </main>
+  <script>
+    (() => {
+      const input = document.getElementById('deal-search');
+      const cards = Array.from(document.querySelectorAll('.deal-card'));
+      const count = document.getElementById('deal-count');
+      const empty = document.getElementById('empty-state');
+      input.addEventListener('input', () => {
+        const query = input.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        for (const card of cards) {
+          const match = card.dataset.search.includes(query);
+          card.hidden = !match;
+          if (match) visible += 1;
+        }
+        count.textContent = `${visible} ${visible === 1 ? 'deal' : 'deals'}`;
+        empty.hidden = visible !== 0;
+      });
+    })();
+  </script>
+</body>
+</html>
