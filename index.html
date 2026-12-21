@@ -240,19 +240,27 @@
     }
 .home-desktop .books { align-items: stretch; }
 .home-desktop .box:hover .mini-shelf .spine:nth-child(3n+1) .spine-body { transform: translateZ(30px) translateY(-6px); }
+.home-desktop .affiliates {
+      display: grid;
+      grid-template-columns: repeat(3, min(26%, 7.5svh));
+      gap: min(6%, 1.6svh);
+      align-content: center;
+      justify-content: center;
+    }
 .home-desktop .affiliates img {
-      position: absolute;
-      width: min(72%, 11svh);
-      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
       object-fit: cover;
-      border-radius: 6px;
-      box-shadow: 0 6px 14px rgba(28, 28, 28, 0.22);
+      border-radius: 22%;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(28, 28, 28, 0.18);
       transition: transform 0.2s ease;
     }
-.home-desktop .affiliates img:nth-child(1) { transform: translate(-14%, -10%) rotate(-5deg); }
-.home-desktop .affiliates img:nth-child(2) { transform: translate(14%, 12%) rotate(4deg); }
-.home-desktop .box:hover .affiliates img:nth-child(1) { transform: translate(-18%, -12%) rotate(-7deg); }
-.home-desktop .box:hover .affiliates img:nth-child(2) { transform: translate(18%, 14%) rotate(6deg); }
+.home-desktop .affiliates img:nth-child(odd) { transform: rotate(-4deg); }
+.home-desktop .affiliates img:nth-child(even) { transform: rotate(3deg); }
+.home-desktop .box:hover .affiliates img:nth-child(odd) { transform: rotate(-6deg) translateY(-3px); }
+.home-desktop .box:hover .affiliates img:nth-child(even) { transform: rotate(5deg) translateY(-3px); }
 .home-desktop .box-photo { padding: 0; overflow: hidden; gap: 0; }
 .home-desktop .box-photo .photo { position: relative; flex: 1; min-height: 0; }
 .home-desktop .box-photo .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 60%; }
@@ -377,7 +385,7 @@
       <li><a href="/about/">About</a></li>
       <li><a href="/now/">Now</a></li>
       <li><a href="/writings/">Writing</a></li>
-      <li><a href="/affiliates/">Affiliates</a></li>
+      <li><a href="/affiliates/">Affiliates/UGC Deals</a></li>
       <li><a href="/bookshelf/">Bookshelf</a></li>
       <li><a href="/contact/">Contact</a></li>
     </ul>
@@ -477,10 +485,14 @@
           <span class="box-path">/affiliates</span>
           <span class="box-arrow" aria-hidden="true">→</span>
           <span class="box-media affiliates" aria-hidden="true">
-            <img src="/assets/home/content-academy.jpg" alt="" loading="lazy">
-            <img src="/assets/home/artec.jpg" alt="" loading="lazy">
+            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/9d47ae4f-d3ad-4696-8111-582a6e5903ce/08e6210f-8511-484f-a7d4-d235eb0f2bc0.png" alt="" width="48" height="48" loading="lazy">
+            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/a57bdc44-5f6e-43ea-9d11-0f6f41b92beb/db140f05-4535-4560-b28a-04da58877363.png" alt="" width="48" height="48" loading="lazy">
+            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/ddfbad1d-bd8b-4a9a-8586-605e197cf1c1/85596f12-920d-4fff-b199-e4b97a6581c4.png" alt="" width="48" height="48" loading="lazy">
+            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/80ddc88b-6c1c-402c-aa11-c220adc912db/f97db9c4-79c7-40b1-9221-7c837cf99c41.jpeg" alt="" width="48" height="48" loading="lazy">
+            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/c10058f7-5b87-43dc-aaec-874d0fe720b9/f6aed198-7f69-4a06-84ec-a6986f50cdcd.png" alt="" width="48" height="48" loading="lazy">
+            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/5ccdc634-77eb-4308-a27b-bcd6dec4197c/21ac4da1-772f-41b9-a4fb-c37445d04d10.png" alt="" width="48" height="48" loading="lazy">
           </span>
-          <span class="box-title">Affiliates</span>
+          <span class="box-title">Affiliates/UGC Deals</span>
         </a>
         <a class="box box-contact" href="/contact/">
           <span class="box-path">/contact</span>
