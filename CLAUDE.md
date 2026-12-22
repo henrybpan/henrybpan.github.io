@@ -95,6 +95,10 @@ Both SVGs live in the DOM and crossfade via `[data-theme]` selectors.
 - Open Graph + Twitter Card meta tags live only on `index.html`; preview image is `/preview.png`; canonical URL is `https://henrybpan.com/`.
 - When adding a new themed page: include the anti-flash inline script + `<link rel="stylesheet" href="/assets/theme.css?v=N">` + `<script src="/assets/theme.js?v=N" defer></script>` + the `.theme-toggle` button markup, and use CSS variables (`var(--fg)` etc.) instead of hardcoded color literals. The `?v=N` query string busts the Cloudflare + browser cache whenever `theme.css` or `theme.js` changes — bump the number across all themed pages in lockstep whenever you edit either file (theme.css currently `v=14`).
 
+## Mobile (`/assets/mobile.css`)
+
+Every inner page links `/assets/mobile.css?v=N` as the LAST thing in `<head>` with `media="(max-width: 759px)"`. It gives phones the homepage look (flat cream, Satoshi, centred name + title) on both `minimal.css` and older `theme.css` pages. Desktop is unaffected. Add the link to new pages; bump `?v=N` everywhere when the file changes. Not used by `/`, `/card`, `/archive`.
+
 ## Accountability dashboard
 
 The homepage (`index.html`) is a Camel-pack accountability dashboard.
