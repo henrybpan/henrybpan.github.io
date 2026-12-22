@@ -28,10 +28,12 @@
     .page-head .intro {
       font-family: var(--font-body);
       color: var(--ink-mut);
-      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-      line-height: 1.6;
-      max-width: 32rem;
+      /* scales with the screen so it never runs past two lines */
+      font-size: clamp(0.6rem, 3.1vw, 1rem);
+      line-height: 1.5;
+      max-width: 36rem;
       margin: 0 auto;
+      text-wrap: balance;
     }
 
     .essays-list {
@@ -121,12 +123,12 @@
     <div class="fish" aria-hidden="true"><svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15 C 12 0, 35 0, 45 15 C 50 11, 55 8, 58 5"/><path d="M2 15 C 12 30, 35 30, 45 15 C 50 19, 55 22, 58 25"/></svg></div>
 
     <ul class="essays-list">
-      <li><a href="/essays/tattoos-are-for-the-non-risk-takers"><span class="essay-title">tattoos are for the non-risk takers</span><span class="essay-date">DEC · MMXXVI</span></a></li>
-      <li><a href="/essays/the-case-for-homegirls"><span class="essay-title">the case for homegirls</span><span class="essay-date">NOV · MMXXVI</span></a></li>
-      <li><a href="/essays/how-to-make-your-first-video"><span class="essay-title">how to make your first video</span><span class="essay-date">NOV · MMXXV</span></a></li>
-      <li><a href="/essays/why-do-people-watch-me"><span class="essay-title">why do people watch me?</span><span class="essay-date">JUL · MMXXV</span></a></li>
-      <li><a href="/essays/on-burnout"><span class="essay-title">on burnout</span><span class="essay-date">JUL · MMXXV</span></a></li>
-      <li><a href="/essays/pursuing-greatness"><span class="essay-title">pursuing greatness</span><span class="essay-date">JUL · MMXXV</span></a></li>
+      <li><a href="/essays/tattoos-are-for-the-non-risk-takers"><span class="essay-title">tattoos are for the non-risk takers</span><span class="essay-date">DEC 2026</span></a></li>
+      <li><a href="/essays/the-case-for-homegirls"><span class="essay-title">the case for homegirls</span><span class="essay-date">NOV 2026</span></a></li>
+      <li><a href="/essays/how-to-make-your-first-video"><span class="essay-title">how to make your first video</span><span class="essay-date">NOV 2025</span></a></li>
+      <li><a href="/essays/why-do-people-watch-me"><span class="essay-title">why do people watch me?</span><span class="essay-date">JUL 2025</span></a></li>
+      <li><a href="/essays/on-burnout"><span class="essay-title">on burnout</span><span class="essay-date">JUL 2025</span></a></li>
+      <li><a href="/essays/pursuing-greatness"><span class="essay-title">pursuing greatness</span><span class="essay-date">JUL 2025</span></a></li>
     </ul>
 
     <div class="cta"><a href="/contact">want to get in touch? &rarr;</a></div>
