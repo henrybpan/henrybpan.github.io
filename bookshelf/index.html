@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
   <link rel="stylesheet" href="/assets/site.css?v=1">
-  <link rel="stylesheet" href="/assets/spines.css?v=5">
+  <link rel="stylesheet" href="/assets/spines.css?v=6">
   <style>
     body { overflow-x: hidden; }
     /* The name, title and search share the reading column; the shelves run full width. */
@@ -44,7 +44,7 @@
     .detail-book { justify-self: end; perspective: 1800px; cursor: grab; touch-action: pan-y; user-select: none; }
     .detail-book.is-grabbing { cursor: grabbing; }
     /* Rest pose: turned 22° so the spine shows on the left. Opens from spine-on (90°). */
-    .book3d { --w: min(340px, 34vw); --d: 26px; position: relative; width: var(--w); aspect-ratio: var(--ar, 2 / 3); transform-style: preserve-3d; transform: rotateY(var(--ry, 90deg)) rotateX(var(--rx, 0deg)); transition: transform 1s cubic-bezier(.2, .75, .2, 1); }
+    .book3d { --w: min(340px, 34vw); --d: calc(var(--w) / (var(--ar, 2 / 3)) * var(--thick, .1)); position: relative; width: var(--w); aspect-ratio: var(--ar, 2 / 3); transform-style: preserve-3d; transform: rotateY(var(--ry, 90deg)) rotateX(var(--rx, 0deg)); transition: transform 1s cubic-bezier(.2, .75, .2, 1); }
     .detail.open .book3d { --ry: 22deg; --rx: 3deg; }
     .book3d.is-follow { transition: transform .3s ease-out; }
     .book3d.is-drag { transition: none; }
@@ -56,6 +56,7 @@
     .book3d-back { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); background: var(--spine, #555); filter: brightness(.75); }
     .book3d-spine { top: 0; height: 100%; width: var(--d); left: calc(var(--d) / -2); transform: rotateY(-90deg); background-color: var(--spine, #555); background-image: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.08) 45%, rgba(0,0,0,.3)); color: var(--spine-ink, #f4f1ec); display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .book3d-spine span { writing-mode: vertical-rl; font-family: var(--body); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 90%; }
+    .book3d-spine img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
     .book3d-pages { top: 1.5%; height: 97%; width: var(--d); left: calc(100% - var(--d) / 2); transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #ece6d8 0 1px, #d9d2c2 1px 2px); }
     .detail-shadow { width: 80%; height: 24px; margin: 1.5rem auto 0; border-radius: 50%; background: radial-gradient(rgba(0,0,0,.5), rgba(0,0,0,0) 70%); }
     .detail-info { max-width: 34rem; }
@@ -75,7 +76,7 @@
       .detail-bar { padding: .75rem 1rem; }
       .detail-body { grid-template-columns: 1fr; gap: 2rem; width: calc(100% - 2.5rem); padding-top: 1.5rem; }
       .detail-book { justify-self: center; }
-      .book3d { --w: min(210px, 58vw); --d: 18px; }
+      .book3d { --w: min(210px, 58vw); }
       .detail-info { text-align: center; margin: 0 auto; }
       .detail-tags { justify-content: center; }
     }
@@ -120,7 +121,7 @@
         <div class="book3d" id="detail-book3d">
           <div class="book3d-back"></div>
           <div class="book3d-pages"></div>
-          <div class="book3d-spine"><span id="detail-spine-title"></span></div>
+          <div class="book3d-spine" id="detail-spine"><span id="detail-spine-title"></span></div>
           <div class="book3d-front" id="detail-cover"></div>
         </div>
         <div class="detail-shadow"></div>
@@ -138,6 +139,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/bookshelf.js?v=6"></script>
+  <script type="module" src="/assets/bookshelf.js?v=7"></script>
 </body>
 </html>

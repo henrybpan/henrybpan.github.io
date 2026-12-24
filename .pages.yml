@@ -55,6 +55,15 @@ content:
         type: image
         options:
           path: assets/books/spines
+      - name: height_in
+        label: Height in inches (optional — sets the book's size on the shelf)
+        type: number
+      - name: thickness_in
+        label: Spine thickness in inches (optional)
+        type: number
+      - name: spine_other_edition
+        label: Spine photo is a different edition from the cover
+        type: boolean
       - name: url
         label: Link (optional, for online essays)
         type: string

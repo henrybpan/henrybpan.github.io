@@ -3,11 +3,12 @@
 
 .shelf { position: relative; }
 .shelf-row {
+  --in: clamp(32px, 4.4svh, 42px); /* one real inch on the shelf */
   display: flex;
   align-items: flex-end;
   gap: 2px;
   overflow-x: auto;
-  padding: 4rem max(4rem, calc((100vw - 80rem) / 2)) 1.5rem;
+  padding: 2.5rem max(4rem, calc((100vw - 80rem) / 2)) 0;
   perspective: 1400px;
   scrollbar-width: none;
   touch-action: pan-x;
@@ -25,6 +26,8 @@
   position: relative;
   flex-shrink: 0;
   display: block;
+  width: calc(var(--t) * var(--in));
+  height: calc(var(--h) * var(--in));
   padding: 0;
   border: 0;
   background: none;
@@ -88,6 +91,9 @@
 /* Soft roundness at the edges — the only effect layer */
 .spine-edge { inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.22), rgba(0,0,0,0) 18%, rgba(255,255,255,.06) 50%, rgba(0,0,0,0) 82%, rgba(0,0,0,.2)); }
 .spine-photo { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Photos carry their own light, so they get a softer edge than typeset spines. */
+.spine--photo .spine-edge { background: linear-gradient(90deg, rgba(0,0,0,.2), rgba(0,0,0,0) 9%, rgba(255,255,255,.05) 45%, rgba(0,0,0,0) 88%, rgba(0,0,0,.24)); }
+.spine--photo .spine-body { background: none; }
 
 /* Homepage preview: the real shelf at full size, zoomed down by home-shelf.js to fit */
 .mini-shelf { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }

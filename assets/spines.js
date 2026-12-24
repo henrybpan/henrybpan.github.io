@@ -37,11 +37,13 @@ export async function loadBooks() {
 export function spineMetrics(book) {
   const seed = hash(book.title);
   const lenBias = Math.min(book.title.length, 40) / 40; // longer titles → a bit wider
+  const inches = (value, fallback) => (Number(value) > 0 ? Number(value) : fallback);
+  // Real books stand straight; only typeset spines get a small random lean.
   return {
-    width: Math.round(pick(seed, 0, 26, 34) + lenBias * 8),
-    height: Math.round(pick(seed, 7, 215, 245)),
-    lean: (pick(seed, 13, -1.2, 1.2)).toFixed(2),
-    depth: Math.round(pick(seed, 19, -6, 4)),
+    thickness: inches(book.thickness_in, pick(seed, 0, 0.9, 1.2) + lenBias * 0.25),
+    height: inches(book.height_in, pick(seed, 7, 7.7, 8.8)),
+    lean: book.spine ? 0 : (pick(seed, 13, -1.2, 1.2)).toFixed(2),
+    depth: book.spine ? 0 : Math.round(pick(seed, 19, -6, 4)),
     fallback: FALLBACK_COLORS[seed % FALLBACK_COLORS.length],
   };
 }
@@ -134,13 +136,17 @@ function el(tag, className, text) {
 
 const surname = (author) => (author ? author.split(/\s+/).pop() : '');
 
-// A real spine photo (book.spine), shown as-is.
-function photoFace(face, book, onFail) {
+// A real spine photo (book.spine), shown as-is. Without a measured thickness,
+// the photo's own proportions set how thick the book looks.
+function photoFace(face, book, { onSize, onFail }) {
   const img = el('img', 'spine-photo');
   img.alt = '';
   img.decoding = 'async';
   img.loading = 'lazy';
   img.addEventListener('error', onFail);
+  if (!(Number(book.thickness_in) > 0)) {
+    img.addEventListener('load', () => onSize(img.naturalWidth / img.naturalHeight));
+  }
   img.src = book.spine;
   face.append(img, el('span', 'spine-edge'));
 }
@@ -157,7 +163,7 @@ function typeFace(face, book) {
  * Build one spine. `tag` is 'button' on /bookshelf (opens the detail view) and
  * 'span' in the homepage preview, which is already wrapped in a link.
  */
-export function buildSpine(book, { tag = 'button', scale = 1 } = {}) {
+export function buildSpine(book, { tag = 'button' } = {}) {
   const m = spineMetrics(book);
   const spine = el(tag, 'spine');
   if (tag === 'button') {
@@ -165,8 +171,9 @@ export function buildSpine(book, { tag = 'button', scale = 1 } = {}) {
     spine.setAttribute('aria-label', `${book.title}${book.author ? ` by ${book.author}` : ''}`);
     spine.dataset.slug = book.slug;
   }
-  spine.style.width = `${Math.round(m.width * scale)}px`;
-  spine.style.height = `${Math.round(m.height * scale)}px`;
+  // Sizes are in real inches; spines.css sets how many pixels an inch is (--in).
+  spine.style.setProperty('--h', m.height);
+  spine.style.setProperty('--t', m.thickness);
   spine.style.setProperty('--lean', `${m.lean}deg`);
   spine.style.setProperty('--depth', `${m.depth}px`);
   applyColor(spine, hexToRgb(m.fallback));
@@ -176,10 +183,14 @@ export function buildSpine(book, { tag = 'button', scale = 1 } = {}) {
   if (book.cover) tintFromCover(spine, book.cover);
   if (book.spine) {
     spine.classList.add('spine--photo');
-    photoFace(face, book, () => {
-      spine.classList.remove('spine--photo');
-      face.replaceChildren();
-      typeFace(face, book);
+    photoFace(face, book, {
+      onSize: (ratio) => spine.style.setProperty('--t', m.height * ratio),
+      onFail: () => {
+        console.warn(`spines: no photo at ${book.spine}`);
+        spine.classList.remove('spine--photo');
+        face.replaceChildren();
+        typeFace(face, book);
+      },
     });
   } else {
     typeFace(face, book);

@@ -1,4 +1,4 @@
-import { loadBooks, buildSpine } from './spines.js?v=4';
+import { loadBooks, buildSpine, spineMetrics } from './spines.js?v=5';
 
 const SHELVES = [
   { status: 'Reading', title: 'Currently reading' },
@@ -58,6 +58,25 @@ function render() {
 
 const STATUS_LABEL = Object.fromEntries(SHELVES.map((x) => [x.status, x.title]));
 
+// The 3D book wears the same spine photo and thickness as the one on the shelf,
+// unless that photo is of a different edition than the cover.
+function fillDetailSpine(book) {
+  const face = $('detail-spine');
+  const title = $('detail-spine-title');
+  const { thickness, height } = spineMetrics(book);
+  book3d().style.setProperty('--thick', (thickness / height).toFixed(4));
+  title.textContent = book.title;
+  title.hidden = false;
+  face.querySelector('img')?.remove();
+  if (!book.spine || book.spine_other_edition) return;
+  const img = el('img');
+  img.alt = '';
+  img.addEventListener('load', () => { title.hidden = true; });
+  img.addEventListener('error', () => img.remove());
+  img.src = book.spine;
+  face.append(img);
+}
+
 function fillDetail(book, index) {
   const detail = $('detail');
   const spine = document.querySelector(`.spine[data-slug="${book.slug}"]`);
@@ -81,7 +100,7 @@ function fillDetail(book, index) {
     book3d().style.removeProperty('--ar');
     cover.append(el('span', 'placeholder', book.title));
   }
-  $('detail-spine-title').textContent = book.title;
+  fillDetailSpine(book);
   $('detail-pos').textContent = `${index + 1} / ${visible.length}`;
   $('detail-status').textContent = STATUS_LABEL[book.status] || book.status;
   $('detail-title').textContent = book.title;

@@ -5,7 +5,11 @@
     "medium": "Book",
     "status": "Reading",
     "lindy": false,
-    "cover": "/assets/books/how-to-win-friends.jpg"
+    "cover": "/assets/books/how-to-win-friends.jpg",
+    "spine": "/assets/books/spines/how-to-win-friends.jpg",
+    "height_in": 7.8,
+    "thickness_in": 0.75,
+    "spine_other_edition": true
   },
   {
     "title": "Red Notice",
@@ -13,7 +17,10 @@
     "medium": "Book",
     "status": "Reading",
     "lindy": false,
-    "cover": "/assets/books/red-notice.jpg"
+    "cover": "/assets/books/red-notice.jpg",
+    "spine": "/assets/books/spines/red-notice.jpg",
+    "height_in": 8.4,
+    "thickness_in": 0.95
   },
   {
     "title": "The Creative Act",
@@ -21,7 +28,10 @@
     "medium": "Book",
     "status": "Reading",
     "lindy": false,
-    "cover": "/assets/books/creative-act.jpg"
+    "cover": "/assets/books/creative-act.jpg",
+    "spine": "/assets/books/spines/creative-act.jpg",
+    "height_in": 8.6,
+    "thickness_in": 1.18
   },
   {
     "title": "The Shadow Drawing",
@@ -29,7 +39,10 @@
     "medium": "Book",
     "status": "Reading",
     "lindy": false,
-    "cover": "/assets/books/the-shadow-drawing.jpg"
+    "cover": "/assets/books/the-shadow-drawing.jpg",
+    "spine": "/assets/books/spines/the-shadow-drawing.jpg",
+    "height_in": 9.3,
+    "thickness_in": 1.22
   },
   {
     "title": "The War of Art",
@@ -37,7 +50,10 @@
     "medium": "Book",
     "status": "Reading",
     "lindy": false,
-    "cover": "/assets/books/the-war-of-art.jpg"
+    "cover": "/assets/books/the-war-of-art.jpg",
+    "spine": "/assets/books/spines/the-war-of-art.jpg",
+    "height_in": 8,
+    "thickness_in": 0.62
   },
   {
     "title": "A Little Life",
@@ -45,7 +61,10 @@
     "medium": "Book",
     "status": "Read",
     "lindy": false,
-    "cover": "/assets/books/a-little-life.jpg"
+    "cover": "/assets/books/a-little-life.jpg",
+    "spine": "/assets/books/spines/a-little-life.jpg",
+    "height_in": 8,
+    "thickness_in": 1.25
   },
   {
     "title": "Kitchen Confidential",
@@ -53,7 +72,10 @@
     "medium": "Book",
     "status": "To read",
     "lindy": false,
-    "cover": "/assets/books/kitchen-confidential.jpg"
+    "cover": "/assets/books/kitchen-confidential.jpg",
+    "spine": "/assets/books/spines/kitchen-confidential.jpg",
+    "height_in": 7.8,
+    "thickness_in": 0.88
   },
   {
     "title": "Ogilvy on Advertising",
@@ -61,7 +83,10 @@
     "medium": "Book",
     "status": "To read",
     "lindy": false,
-    "cover": "/assets/books/ogilvy-on-advertising.jpg"
+    "cover": "/assets/books/ogilvy-on-advertising.jpg",
+    "spine": "/assets/books/spines/ogilvy-on-advertising.jpg",
+    "height_in": 9.9,
+    "thickness_in": 0.86
   },
   {
     "title": "Antifragile",
@@ -69,7 +94,10 @@
     "medium": "Book",
     "status": "To read",
     "lindy": false,
-    "cover": "/assets/books/antifragile.jpg"
+    "cover": "/assets/books/antifragile.jpg",
+    "spine": "/assets/books/spines/antifragile.jpg",
+    "height_in": 8,
+    "thickness_in": 1.1
   },
   {
     "title": "Thinking, Fast and Slow",
@@ -77,7 +105,10 @@
     "medium": "Book",
     "status": "To read",
     "lindy": false,
-    "cover": "/assets/books/thinking-fast-and-slow.jpg"
+    "cover": "/assets/books/thinking-fast-and-slow.jpg",
+    "spine": "/assets/books/spines/thinking-fast-and-slow.jpg",
+    "height_in": 8.2,
+    "thickness_in": 1.25
   },
   {
     "title": "Confessions",
@@ -85,31 +116,11 @@
     "medium": "Book",
     "status": "To read",
     "lindy": false,
-    "cover": "/assets/books/confessions.jpg"
-  },
-  {
-    "title": "Augustine of Hippo: A Biography",
-    "author": "Peter Brown",
-    "medium": "Book",
-    "status": "To read",
-    "lindy": false,
-    "cover": "/assets/books/augustine-of-hippo.jpg"
-  },
-  {
-    "title": "Christ and Culture",
-    "author": "H. Richard Niebuhr",
-    "medium": "Book",
-    "status": "To read",
-    "lindy": false,
-    "cover": "/assets/books/christ-and-culture.jpg"
-  },
-  {
-    "title": "The Sports Gene",
-    "author": "David Epstein",
-    "medium": "Book",
-    "status": "To read",
-    "lindy": false,
-    "cover": "/assets/books/sports-gene.jpg"
+    "cover": "/assets/books/confessions.jpg",
+    "spine": "/assets/books/spines/confessions.jpg",
+    "height_in": 7.7,
+    "thickness_in": 0.8,
+    "spine_other_edition": true
   },
   {
     "title": "Zero to One",
@@ -117,7 +128,10 @@
     "medium": "Book",
     "status": "Reading",
     "lindy": false,
-    "cover": "/assets/books/zero-to-one.jpg"
+    "cover": "/assets/books/zero-to-one.jpg",
+    "spine": "/assets/books/spines/zero-to-one.jpg",
+    "height_in": 8.5,
+    "thickness_in": 0.85
   },
   {
     "title": "Siddhartha",
@@ -125,7 +139,10 @@
     "medium": "Book",
     "status": "Reading",
     "lindy": false,
-    "cover": "/assets/books/siddhartha.jpg"
+    "cover": "/assets/books/siddhartha.jpg",
+    "spine": "/assets/books/spines/siddhartha.jpg",
+    "height_in": 6.9,
+    "thickness_in": 0.5
   },
   {
     "title": "The Godfather",
