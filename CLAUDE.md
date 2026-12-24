@@ -15,7 +15,7 @@ Push to `main` → GitHub Pages auto-deploys. The custom domain `henrybpan.com` 
 The site is a collection of standalone HTML files. Each page is self-contained with all *page-specific* CSS inlined in `<style>` tags and JS inlined in `<script>` tags. The **one exception** is the sitewide theme system, which is shared via `/assets/theme.css` + `/assets/theme.js` — see "Theming" below.
 
 **Page structure:**
-- `index.html` — Landing page (chester.how-style single-column scroll; hero + labeled section blocks routing to Director / Writing / Reading / Results / Text / About)
+- `index.html` — Landing page (Friedrich painting cover on desktop, a letter on phones; see "Home page" below)
 - `card/index.html` — The old flip business card, preserved as an easter egg. `noindex`. Linked from the homepage footer ("see the old card →"). Keeps its own cinematic dark aesthetic — does NOT participate in the sitewide light/dark theme.
 - `director/index.html` — Paid offer page (DWY $750 / DFY $1,500). Has FAQ, testimonials grid, inverted final CTA block.
 - `director/welcome/index.html` — Post-payment welcome page (GitHub username capture form). `noindex`.
@@ -33,12 +33,13 @@ The site is a collection of standalone HTML files. Each page is self-contained w
 - Visual direction on post-redesign pages (everything except `/card`): generous whitespace, serif-only, em-dash-prefix section links, tracked-caps labels.
 - The `/card` page keeps the original Bateman-inspired cinematic aesthetic — warm near-black `#1C0A06` bg with cream surface — that's intentional and must stay.
 
-**Home page (`index.html`) — new layout:**
-1. Anti-flash inline `<script>` at very top of `<head>` sets `data-theme` before first paint.
-2. Floating `.theme-toggle` button (top-right, fixed position).
-3. Hero: monogram watermark (absolute-positioned, low opacity, `filter: invert(1)` in dark mode), `h1.name`, italic tagline, 3-paragraph intro (with inline links — UVA → virginia.edu, "AI creative director" → /director, "read" → /lindy-library, "write" → /essays), two CTA buttons (`.btn-primary` "Install your AI creative director" → `/director`, `.btn-secondary` "Join my textletter" → `/text`).
-4. 6 `.section` blocks, each with `.section-label` (tracked caps), `.section-link` (em-dash ::before pseudo-element), `.section-title`, `.section-blurb`.
-5. Footer: social SVGs (IG/YT/X/email), copyright.
+**Home page (`index.html`) — "Wanderer above the Sea of Fog":**
+- Self-contained: does not use `theme.css`, `minimal.css` or `mobile.css`. Advercase headings, Newsreader body. Colours are taken from the painting (fog, coat, rock).
+- **Phone (< 900px):** a plain letter — name, socials, intro, three links (video / essays / call), small link row. No painting, and phones do not download it.
+- **Desktop (≥ 900px):** full-screen painting (`/assets/home/wanderer.jpg`) with "Henry" and "Pan" either side of the man. Scrolling raises `/assets/home/fog.webp` over it (`--rise`, 0 to 1) and the same letter comes up out of the fog.
+- `--paper` must match the solid colour baked into `fog.webp` (`#e8eaf0`), or a seam shows.
+- `.fog-rises` on `<html>` turns the effect on. Without JS or with reduced motion, the cover is still and the text sits below it.
+- The latest video ID is hardcoded in the "Watch my latest video" link (both `href` and `data-youtube-video`). Phones try the YouTube app first.
 
 **Card page (`/card/index.html`) — preserved easter egg:**
 - Verbatim copy of the pre-redesign homepage.
@@ -101,7 +102,7 @@ Every inner page links `/assets/mobile.css?v=N` as the LAST thing in `<head>` wi
 
 ## Accountability dashboard
 
-The homepage (`index.html`) is a Camel-pack accountability dashboard.
+The homepage used to be a Camel-pack accountability dashboard. It no longer renders this data; the build below still publishes devotionals.
 
 **Publishing a devotional:** add `_devotionals/YYYY-MM-DD-slug.md` with frontmatter
 `title:` + `date:` (YYYY-MM-DD), body in markdown. Then run

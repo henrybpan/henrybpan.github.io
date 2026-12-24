@@ -12,334 +12,143 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://henrybpan.com/">
   <title>Henry Pan</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="/assets/minimal.css?v=2">
-  <link rel="stylesheet" href="/assets/spines.css?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap">
+  <link rel="preload" href="/assets/fonts/advercase-bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="/assets/home/wanderer.jpg" as="image" media="(min-width: 900px)">
+  <script>
+    // The rising fog needs JS and motion. Without either, the page is a still cover, then the text.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fog-rises');
+  </script>
   <style>
-    /* Separate layout owners: edit desktop styles without affecting mobile. */
-    .home-desktop { display: none !important; }
-    @media (min-width: 760px) {
-      .home-mobile { display: none !important; }
-      .home-desktop { display: grid !important; }
-    }
-
-.home-mobile { text-align: center; }
-.home-mobile.linkpage {
-      max-width: 30rem;
-      min-height: 100svh;
-      margin: 0 auto;
-      padding: clamp(0.75rem, 2.5svh, 1.5rem) 1.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-.home-mobile .name {
-      font-size: clamp(1.6rem, 7vw, 2rem);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.2;
-      margin: 0;
-    }
-.home-mobile .socials {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      gap: 1.35rem;
-      margin: 0.55rem 0 0;
-      padding: 0;
-    }
-.home-mobile .socials a {
-      display: block;
-      color: var(--mut);
-      padding: 0.35rem;
-      margin: -0.35rem;
-      transition: color 0.15s ease, transform 0.15s ease;
-    }
-.home-mobile .socials a:hover, .home-mobile .socials a:focus-visible { color: var(--ink); transform: translateY(-1px); }
-.home-mobile .socials svg { width: 19px; height: 19px; display: block; fill: currentColor; }
-.home-mobile .video {
-      width: 100%;
-      margin: clamp(0.75rem, 2.5svh, 1.25rem) 0 0;
-      color: var(--ink);
-    }
-.home-mobile .video-kicker {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--mut);
-      margin-bottom: 0.4rem;
-    }
-.home-mobile .video-preview {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      position: relative;
-      display: block;
-      overflow: hidden;
-      background: #1c1c1c;
-    }
-.home-mobile .video-preview img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-.home-mobile .video-preview:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-.home-mobile .video-play {
-      position: absolute;
-      inset: 50% auto auto 50%;
-      width: 3.5rem;
-      height: 3.5rem;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(28, 28, 28, .78);
-      display: grid;
-      place-items: center;
-      transition: background .15s ease, transform .15s ease;
-    }
-.home-mobile .video-play::after {
-      content: '';
-      width: 0;
-      height: 0;
-      margin-left: .25rem;
-      border-top: .55rem solid transparent;
-      border-bottom: .55rem solid transparent;
-      border-left: .85rem solid white;
-    }
-.home-mobile .video-preview:hover .video-play,
-.home-mobile .video-preview:focus-visible .video-play { background: #1c1c1c; transform: translate(-50%, -50%) scale(1.08); }
-.home-mobile .links {
-      list-style: none;
-      margin: clamp(0.65rem, 2svh, 1.25rem) 0 0;
-      padding: 0;
-      width: 100%;
-    }
-.home-mobile .links li { margin: 0; }
-.home-mobile .links a {
-      display: block;
-      padding: clamp(0.2rem, 0.9svh, 0.5rem) 0;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 1.075rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      transition: color 0.15s ease, opacity 0.15s ease;
-    }
-.home-mobile .links a:hover, .home-mobile .links a:focus-visible { color: var(--mut); }
-    @media (max-width: 759px) and (max-height: 520px) {
-.home-mobile.linkpage { padding-block: 0.25rem; }
-.home-mobile .video { margin-top: 0.5rem; }
-.home-mobile .links { margin-top: 0.35rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-.home-mobile * { transition: none !important; } }
-
-/* DESKTOP: wide two-column "garden" — about copy left, section boxes right.
-   Advercase = headers + subheaders, Satoshi = body. Desktop only. */
-@font-face {
+    @font-face {
       font-family: 'Advercase';
       src: url('/assets/fonts/advercase-bold.otf') format('opentype');
       font-weight: 700;
       font-display: swap;
     }
-.home-desktop {
-      --font-head: 'Advercase', var(--font);
-      --font-sub: var(--font-head);
-      min-height: 100svh;
-      padding: clamp(2.5rem, 6vh, 4.5rem) clamp(2rem, 4vw, 4.5rem);
-      display: grid;
-      grid-template-columns: minmax(18rem, 5fr) minmax(0, 7fr);
-      gap: clamp(2.5rem, 5vw, 6rem);
-      align-items: start;
-    }
-.home-desktop .intro { max-width: 34rem; }
-.home-desktop .name {
-      font-family: var(--font-head);
-      font-size: clamp(2.6rem, 4.2vw, 4rem);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.01em;
-      margin: 0;
-    }
-.home-desktop .socials {
-      list-style: none;
-      display: flex;
-      gap: 1.25rem;
-      margin: 1.1rem 0 0;
-      padding: 0;
-    }
-.home-desktop .socials a {
-      display: block;
-      color: var(--mut);
-      padding: 0.35rem;
-      margin: -0.35rem;
-      transition: color 0.15s ease, transform 0.15s ease;
-    }
-.home-desktop .socials a:hover, .home-desktop .socials a:focus-visible { color: var(--ink); transform: translateY(-1px); }
-.home-desktop .socials svg { width: 19px; height: 19px; display: block; fill: currentColor; }
-.home-desktop .about-label {
-      font-family: var(--font-sub);
-      font-size: 1.15rem;
-      margin: clamp(2rem, 5vh, 3rem) 0 0.9rem;
-    }
-.home-desktop .prose p { font-size: 1.02rem; margin-bottom: 0.95em; }
-.home-desktop .prose ul { margin: 0 0 0.95em; padding-left: 1.3em; font-size: 1.02rem; }
-.home-desktop .prose li { margin-bottom: 0.45em; }
-.home-desktop .fn-ref { font-size: 0.72em; vertical-align: super; line-height: 0; text-decoration: none; color: var(--mut); }
 
-.home-desktop .boxes {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(3, minmax(0, 1fr));
-      grid-template-areas:
-        "now now video video"
-        "now now shelf shelf"
-        "write write aff contact";
-      gap: 1rem;
-      height: calc(100svh - 2 * clamp(2.5rem, 6vh, 4.5rem));
+    /* Colours come from the painting: fog, coat, rock. */
+    :root {
+      --paper: #e8eaf0;   /* must match the solid colour baked into /assets/home/fog.webp */
+      --ink: #16211d;
+      --mut: #59625f;
+      --rule: #bfc2c8;
+      --rust: #7a3f22;
+      --head: 'Advercase', Georgia, serif;
+      --body: 'Newsreader', Georgia, serif;
     }
-.home-desktop .box {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.1rem 1.2rem;
-      border: 1px solid var(--rule);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.28);
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
       color: var(--ink);
-      text-decoration: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      font-family: var(--body);
+      font-size: 1.1875rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-.home-desktop .box:hover, .home-desktop .box:focus-visible {
-      border-color: var(--ink);
-      background: rgba(255, 255, 255, 0.5);
-      transform: translateY(-2px);
-    }
-.home-desktop .box:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.home-desktop .box-path { font-size: 0.8rem; color: var(--mut); letter-spacing: 0.02em; }
-.home-desktop .box-arrow { position: absolute; top: 1rem; right: 1.15rem; color: var(--mut); transition: color 0.15s ease, transform 0.15s ease; }
-.home-desktop .box:hover .box-arrow { color: var(--ink); transform: translate(2px, -2px); }
-.home-desktop .box-title {
-      font-family: var(--font-sub);
-      font-size: clamp(1.2rem, 1.6vw, 1.5rem);
-      line-height: 1.1;
-    }
-.home-desktop .box-media {
-      flex: 1;
-      min-height: 0;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-.home-desktop .books { align-items: stretch; }
-.home-desktop .box:hover .mini-shelf .spine:nth-child(3n+1) .spine-body { transform: translateZ(30px) translateY(-6px); }
-.home-desktop .affiliates {
-      display: grid;
-      grid-template-columns: repeat(3, min(26%, 7.5svh));
-      gap: min(6%, 1.6svh);
-      align-content: center;
-      justify-content: center;
-    }
-.home-desktop .affiliates img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border-radius: 22%;
-      background: #fff;
-      box-shadow: 0 4px 10px rgba(28, 28, 28, 0.18);
-      transition: transform 0.2s ease;
-    }
-.home-desktop .affiliates img:nth-child(odd) { transform: rotate(-4deg); }
-.home-desktop .affiliates img:nth-child(even) { transform: rotate(3deg); }
-.home-desktop .box:hover .affiliates img:nth-child(odd) { transform: rotate(-6deg) translateY(-3px); }
-.home-desktop .box:hover .affiliates img:nth-child(even) { transform: rotate(5deg) translateY(-3px); }
-.home-desktop .box-photo { padding: 0; overflow: hidden; gap: 0; }
-.home-desktop .box-photo .photo { position: relative; flex: 1; min-height: 0; }
-.home-desktop .box-photo .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 60%; }
-.home-desktop .box-photo .box-caption { display: flex; justify-content: space-between; align-items: baseline; padding: 0.8rem 1.2rem; }
-.home-desktop .box-photo .box-arrow { color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
 
-.home-desktop .emoji {
-      font-size: 3.4rem;
-      line-height: 1;
-      display: inline-block;
-      transform-origin: 70% 80%;
-    }
-.home-desktop .box:hover .emoji { animation: wave 0.9s ease-in-out; }
-@keyframes wave {
-      0%, 100% { transform: rotate(0); }
-      20%, 60% { transform: rotate(16deg); }
-      40%, 80% { transform: rotate(-8deg); }
-    }
+    .name { font-family: var(--head); font-weight: 700; font-size: 3.4rem; line-height: 0.95; letter-spacing: -0.015em; }
 
-.home-desktop .box-video { grid-area: video; padding: 0; overflow: hidden; gap: 0; }
-.home-desktop .box-photo { grid-area: now; }
-.home-desktop .box-books { grid-area: shelf; }
-.home-desktop .box-writing { grid-area: write; }
-.home-desktop .box-aff { grid-area: aff; }
-.home-desktop .box-contact { grid-area: contact; }
-.home-desktop .essays { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
-.home-desktop .essay-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border-bottom: 1px solid var(--rule); font-size: 0.85rem; line-height: 1.35; }
-.home-desktop .essay-row:last-child { border-bottom: 0; }
-.home-desktop .essay-when { color: var(--mut); font-size: 0.78rem; white-space: nowrap; }
-.home-desktop .video-preview {
-      position: relative;
+    /* PHONE: a letter. No painting. */
+    .cover-stage { display: none; }
+    .letter { max-width: 36rem; margin: 0 auto; padding: 2.6rem 1.5rem 2.5rem; }
+
+    .socials { list-style: none; display: flex; gap: 1.3rem; }
+    .socials a { display: block; padding: 0.35rem; margin: -0.35rem; color: var(--mut); }
+    .socials a:hover { color: var(--rust); }
+    .socials svg { width: 19px; height: 19px; display: block; fill: currentColor; }
+    .letter > .socials { margin: 1rem 0 1.7rem; }
+
+    .words p { margin-bottom: 0.8em; }
+    .words ul { list-style: none; }
+    .words li { position: relative; margin-bottom: 0.6em; padding-left: 1.4em; }
+    .words li::before { content: '\2013'; position: absolute; left: 0; color: var(--rust); }
+
+    .go { list-style: none; margin: 1.7rem 0 1.2rem; border-bottom: 1px solid var(--rule); }
+    .go a {
       display: block;
-      flex: 1;
-      min-height: 0;
-      background: #1c1c1c;
-      overflow: hidden;
+      padding: 0.85rem 0;
+      border-top: 1px solid var(--rule);
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: 1.6rem;
+      line-height: 1.15;
     }
-.home-desktop .video-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 90% center; display: block; transition: transform 0.3s ease; }
-.home-desktop .box-video:hover .video-preview img { transform: scale(1.03); }
-.home-desktop .video-caption { display: flex; justify-content: space-between; align-items: baseline; padding: 0.9rem 1.2rem; }
+    .go a:hover { color: var(--rust); }
 
-    @media (min-width: 760px) and (max-width: 1100px) {
-.home-desktop { grid-template-columns: minmax(16rem, 1fr) minmax(0, 1fr); }
-.home-desktop .boxes {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(4, minmax(0, 1fr));
-      grid-template-areas: "now video" "now shelf" "write aff" "write contact";
-    }
-    }
+    .more { display: flex; flex-wrap: wrap; gap: 0.3rem 0.85rem; color: var(--mut); font-size: 1rem; }
+    .more a:hover { color: var(--rust); }
+    .foot .socials { display: none; }
 
-    @media (min-width: 760px) and (max-height: 820px) {
-.home-desktop .boxes { gap: 0.65rem; }
-.home-desktop .box { padding: 0.75rem; gap: 0.25rem; }
-.home-desktop .box-media { overflow: hidden; }
-.home-desktop .box-video { padding: 0; }
-.home-desktop .box-photo { padding: 0; }
-.home-desktop .about-label { margin-top: 1.2rem; margin-bottom: 0.45rem; }
-.home-desktop .prose p { margin-bottom: 0.55em; }
-.home-desktop .prose li { margin-bottom: 0.2em; }
-.home-desktop .essay-row { padding: 0.2rem 0; font-size: 0.8rem; }
-    }
-    @media (min-width: 760px) and (max-width: 1100px) and (max-height: 820px) {
-.home-desktop { padding-block: 1.5rem; }
-.home-desktop .boxes { height: calc(100svh - 3rem); }
-.home-desktop .name { font-size: 2.4rem; }
-.home-desktop .socials { margin-top: 0.6rem; }
-.home-desktop .prose p, .home-desktop .prose ul { font-size: 0.82rem; line-height: 1.25; }
-    }
+    /* DESKTOP: the painting, then the letter comes up out of the fog. */
+    @media (min-width: 900px) {
+      .cover-stage { display: block; }
+      .cover {
+        --f: min(12.5vw, 25vh);                                   /* name size */
+        --shift: calc(var(--f) * 0.485 - 0.35vw);                 /* moves the man right so the whole name is centred */
+        --w: max(101vw + 2 * var(--shift), 177.78vh);             /* painting width, always covers the window */
+        --h: calc(var(--w) * 0.5625);
+        --y: calc((100vh - var(--h)) * 0.45);
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .painting, .fog {
+        position: absolute;
+        left: calc(50vw + var(--shift) - var(--w) / 2);
+        width: var(--w);
+        background-size: 100% auto;
+        background-repeat: no-repeat;
+      }
+      .painting { top: var(--y); height: var(--h); background-image: url('/assets/home/wanderer.jpg'); }
+      .cover .name {
+        position: absolute;
+        inset: calc(var(--y) + var(--h) * 0.375) 0 auto;
+        font-size: var(--f);
+        display: grid;
+        grid-template-columns: calc(50vw + var(--shift) - var(--w) * 0.05) calc(var(--w) * 0.107) 1fr;
+      }
+      .cover .name span:first-child { text-align: right; }
+      .cover .name span:last-child { grid-column: 3; }
+      .fog {
+        top: 0;
+        height: calc(var(--w) * 0.5);
+        background-image: url('/assets/home/fog.webp');
+        transform: translateY(calc(88vh - var(--rise, 0) * (88vh + var(--w) * 0.36)));
+      }
+      .fog::after { content: ''; position: absolute; inset: calc(100% - 2px) 0 auto; height: 120vh; background: var(--paper); }
 
-    @media (prefers-reduced-motion: reduce) {
-.home-desktop * { transition: none !important; animation: none !important; } }
+      .letter { position: relative; max-width: 38rem; padding: 5rem 0 7rem; font-size: 1.375rem; }
+      .letter > .name, .letter > .socials { display: none; }
+      .go { margin: 3.5rem 0 2rem; }
+      .go a { font-size: 2.4rem; }
+      .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+      .foot .socials { display: flex; }
+
+      .fog-rises .cover-stage { height: 185vh; }
+      .fog-rises .cover { position: sticky; top: 0; }
+      .fog-rises .fog { will-change: transform; }
+      .fog-rises .letter { margin-top: -54vh; padding-top: 0; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <!-- MOBILE: Linktree-style layout. -->
-    <div class="linkpage home-mobile">
-    <h1 class="name">Henry Pan</h1>
+  <!-- Desktop cover. "Wanderer above the Sea of Fog", Caspar David Friedrich, c. 1817. -->
+  <header class="cover-stage">
+    <div class="cover">
+      <div class="painting" role="img" aria-label="Wanderer above the Sea of Fog: a man in a dark green coat, seen from behind, on a mountain peak"></div>
+      <h1 class="name"><span>Henry</span> <span>Pan</span></h1>
+      <div class="fog" aria-hidden="true"></div>
+    </div>
+  </header>
 
+  <main class="letter">
+    <h1 class="name">Henry Pan</h1>
     <ul class="socials">
       <li>
         <a href="https://www.instagram.com/henrybpan" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -373,138 +182,89 @@
       </li>
     </ul>
 
-    <section class="video" aria-label="Latest YouTube video">
-      <span class="video-kicker">Watch my latest youtube video</span>
-      <a class="video-preview" href="https://www.youtube.com/watch?v=38huYlZqCOE" target="_blank" rel="noopener noreferrer" aria-label="Watch my latest video on YouTube" data-youtube-video="38huYlZqCOE">
-        <img src="https://img.youtube.com/vi/38huYlZqCOE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-        <span class="video-play" aria-hidden="true"></span>
-      </a>
-    </section>
+    <div class="words">
+      <p>I hate when people say: "tell me about yourself." What do you want to know?</p>
+      <p>My age? My ethnicity? My religion? My interests? My job?</p>
+      <p>If I told you that I am a 6'0, handsome, funny, smart, humble, Christian Chinese boy who works in startup marketing, what would you actually know about me?</p>
+      <p>I think a better way to know someone is to know their struggles. Here are some of mine:</p>
+      <ul>
+        <li>I used to smoke cigarettes, I'm now 4 months clean but the Camel Blues call my name every time I get tipsy.</li>
+        <li>I've been saying that I'm trying to start writing more. I have not written more.</li>
+        <li>In general, I say I'm going to do things more than I do them.</li>
+        <li>I want a relationship very badly, although I have no business being in a relationship right now.</li>
+      </ul>
+    </div>
 
-    <ul class="links">
-      <li><a href="/about/">About</a></li>
-      <li><a href="/now/">Now</a></li>
-      <li><a href="/writings/">Writing</a></li>
-      <li><a href="/affiliates/">UGC Deals</a></li>
-      <li><a href="/bookshelf/">Bookshelf</a></li>
-      <li><a href="/contact/">Contact</a></li>
+    <ul class="go">
+      <li><a href="https://www.youtube.com/watch?v=38huYlZqCOE" target="_blank" rel="noopener noreferrer" data-youtube-video="38huYlZqCOE">Watch my latest video</a></li>
+      <li><a href="/writings/">Read my essays</a></li>
+      <li><a href="/contact/">Book a call</a></li>
     </ul>
 
-    </div>
-    <!-- DESKTOP: wide two-column layout (about copy left, section boxes right). -->
-    <div class="home-desktop">
-      <section class="intro" aria-label="About">
-        <h1 class="name">Henry Pan</h1>
-        <ul class="socials">
-          <li>
-            <a href="https://www.instagram.com/henrybpan" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.71-2.13 1.38C1.34 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.71 2.13-1.38.67-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.71-1.46-1.38-2.13C21.32 1.34 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.youtube.com/@henrybpan" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.08 0 12 0 12s0 3.92.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.81zM9.55 15.57V8.43L15.82 12z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://henrybpan.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Substack">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.tiktok.com/@henrybpan" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.74a8.16 8.16 0 0 0 4.77 1.52V6.83a4.85 4.85 0 0 1-1.84-.14z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/henrybpan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://x.com/henrypanonx" target="_blank" rel="noopener noreferrer" aria-label="X">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-          </li>
-        </ul>
-
-        <h2 class="about-label">About</h2>
-        <div class="prose">
-          <p>I hate when people say: "tell me about yourself." What do you want to know?</p>
-          <p>My age? My ethnicity? My religion? My interests? My job?</p>
-          <p>If I told you that I am a 6'0, handsome, funny, smart, humble, Christian Chinese boy who works in startup marketing, what would you actually know about me?</p>
-          <p>I think a better way to know someone is to know their struggles. Here are some of mine:</p>
-          <ul>
-            <li>I used to smoke cigarettes, I'm now 4 months clean but the Camel Blues call my name every time I get tipsy.</li>
-            <li>I've been saying that I'm trying to start writing more. I have not written more.</li>
-            <li>In general, I say I'm going to do things more than I do them.</li>
-            <li>I want a relationship very badly, although I have no business being in a relationship right now.</li>
-          </ul>
-          <p><a href="/now/">what i'm doing now →</a></p>
-        </div>
-      </section>
-
-      <nav class="boxes" aria-label="Sections">
-        <a class="box box-video" href="https://www.youtube.com/watch?v=38huYlZqCOE" target="_blank" rel="noopener noreferrer" aria-label="Watch my latest video on YouTube" data-youtube-video="38huYlZqCOE">
-          <span class="video-preview">
-            <img src="/assets/home/video.jpg" alt="" loading="lazy" width="956" height="538">
-          </span>
-          <span class="video-caption">
-            <span class="box-title">Latest video</span>
-            <span class="box-path">youtube ↗</span>
-          </span>
-        </a>
-        <a class="box box-photo" href="/now/">
-          <span class="photo"><img src="/assets/home/now.jpg" alt="" loading="lazy" width="564" height="800"></span>
-          <span class="box-arrow" aria-hidden="true">→</span>
-          <span class="box-caption">
-            <span class="box-title">Now</span>
-            <span class="box-path">/now</span>
-          </span>
-        </a>
-        <a class="box box-writing" href="/writings/">
-          <span class="box-path">/writings</span>
-          <span class="box-arrow" aria-hidden="true">→</span>
-          <span class="box-media essays" aria-hidden="true">
-            <span class="essay-row"><span>tattoos are for the non-risk takers</span><span class="essay-when">Dec 2026</span></span>
-            <span class="essay-row"><span>the case for homegirls</span><span class="essay-when">Nov 2026</span></span>
-            <span class="essay-row"><span>how to make your first video</span><span class="essay-when">Nov 2025</span></span>
-            <span class="essay-row"><span>why do people watch me?</span><span class="essay-when">Jul 2025</span></span>
-            <span class="essay-row"><span>on burnout</span><span class="essay-when">Jul 2025</span></span>
-            <span class="essay-row"><span>pursuing greatness</span><span class="essay-when">Jul 2025</span></span>
-          </span>
-          <span class="box-title">Writing</span>
-        </a>
-        <a class="box box-books" href="/bookshelf/">
-          <span class="box-path">/bookshelf</span>
-          <span class="box-arrow" aria-hidden="true">→</span>
-          <span class="box-media books" aria-hidden="true" data-mini-shelf></span>
-          <span class="box-title">Bookshelf</span>
-        </a>
-        <a class="box box-aff" href="/affiliates/">
-          <span class="box-path">/affiliates</span>
-          <span class="box-arrow" aria-hidden="true">→</span>
-          <span class="box-media affiliates" aria-hidden="true">
-            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/9d47ae4f-d3ad-4696-8111-582a6e5903ce/08e6210f-8511-484f-a7d4-d235eb0f2bc0.png" alt="" width="48" height="48" loading="lazy">
-            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/a57bdc44-5f6e-43ea-9d11-0f6f41b92beb/db140f05-4535-4560-b28a-04da58877363.png" alt="" width="48" height="48" loading="lazy">
-            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/ddfbad1d-bd8b-4a9a-8586-605e197cf1c1/85596f12-920d-4fff-b199-e4b97a6581c4.png" alt="" width="48" height="48" loading="lazy">
-            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/80ddc88b-6c1c-402c-aa11-c220adc912db/f97db9c4-79c7-40b1-9221-7c837cf99c41.jpeg" alt="" width="48" height="48" loading="lazy">
-            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/c10058f7-5b87-43dc-aaec-874d0fe720b9/f6aed198-7f69-4a06-84ec-a6986f50cdcd.png" alt="" width="48" height="48" loading="lazy">
-            <img src="https://cdn.launchpointhq.com/cdn-cgi/image/width=96,format=auto,onerror=redirect/client-icons/5ccdc634-77eb-4308-a27b-bcd6dec4197c/21ac4da1-772f-41b9-a4fb-c37445d04d10.png" alt="" width="48" height="48" loading="lazy">
-          </span>
-          <span class="box-title">UGC Deals</span>
-        </a>
-        <a class="box box-contact" href="/contact/">
-          <span class="box-path">/contact</span>
-          <span class="box-arrow" aria-hidden="true">→</span>
-          <span class="box-media" aria-hidden="true"><span class="emoji">👋</span></span>
-          <span class="box-title">Contact</span>
-        </a>
+    <div class="foot">
+      <nav class="more" aria-label="More pages">
+        <a href="/about/">About</a>
+        <a href="/now/">Now</a>
+        <a href="/affiliates/">UGC Deals</a>
+        <a href="/bookshelf/">Bookshelf</a>
+        <a href="/contact/">Contact</a>
       </nav>
+      <ul class="socials">
+      <li>
+        <a href="https://www.instagram.com/henrybpan" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.71-2.13 1.38C1.34 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.71 2.13-1.38.67-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.71-1.46-1.38-2.13C21.32 1.34 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@henrybpan" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.08 0 12 0 12s0 3.92.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.81zM9.55 15.57V8.43L15.82 12z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://henrybpan.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Substack">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.tiktok.com/@henrybpan" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.74a8.16 8.16 0 0 0 4.77 1.52V6.83a4.85 4.85 0 0 1-1.84-.14z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/henrybpan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://x.com/henrypanonx" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </li>
+    </ul>
     </div>
   </main>
-  <script type="module" src="/assets/home-shelf.js?v=4"></script>
+
   <script>
+    // Desktop: scrolling the first 85% of a screen lifts the fog over the painting.
+    (function () {
+      if (!document.documentElement.classList.contains('fog-rises')) return;
+      var fog = document.querySelector('.fog');
+      var queued = false;
+      function lift() {
+        queued = false;
+        var rise = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.85)));
+        fog.style.setProperty('--rise', rise.toFixed(4));
+      }
+      function queue() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(lift);
+      }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      lift();
+    }());
+
     // Open the YouTube app on phones, with the normal video URL as a fallback.
     (function () {
       var ua = navigator.userAgent || '';
