@@ -5,56 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>UGC Deals — Henry Pan</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/minimal.css?v=2">
+  <link rel="icon" type="image/png" href="/favicon.png?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
   <style>
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper, #f7f8f4); color: var(--ink, #17211d); font-family: Satoshi, system-ui, -apple-system, sans-serif; }
-    [hidden] { display: none !important; }
-    .wrap { width: 100%; max-width: 62rem; margin-inline: auto; padding: 28px 16px 36px; }
-    .home-link { color: var(--mut, #65716b); }
-    .eyebrow { margin: 28px 0 7px; color: var(--mut, #65716b); font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-    .title { margin: 0; font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1.05; letter-spacing: -.045em; }
-    .intro { max-width: 38rem; margin: 14px 0 5px; font-size: 1.08rem; line-height: 1.5; }
-    .disclosure { margin: 0; color: var(--mut, #65716b); font-size: .9rem; }
-    .controls { display: flex; align-items: center; gap: 12px; margin: 24px 0 16px; }
-    .search { width: 100%; min-width: 0; min-height: 48px; padding: 11px 14px; border: 1px solid var(--rule, #dce2dc); border-radius: 12px; background: var(--paper, #fff); color: var(--ink, #17211d); font: inherit; }
-    .count { flex: 0 0 auto; color: var(--mut, #65716b); font-size: .9rem; font-variant-numeric: tabular-nums; }
-    .deal-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .deal-card { display: flex; align-items: flex-start; gap: 13px; padding: 16px; border: 1px solid var(--rule, #dce2dc); border-radius: 16px; background: var(--paper, #fff); box-shadow: 0 2px 8px rgb(23 33 29 / 4%); }
-    .deal-logo { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 12px; object-fit: cover; background: var(--rule, #dce2dc); }
+    .controls { display: flex; align-items: center; gap: 1rem; margin: 1.8rem 0 1.4rem; }
+    .count { flex: 0 0 auto; color: var(--mut); font-size: var(--small); font-variant-numeric: tabular-nums; }
+    .deal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
+    .deal-card { display: flex; align-items: flex-start; gap: 0.9rem; padding: 1.1rem; border: 1px solid var(--rule); }
+    .deal-logo { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 22%; object-fit: cover; background: #fff; }
     .deal-content { min-width: 0; flex: 1; }
-    .deal-content h2 { margin: 1px 0 0; font-size: 1.08rem; line-height: 1.3; }
-    .deal-subtitle { margin: 2px 0 0; color: var(--mut, #65716b); font-size: .87rem; }
-    .deal-pay { margin: 11px 0; font-size: 1rem; font-weight: 700; line-height: 1.4; }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
-    .pills li { padding: 5px 9px; border: 1px solid var(--rule, #dce2dc); border-radius: 999px; color: var(--ink, #17211d); font-size: .78rem; line-height: 1.2; }
-    .bonus { margin: 0 0 13px; color: var(--mut, #65716b); font-size: .88rem; }
-    .bonus summary { min-height: 32px; display: flex; align-items: center; cursor: pointer; font-weight: 500; }
-    .bonus table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: left; font-size: .85rem; }
-    .bonus th, .bonus td { padding: 6px 8px; border-bottom: 1px solid var(--rule, #dce2dc); }
-    .bonus th { color: var(--ink, #17211d); }
-    .apply { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; border-radius: 11px; background: var(--ink, #17211d); color: var(--paper, #fff); font-weight: 700; text-decoration: none; }
-    .apply:hover { opacity: .88; }
-    .empty { padding: 25px 0; color: var(--mut, #65716b); }
-    footer { margin-top: 28px; color: var(--mut, #65716b); font-size: .82rem; line-height: 1.5; }
-    @media (min-width: 700px) { .wrap { padding: 40px 24px 48px; } .deal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (prefers-reduced-motion: no-preference) { .apply { transition: opacity .15s ease; } }
+    .deal-content h2 { font-size: 1.35rem; }
+    .deal-subtitle { color: var(--mut); font-size: 1rem; }
+    .deal-pay { margin: 0.5rem 0 0.7rem; line-height: 1.4; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; margin-bottom: 0.7rem; list-style: none; color: var(--mut); font-size: 1rem; }
+    .bonus { margin-bottom: 0.9rem; color: var(--mut); font-size: 1rem; }
+    .bonus summary { padding: 0.25rem 0; cursor: pointer; }
+    .bonus table { width: 100%; margin-top: 0.4rem; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+    .bonus th, .bonus td { padding: 0.3rem 0.5rem 0.3rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+    .deal-card .button { display: block; }
+    .empty { padding: 1.5rem 0; color: var(--mut); }
+    footer { margin-top: 2rem; }
   </style>
-  <link rel="stylesheet" href="/assets/mobile.css?v=1" media="(max-width: 759px)">
 </head>
 <body>
-  <main class="wrap">
-    <a class="home-link" href="/">← Home</a>
+  <main class="wrap wrap--wide">
+    <a class="home-link" href="/">Henry Pan</a>
     <p class="eyebrow">Paid creator campaigns</p>
     <h1 class="title">UGC Deals</h1>
-    <p class="intro">Brands paying creators right now. Tap a deal to apply through my link.</p>
-    <p class="disclosure">I may earn a referral bonus when you join through these links.</p>
+    <p class="lede">Brands paying creators right now. Tap a deal to apply through my link.</p>
+    <p class="fine">I may earn a referral bonus when you join through these links.</p>
     <div class="controls">
-      <label class="sr-only" for="deal-search">Search deals by brand</label>
+      <label class="visually-hidden" for="deal-search">Search deals by brand</label>
       <input class="search" id="deal-search" type="search" placeholder="Search brands…" autocomplete="off">
       <span class="count" id="deal-count" aria-live="polite">42 deals</span>
     </div>
@@ -82,7 +66,7 @@
               <tr><td>5,000,000</td><td>$10,050</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=HIGGSFAQ7U" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=HIGGSFAQ7U" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="atria ai atria ai">
@@ -112,7 +96,7 @@
               <tr><td>5,000,000</td><td>$9,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=ATRIAA335F" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=ATRIAA335F" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="picsart picsart">
@@ -141,7 +125,7 @@
               <tr><td>10,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=PICSAR2ZG6" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=PICSAR2ZG6" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="artlist artlist">
@@ -169,7 +153,7 @@
               <tr><td>10,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=ARTLIS3QXM" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=ARTLIS3QXM" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="fish audio fish audio">
@@ -199,7 +183,7 @@
               <tr><td>5,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=FISHAUG7UJ" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=FISHAUG7UJ" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="matic robots matic robots">
@@ -227,7 +211,7 @@
               <tr><td>2,000,000</td><td>$3,370</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=MATICRAXZB" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=MATICRAXZB" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="melius melius">
@@ -254,7 +238,7 @@
               <tr><td>5,000,000</td><td>$8,500</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=MELIUSXAHS" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=MELIUSXAHS" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="entropy entropy">
@@ -280,7 +264,7 @@
               <tr><td>1,000,000</td><td>$1,965</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=ENTROPQ27W" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=ENTROPQ27W" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="syren from synthesia synthesia">
@@ -306,7 +290,7 @@
               <tr><td>5,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=SYRENFUT42" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=SYRENFUT42" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="foundable foundable">
@@ -336,7 +320,7 @@
               <tr><td>10,000,000</td><td>$5,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=FOUNDAAMUG" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=FOUNDAAMUG" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="capcut capcut">
@@ -361,7 +345,7 @@
               <tr><td>3,000,000</td><td>$2,950</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=CAPCUT3CQ9" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=CAPCUT3CQ9" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="davinci | ugc davinci ai">
@@ -392,7 +376,7 @@
               <tr><td>5,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=DAVINCNCW2" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=DAVINCNCW2" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="figma weave weave">
@@ -418,7 +402,7 @@
               <tr><td>5,000,000</td><td>$8,500</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=FIGMAWW4BU" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=FIGMAWW4BU" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="invo x lp creator program invo">
@@ -432,7 +416,7 @@
             <li>14-day view tracking</li>
             <li>Up to 21 posts per week</li>
           </ul>
-          <a class="apply" href="https://launchpoint.sh/ios?code=INVOXL2WWC" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=INVOXL2WWC" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="krea ai krea.ai">
@@ -462,7 +446,7 @@
               <tr><td>5,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=KREAAIGHKD" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=KREAAIGHKD" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="heygen ai heygen">
@@ -492,7 +476,7 @@
               <tr><td>5,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=HEYGEN9KT5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=HEYGEN9KT5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="gacha gacha">
@@ -517,7 +501,7 @@
               <tr><td>3,000,000</td><td>$2,040</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=GACHAJTTG" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=GACHAJTTG" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="voyager voyager">
@@ -544,7 +528,7 @@
               <tr><td>5,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=VOYAGEDB2D" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=VOYAGEDB2D" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="ruune ruune">
@@ -573,7 +557,7 @@
               <tr><td>5,000,000</td><td>$1,500</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=RUUNE4G8Q" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=RUUNE4G8Q" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="invo spanish program invo">
@@ -602,7 +586,7 @@
               <tr><td>5,000,000</td><td>$1,500</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=INVOSPR29C" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=INVOSPR29C" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="stash stash">
@@ -631,7 +615,7 @@
               <tr><td>5,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=STASH72BN" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=STASH72BN" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="town town">
@@ -657,7 +641,7 @@
               <tr><td>1,000,000</td><td>$2,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=TOWNGGC9" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=TOWNGGC9" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="dupe dupe · bonus tiers program">
@@ -689,7 +673,7 @@
               <tr><td>10,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=DUPEKMW4" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=DUPEKMW4" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="flo flo">
@@ -719,7 +703,7 @@
               <tr><td>5,000,000</td><td>$1,500</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=FLOHJQ7" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=FLOHJQ7" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="boxed gg boxed gg">
@@ -746,7 +730,7 @@
               <tr><td>5,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=BOXEDGW5WM" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=BOXEDGW5WM" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="opengame | ugc opengame">
@@ -777,7 +761,7 @@
               <tr><td>10,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=OPENGAMJGJ" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=OPENGAMJGJ" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="purepoker pure interactive">
@@ -806,7 +790,7 @@
               <tr><td>10,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=PUREPO7YFY" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=PUREPO7YFY" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="openart ai openart ai">
@@ -834,7 +818,7 @@
               <tr><td>5,000,000</td><td>$9,995</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=OPENARFW7Y" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=OPENARFW7Y" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="jerry ai jerry ai">
@@ -860,7 +844,7 @@
               <tr><td>5,000,000</td><td>$5,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=JERRYAPM57" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=JERRYAPM57" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="dupe dupe · cpm program">
@@ -875,7 +859,7 @@
             <li>30-day view tracking</li>
             <li>Up to 21 posts per week</li>
           </ul>
-          <a class="apply" href="https://launchpoint.sh/ios?code=DUPEJ2MH" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=DUPEJ2MH" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="beacon - 1% better everyday beacon">
@@ -905,7 +889,7 @@
               <tr><td>5,000,000</td><td>$1,500</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=BEACONEMWS" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=BEACONEMWS" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="kovo credit builder kovo">
@@ -931,7 +915,7 @@
               <tr><td>2,000,000</td><td>$4,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=KOVOCRGK6Y" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=KOVOCRGK6Y" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="liquid app liquid">
@@ -958,7 +942,7 @@
               <tr><td>2,500,000</td><td>$10,035</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=LIQUIDBRJ5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=LIQUIDBRJ5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="creatify ugc creatify">
@@ -988,7 +972,7 @@
               <tr><td>5,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=CREATIWHBU" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=CREATIWHBU" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="free korean skincare + gym bag! glowbeast">
@@ -997,7 +981,7 @@
           <h2>Free Korean Skincare + Gym Bag!</h2>
           <p class="deal-subtitle">glowbeast</p>
           <p class="deal-pay">$50 flat fee (total cap $50)</p>
-          <a class="apply" href="https://launchpoint.sh/ios?code=FREEKO4MCN" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=FREEKO4MCN" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="suno ai music suno">
@@ -1033,7 +1017,7 @@
               <tr><td>10,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=SUNOAIC9CV" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=SUNOAIC9CV" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="uber eats grocery made easy uber">
@@ -1042,7 +1026,7 @@
           <h2>Uber Eats Grocery Made Easy</h2>
           <p class="deal-subtitle">Uber</p>
           <p class="deal-pay">$300 flat fee (total cap $300)</p>
-          <a class="apply" href="https://launchpoint.sh/ios?code=UBEREA4HJ5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=UBEREA4HJ5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="betterspeak betterspeak">
@@ -1074,7 +1058,7 @@
               <tr><td>5,000,000</td><td>$1,500</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=BETTERBE8A" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=BETTERBE8A" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="laurence insights laurence">
@@ -1103,7 +1087,7 @@
               <tr><td>5,000,000</td><td>$5,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=LAURENMPMC" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=LAURENMPMC" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="nansen ai campaign nansen ai">
@@ -1132,7 +1116,7 @@
               <tr><td>10,000,000</td><td>$10,000</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=NANSENBZK5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=NANSENBZK5" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="polymarket polymarket">
@@ -1166,7 +1150,7 @@
               <tr><td>10,000,000</td><td>$9,955</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=POLYMA23HC" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=POLYMA23HC" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
       <article class="deal-card" data-search="launchpoint ugc: growth launchpoint">
@@ -1197,12 +1181,12 @@
               <tr><td>5,000,000</td><td>$2,040.91</td></tr>
             </tbody></table>
           </details>
-          <a class="apply" href="https://launchpoint.sh/ios?code=LAUNCHVXUM" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
+          <a class="button" href="https://launchpoint.sh/ios?code=LAUNCHVXUM" target="_blank" rel="sponsored noopener noreferrer">Apply ↗</a>
         </div>
       </article>
     </section>
     <p class="empty" id="empty-state" hidden>No matching deals.</p>
-    <footer>Every deal needs brand approval after you join, and some brands start new creators on a lower trial pay plan. Pay terms come from Launchpoint and can change. Check the deal page before you film.</footer>
+    <footer class="fine">Every deal needs brand approval after you join, and some brands start new creators on a lower trial pay plan. Pay terms come from Launchpoint and can change. Check the deal page before you film.</footer>
   </main>
   <script>
     (() => {

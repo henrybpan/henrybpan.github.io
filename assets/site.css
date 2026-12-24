@@ -1,0 +1,166 @@
+/* ============================================================
+   SITE — the one stylesheet for every page except the homepage
+   (which is self-contained) and /card (kept in its old look).
+   Colours, fonts and link rows match the homepage: fog, coat, rock.
+   Page-only layout stays in that page's <style>, using these variables.
+   Bump ?v=N on every page when this file changes (tests/test_pages.py checks).
+============================================================ */
+
+@font-face {
+  font-family: 'Advercase';
+  src: url('/assets/fonts/advercase-bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Same values as :root in /index.html */
+:root {
+  --paper: #e8eaf0;
+  --ink: #16211d;
+  --mut: #59625f;
+  --rule: #bfc2c8;
+  --rust: #7a3f22;
+  --head: 'Advercase', Georgia, serif;
+  --body: 'Newsreader', Georgia, serif;
+  --small: 1rem;
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+a { color: inherit; }
+a:hover { color: var(--rust); }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+img, video { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Page column, name link, title ---- */
+.wrap { max-width: 39rem; margin: 0 auto; padding: 2.6rem 1.5rem 4rem; }
+.wrap--wide { max-width: 65rem; }
+.home-link {
+  display: block;
+  width: fit-content;
+  margin-bottom: 2.4rem;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.title { font-size: 2.7rem; line-height: 1.04; letter-spacing: -0.015em; margin-bottom: 1.5rem; }
+.title:has(+ .meta, + .lede) { margin-bottom: 0.8rem; }
+.eyebrow { color: var(--mut); font-size: var(--small); margin-bottom: 0.4rem; }
+.lede { color: var(--mut); max-width: 36rem; margin-bottom: 1.8rem; text-wrap: pretty; }
+.meta { color: var(--mut); font-size: var(--small); display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin-bottom: 1.8rem; }
+.fine { color: var(--mut); font-size: var(--small); }
+
+/* ---- Reading text ---- */
+.prose a, .meta a, .fine a, .cross a:not(.button), .lede a { text-decoration-line: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.prose a:hover, .meta a:hover, .fine a:hover, .cross a:hover, .lede a:hover { text-decoration-color: currentColor; }
+.prose p { margin-bottom: 0.9em; }
+.prose h2 { font-size: 1.6rem; margin: 1.6em 0 0.5em; }
+.prose h3 { font-size: 1.3rem; margin: 1.5em 0 0.5em; }
+.prose ul, .prose ol { margin: 0 0 0.9em; padding-left: 1.4em; }
+.prose li { margin-bottom: 0.4em; }
+.prose blockquote { margin: 1.4em 0; padding-left: 1.1em; border-left: 2px solid var(--rust); color: var(--mut); font-style: italic; }
+.prose blockquote cite { display: block; margin-top: 0.5em; font-style: normal; font-size: var(--small); }
+.prose sup, .fn-ref { font-size: 0.7em; line-height: 0; vertical-align: super; color: var(--rust); }
+.prose sup a, .prose .fn-ref { color: var(--rust); text-decoration: none; }
+.footnotes { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--mut); font-size: var(--small); }
+.footnotes ol { padding-left: 1.3em; }
+.footnotes li { margin-bottom: 0.4em; }
+
+/* ---- Lists with an en dash, like the homepage ---- */
+.dashes { list-style: none; }
+.dashes li { position: relative; margin-bottom: 0.5em; padding-left: 1.4em; }
+.dashes li::before { content: '\2013'; position: absolute; left: 0; color: var(--rust); }
+
+/* ---- Ruled link rows, like the homepage's three links ---- */
+.section { margin-top: 2.8rem; }
+.section-label { color: var(--mut); margin-bottom: 0.7rem; }
+.list { list-style: none; border-bottom: 1px solid var(--rule); }
+.list li { border-top: 1px solid var(--rule); }
+.list a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1.2rem; padding: 0.8rem 0; text-decoration: none; }
+.row-title { font-family: var(--head); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+.row-meta { color: var(--mut); font-size: var(--small); }
+.list a:hover .row-meta { color: inherit; }
+
+/* ---- Numbered steps ---- */
+.steps { list-style: none; counter-reset: step; margin: 1.2rem 0 1.8rem; border-bottom: 1px solid var(--rule); }
+.steps li { position: relative; counter-increment: step; padding: 0.9rem 0 0.9rem 2.4rem; border-top: 1px solid var(--rule); }
+.steps li::before { content: counter(step); position: absolute; left: 0; color: var(--rust); font-family: var(--head); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
+.step-title { display: block; font-family: var(--head); font-weight: 700; font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.25rem; text-wrap: balance; }
+.step-body { display: block; color: var(--mut); }
+
+/* ---- Buttons ---- */
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--rust); border-color: var(--rust); color: var(--paper); }
+.button--line { background: transparent; color: var(--ink); }
+.button--line:hover { background: transparent; border-color: var(--rust); color: var(--rust); }
+
+/* ---- Forms ---- */
+.field { margin-bottom: 1.25rem; }
+.field label { display: block; color: var(--mut); font-size: var(--small); margin-bottom: 0.35rem; }
+.field input, .field select, .field textarea, .search {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  font-size: 1.125rem;
+}
+.field textarea { min-height: 8rem; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus, .search:focus { outline: 0; border-color: var(--ink); }
+::placeholder { color: var(--mut); opacity: 1; }
+
+/* ---- Boxes ---- */
+.box { border: 1px solid var(--rule); padding: 1.4rem; }
+.box--ink { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* ---- Side list + reading column (/ideas, /devotionals) ---- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.split > * { min-width: 0; }
+
+/* ---- End of page ---- */
+.cross { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); color: var(--mut); }
+.more { display: flex; flex-wrap: wrap; gap: 0.3rem 0.85rem; margin-top: 3rem; color: var(--mut); font-size: var(--small); }
+.more a { text-decoration: none; }
+
+@media (min-width: 900px) {
+  :root { --small: 1.125rem; }
+  body { font-size: 1.375rem; }
+  .wrap { padding: 4rem 0.5rem 7rem; }
+  .wrap--wide { padding-inline: 2rem; font-size: 1.25rem; }
+  .home-link { font-size: 1.5rem; margin-bottom: 3.6rem; }
+  .title { font-size: 4rem; margin-bottom: 2rem; }
+  .title:has(+ .meta, + .lede) { margin-bottom: 1.1rem; }
+  .prose h2 { font-size: 2rem; }
+  .prose h3 { font-size: 1.6rem; }
+  .section { margin-top: 4rem; }
+  .row-title { font-size: 1.7rem; }
+  .list a { padding: 0.95rem 0; }
+  .split { grid-template-columns: 13rem minmax(0, 1fr); gap: 4rem; align-items: start; }
+}

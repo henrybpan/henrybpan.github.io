@@ -6,171 +6,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>results — Henry Pan</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="/assets/theme.css?v=14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
   <style>
-    .cartouche-name { text-transform: uppercase; }
-    .page-head {
-      max-width: 720px;
-      margin: 0 auto clamp(2rem, 4vw, 3rem);
-      text-align: center;
-      padding: 0 clamp(0.5rem, 2vw, 1.2rem);
-    }
-    .page-head h1 {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(2.6rem, 6vw, 4.4rem);
-      line-height: 1;
-      color: var(--ink);
-      margin-bottom: 0.7rem;
-    }
-    .page-head .intro {
-      font-family: var(--font-body);
-      color: var(--ink-mut);
-      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-      line-height: 1.6;
-      max-width: 36rem;
-      margin: 0 auto;
-    }
-    .grid-wrap { max-width: 1000px; margin: 0 auto; padding: 0 clamp(0.5rem, 2vw, 1.5rem); }
-
-    /* ── Grid ── */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(1.25rem, 3vw, 2rem);
-    }
-    @media (max-width: 680px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--ink);
-      padding: clamp(1.25rem, 3vw, 1.75rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-      box-shadow: 0 1px 0 rgba(44,58,77,0.05), 0 12px 24px -16px rgba(44,58,77,0.18);
-    }
-
-    /* ── Card header ── */
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .avatar-initials {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--border);
-      font-size: 1.1rem;
-      color: var(--fg-faint);
-      user-select: none;
-    }
-
-    .card-identity {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .card-name {
-      font-size: clamp(0.95rem, 2vw, 1.05rem);
-      color: var(--fg);
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-    .card-name:hover { color: var(--fg-mut); }
-
-    /* ── Social badges ── */
-    .badges {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      color: var(--fg-dim);
-      text-decoration: none;
-      transition: color 0.18s ease;
-    }
-    .badge:hover { color: var(--fg); }
-
-    .badge svg {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-    }
-
-    /* ── Video ── */
-    .card-video {
-      width: 100%;
-      border-radius: 2px;
-      display: block;
-      background: #000;
-      max-height: 420px;
-      object-fit: cover;
-    }
-
-    /* ── No-video placeholder ── */
-    .no-video {
-      height: 2rem;
-    }
-
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+    .card { display: flex; flex-direction: column; gap: 1.1rem; border: 1px solid var(--rule); padding: 1.4rem; }
+    .card-header { display: flex; align-items: center; gap: 0.9rem; }
+    .avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .card-identity { min-width: 0; }
+    .card-name { font-family: var(--head); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+    .badge { display: flex; align-items: center; gap: 0.35rem; color: var(--mut); font-size: 1rem; text-decoration: none; }
+    .badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .card-video { display: block; width: 100%; max-height: 420px; object-fit: cover; background: #000; }
   </style>
-  <link rel="stylesheet" href="/assets/mobile.css?v=1" media="(max-width: 759px)">
 </head>
 <body>
-  <div class="pack-frame">
-    <!-- Camel-pack stepped corners -->
-    <span class="pack-corner tl" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner tr" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner bl" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner br" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
+  <main class="wrap wrap--wide">
+    <a class="home-link" href="/">Henry Pan</a>
+    <h1 class="title">results</h1>
+    <p class="lede">creators i've worked with, and what changed for them. every testimonial here is unprompted — i asked, they sent, i didn't edit.</p>
 
-  <main class="sheet">
-
-    <div class="est-badge">EST. MMVI</div>
-
-    <header class="cartouche">
-      <div class="cartouche-name"><a href="/">Henry <span class="cartouche-dot"></span> Pan</a></div>
-      <nav class="cartouche-nav" aria-label="primary">
-        <a href="/essays">essays</a>
-        <a href="/contact">contact</a>
-      </nav>
-    </header>
-
-    <div class="page-head">
-      <h1>results</h1>
-      <p class="intro">creators i've worked with, and what changed for them. every testimonial here is unprompted — i asked, they sent, i didn't edit.</p>
-    </div>
-
-    <div class="fish" aria-hidden="true"><svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15 C 12 0, 35 0, 45 15 C 50 11, 55 8, 58 5"/><path d="M2 15 C 12 30, 35 30, 45 15 C 50 19, 55 22, 58 25"/></svg></div>
-
-    <div class="grid-wrap">
     <div class="grid">
 
       <!-- seb.e.kho -->
@@ -323,17 +181,9 @@
             </div>
           </div>
         </div>
-        <div class="no-video"></div>
       </div>
 
     </div>
-    </div><!-- /.grid-wrap -->
-    <div class="blend-band">PHILOSOPHY &amp; ECONOMICS BLEND</div>
   </main>
-  </div>
-
-  <footer class="colophon">
-    <div class="colophon-line">Set in Advercase &amp; Satoshi. Charlottesville, Virginia — MMXXVI.</div>
-  </footer>
 </body>
 </html>

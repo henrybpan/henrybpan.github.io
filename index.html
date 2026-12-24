@@ -84,7 +84,7 @@
     }
     .go a:hover { color: var(--rust); }
 
-    .more { display: flex; flex-wrap: wrap; gap: 0.3rem 0.85rem; color: var(--mut); font-size: 1rem; }
+    .more { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.4rem 1.8rem; color: var(--mut); font-size: 1rem; }
     .more a:hover { color: var(--rust); }
     .foot .socials { display: none; }
 
@@ -130,6 +130,7 @@
       .letter > .name, .letter > .socials { display: none; }
       .go { margin: 3.5rem 0 2rem; }
       .go a { font-size: 2.4rem; }
+      .more { display: flex; flex-wrap: wrap; gap: 0.3rem 0.85rem; }
       .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
       .foot .socials { display: flex; }
 
@@ -208,6 +209,7 @@
       <nav class="more" aria-label="More pages">
         <a href="/about/">About</a>
         <a href="/now/">Now</a>
+        <a href="/projects/">Projects</a>
         <a href="/affiliates/">UGC Deals</a>
         <a href="/bookshelf/">Bookshelf</a>
         <a href="/contact/">Contact</a>

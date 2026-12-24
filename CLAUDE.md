@@ -12,29 +12,32 @@ Push to `main` → GitHub Pages auto-deploys. The custom domain `henrybpan.com` 
 
 ## Architecture
 
-The site is a collection of standalone HTML files. Each page is self-contained with all *page-specific* CSS inlined in `<style>` tags and JS inlined in `<script>` tags. The **one exception** is the sitewide theme system, which is shared via `/assets/theme.css` + `/assets/theme.js` — see "Theming" below.
+The site is a collection of standalone HTML files. Every live page except the homepage and `/card` links one shared stylesheet, `/assets/site.css`. Layout used by a single page stays in that page's `<style>`, and JS is inlined.
 
 **Page structure:**
 - `index.html` — Landing page (Friedrich painting cover on desktop, a letter on phones; see "Home page" below)
-- `card/index.html` — The old flip business card, preserved as an easter egg. `noindex`. Linked from the homepage footer ("see the old card →"). Keeps its own cinematic dark aesthetic — does NOT participate in the sitewide light/dark theme.
+- `card/index.html` — The old flip business card, preserved as an easter egg. `noindex`. Keeps its own cinematic dark aesthetic.
 - `director/index.html` — Paid offer page (DWY $750 / DFY $1,500). Has FAQ, testimonials grid, inverted final CTA block.
 - `director/welcome/index.html` — Post-payment welcome page (GitHub username capture form). `noindex`.
 - `text/index.html` — SMS list signup page.
 - `community/index.html` — Two rooms (free Bible study + paid content review). `noindex` — hidden until deliverable is defined.
-- `essays/index.html` — chester.how-inspired writing list.
+- `projects/index.html` — Projects. The family tree entry must stay without links or names (it is private).
+- `writings/index.html`, `essays/index.html` — the same essay list, with and without an intro. Add new essays to both.
 - `library/`, `lindy-library/` — archived; both redirect to `/bookshelf/`. Originals kept in `_archive/`.
 - `testimonies-results/index.html` — video testimonial grid. `noindex` — accessible via direct link from `/director` only, not listed in nav.
 - `work-with-me/index.html` — Instant redirect to `/director` (`<meta http-equiv="refresh">` + JS `location.replace`). Not themed because it never renders for long.
 - Legacy redirects: `essays.html`, `recommendations.html`, `work-with-me.html` may exist alongside the directory versions.
 
-**Design system:**
-- Typography: Cormorant Garamond (display/headings) + EB Garamond (body/UI) — loaded from Google Fonts. Consistent across every page.
-- Palette driven by CSS custom properties in `/assets/theme.css`. See "Theming" below.
-- Visual direction on post-redesign pages (everything except `/card`): generous whitespace, serif-only, em-dash-prefix section links, tracked-caps labels.
-- The `/card` page keeps the original Bateman-inspired cinematic aesthetic — warm near-black `#1C0A06` bg with cream surface — that's intentional and must stay.
+**Design system (`/assets/site.css`):**
+- Colours and fonts are the homepage's: `--paper --ink --mut --rule --rust`, `--head` (Advercase), `--body` (Newsreader). The values are repeated in `:root` in `index.html`; a test keeps them equal.
+- Left-aligned 39rem column (`.wrap`, or `.wrap--wide` for grids). Name link (`.home-link`), then `h1.title`, then an optional `.meta` or `.lede`.
+- Shared parts: `.prose`, `.footnotes`, `.list` (ruled link rows), `.dashes`, `.steps`, `.button` (`--line`), `.field`, `.box` (`--ink`), `.cross`, `.more`. Use these before writing new CSS.
+- One light look, no dark mode. No tracked caps, rounded pills or shadows.
+- The `/card` page keeps its cinematic dark aesthetic (`#1C0A06`); that's intentional and must stay.
+- `archive/`, `sandbox/`, `graph/` and `_archive/` are old and unlinked. They keep their old look; only they use `/assets/theme.css`.
 
 **Home page (`index.html`) — "Wanderer above the Sea of Fog":**
-- Self-contained: does not use `theme.css`, `minimal.css` or `mobile.css`. Advercase headings, Newsreader body. Colours are taken from the painting (fog, coat, rock).
+- Self-contained: does not link `site.css`. Advercase headings, Newsreader body. Colours are taken from the painting (fog, coat, rock).
 - **Phone (< 900px):** a plain letter — name, socials, intro, three links (video / essays / call), small link row. No painting, and phones do not download it.
 - **Desktop (≥ 900px):** full-screen painting (`/assets/home/wanderer.jpg`) with "Henry" and "Pan" either side of the man. Scrolling raises `/assets/home/fog.webp` over it (`--rise`, 0 to 1) and the same letter comes up out of the fog.
 - `--paper` must match the solid colour baked into `fog.webp` (`#e8eaf0`), or a seam shows.
@@ -47,58 +50,16 @@ The site is a collection of standalone HTML files. Each page is self-contained w
 - Adds small muted `← home` link top-left so it's not a dead end.
 - Keeps its dark `#1C0A06` palette, flip-card UX, "see more" popup with scattered mini-cards.
 
-## Theming (sitewide light + dark mode)
-
-**Files (the only shared stylesheet + script in the repo):**
-- `/assets/theme.css` — CSS custom properties for `[data-theme="light"]` and `[data-theme="dark"]`, plus the floating `.theme-toggle` button styles.
-- `/assets/theme.js` — IIFE that wires `.theme-toggle` click handlers, writes to `localStorage['theme']`, and honors `prefers-color-scheme` only when no explicit preference exists.
-
-**Why this breaks the "all CSS inlined per file" rule:** duplicating the theme variables + toggle styles across 9 pages would be unmaintainable. The exception is scoped to theming only. Page-specific CSS stays inlined per file.
-
-**CSS variables (light / dark):**
-- `--bg` — page bg (`#ffffff` / `#14130f`)
-- `--bg-alt` — panel/card bg (`#faf8f2` / `#1c1a16`)
-- `--fg` — primary text (`#1a1915` / `#ede8de`)
-- `--fg-mut`, `--fg-dim`, `--fg-faint` — descending tiers of muted text
-- `--border`, `--border-strong` — hairlines + emphasized borders
-
-**Inverted blocks (e.g. `/director` `.final` CTA, `.offer-card.featured`):** use `background: var(--fg); color: var(--bg);` so the block inverts naturally in both themes without needing dark-mode-specific overrides.
-
-**Anti-flash pattern (inlined at top of every themed page's `<head>`):**
-```html
-<script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}}());</script>
-```
-This sets `data-theme` before first paint to prevent flash-of-wrong-theme on navigation.
-
-**Toggle button markup** (placed directly after `<body>` on every themed page):
-```html
-<button type="button" class="theme-toggle" aria-label="Toggle light or dark mode">
-  <svg class="icon-sun" ...>...</svg>
-  <svg class="icon-moon" ...>...</svg>
-</button>
-```
-Both SVGs live in the DOM and crossfade via `[data-theme]` selectors.
-
-**Persistence:** `localStorage['theme']` (values: `"light"` or `"dark"`). Cleared by user clearing site data; otherwise sticky across sessions and navigations.
-
-**Pages that do NOT include theming:**
-- `/card` — intentional aesthetic moment.
-- `/work-with-me` — instant redirect, never renders.
-
 ## Conventions
 
-- Page-specific CSS lives in `<style>` blocks within each HTML file. Only `/assets/theme.*` is shared.
+- When `site.css` changes, bump `?v=N` on every page and in `SITE_CSS_HREF` (`scripts/dashboard_lib.py`). `tests/test_pages.py` fails if any live page is missed or uses an old stylesheet.
 - Responsive sizing uses `clamp()` and `min()` — avoid fixed pixel values for layout dimensions.
 - Font sizes on the card use `em` relative to the card's root `font-size` (set via `clamp()` on `.card-face`).
 - `@media (prefers-reduced-motion: reduce)` blocks must be included when adding any animation.
 - Social links use `target="_blank" rel="noopener noreferrer"` — maintain this on all external links.
 - Favicon lives at `/favicon.png` (root) — all pages reference it as `<link rel="icon" type="image/png" href="/favicon.png">`.
 - Open Graph + Twitter Card meta tags live only on `index.html`; preview image is `/preview.jpg` (a 1200x630 screenshot of the desktop cover; retake it if the cover changes); canonical URL is `https://henrybpan.com/`.
-- When adding a new themed page: include the anti-flash inline script + `<link rel="stylesheet" href="/assets/theme.css?v=N">` + `<script src="/assets/theme.js?v=N" defer></script>` + the `.theme-toggle` button markup, and use CSS variables (`var(--fg)` etc.) instead of hardcoded color literals. The `?v=N` query string busts the Cloudflare + browser cache whenever `theme.css` or `theme.js` changes — bump the number across all themed pages in lockstep whenever you edit either file (theme.css currently `v=14`).
-
-## Mobile (`/assets/mobile.css`)
-
-Every inner page links `/assets/mobile.css?v=N` as the LAST thing in `<head>` with `media="(max-width: 759px)"`. It gives phones the homepage look (flat cream, Satoshi, centred name + title) on both `minimal.css` and older `theme.css` pages. Desktop is unaffected. Add the link to new pages; bump `?v=N` everywhere when the file changes. Not used by `/`, `/card`, `/archive`.
+- New page: copy the `<head>` and shell from `about/index.html`.
 
 ## Accountability dashboard
 
@@ -120,14 +81,14 @@ broken without a rebuild.
 **Commitments config:** `_commitments.json` holds `youtubeChannelId` and `lastEssay`
 (bump `lastEssay` when a new essay ships so the monthly cell stays accurate).
 
-**Tests:** `python3 -m pytest tests/test_dashboard_lib.py` and
+**Tests:** `python3 -m pytest tests` and
 `node --test test/scoreboard.test.mjs`.
 
 ## Testimonies & Results page
 
 **File:** `testimonies-results/index.html`
 
-- 2-column CSS grid of client cards (1-column on mobile ≤ 680px)
+- 2-column CSS grid of client cards (1-column on phones)
 - Each card: circular profile photo (52px), `@username` linking to Instagram, IG/TikTok follower badges, HTML5 `<video>` testimonial
 - Profile photos downloaded from Instagram and stored at `/testimonials/photos/{safe_username}.jpg` — safe name replaces `.` with `_` (e.g. `leogibson_mp4.jpg`)
 - Testimonial videos live at `/testimonials/{username}_testimonial.MOV`
@@ -167,4 +128,4 @@ broken without a rebuild.
 
 ## Bookshelf (`/bookshelf`)
 
-Virtual-library style: books render as 3D spines on shelves (Currently reading / Read / To read), click a spine for the detail view (deep-linkable via `#slug`). Data is `assets/data/library.json` (only `medium: "Book"` entries); add a `cover` path (`/assets/books/*.jpg`, editable in Pages CMS) to give a spine its cover strip + colour. Shared renderer: `assets/spines.js` + `assets/spines.css`; page logic in `assets/bookshelf.js`. The homepage `/bookshelf` box shows a zoomed-down copy of the shelf via `assets/home-shelf.js`.
+Virtual-library style: books render as 3D spines on shelves (Currently reading / Read / To read), click a spine for the detail view (deep-linkable via `#slug`). Data is `assets/data/library.json` (only `medium: "Book"` entries); add a `cover` path (`/assets/books/*.jpg`, editable in Pages CMS) to give a spine its cover strip + colour. Shared renderer: `assets/spines.js` + `assets/spines.css`; page logic in `assets/bookshelf.js`.

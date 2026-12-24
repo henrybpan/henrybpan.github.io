@@ -6,144 +6,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Long-form essays by Henry Pan on Christianity, creativity, and the question of how to matter.">
   <title>essays — Henry Pan</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="/assets/theme.css?v=14">
-  <style>
-    .cartouche-name { text-transform: uppercase; }
-    .page-head {
-      max-width: 720px;
-      margin: 0 auto clamp(2rem, 4vw, 3rem);
-      text-align: center;
-      padding: 0 clamp(0.5rem, 2vw, 1.2rem);
-    }
-    .page-head h1 {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(2.6rem, 6vw, 4.4rem);
-      line-height: 1;
-      color: var(--ink);
-      margin-bottom: 0.7rem;
-    }
-    .page-head .intro {
-      font-family: var(--font-body);
-      color: var(--ink-mut);
-      /* scales with the screen so it never runs past two lines */
-      font-size: clamp(0.6rem, 3.1vw, 1rem);
-      line-height: 1.5;
-      max-width: 36rem;
-      margin: 0 auto;
-      text-wrap: balance;
-    }
-
-    .essays-list {
-      list-style: none;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 clamp(0.5rem, 2vw, 1.5rem);
-      display: flex;
-      flex-direction: column;
-    }
-    .essays-list li { padding: 1.5rem 0; border-top: 0.5px solid var(--rule); }
-    .essays-list li:first-child { border-top: 0; padding-top: 0.4rem; }
-    .essays-list a {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1.5rem;
-      text-decoration: none;
-      color: var(--ink);
-      transition: color 0.25s ease, transform 0.25s ease;
-    }
-    .essays-list a:hover { color: var(--ember); transform: translateX(3px); }
-    .essay-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2.4vw, 1.55rem);
-      font-weight: 500;
-      line-height: 1.25;
-    }
-    .essay-date {
-      font-family: var(--font-caps);
-      font-size: 0.62rem;
-      letter-spacing: 0.28em;
-      text-indent: 0.28em;
-      color: var(--ink-dim);
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .cta {
-      max-width: 720px;
-      margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
-      padding: 1.6rem clamp(0.5rem, 2vw, 1.5rem) 0;
-      border-top: 0.5px solid var(--rule);
-      text-align: center;
-      font-family: var(--font-display);
-      color: var(--ink-mut);
-    }
-    .cta a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-decoration-color: var(--rule);
-      text-underline-offset: 4px;
-      transition: color 0.25s ease, text-decoration-color 0.25s ease;
-    }
-    .cta a:hover { color: var(--ember); text-decoration-color: var(--ember); }
-    @media (max-width: 600px) {
-      .essays-list a { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
-    }
-  </style>
-  <link rel="stylesheet" href="/assets/mobile.css?v=1" media="(max-width: 759px)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
 </head>
 <body>
-
-  <div class="pack-frame">
-    <!-- Camel-pack stepped corners -->
-    <span class="pack-corner tl" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner tr" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner bl" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner br" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-
-  <main class="sheet">
-
-    <div class="est-badge">EST. MMVI</div>
-
-    <header class="cartouche">
-      <div class="cartouche-name"><a href="/">Henry <span class="cartouche-dot"></span> Pan</a></div>
-      <nav class="cartouche-nav" aria-label="primary">
-        <a href="/essays" aria-current="page">essays</a>
-        <a href="/contact">contact</a>
-      </nav>
-    </header>
-
-    <div class="page-head">
-      <h1>essays</h1>
-      <p class="intro">essays are the purest form of content, and yet i have written very few of them. aiming for one or two a month going forward.</p>
-    </div>
-
-    <div class="fish" aria-hidden="true"><svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15 C 12 0, 35 0, 45 15 C 50 11, 55 8, 58 5"/><path d="M2 15 C 12 30, 35 30, 45 15 C 50 19, 55 22, 58 25"/></svg></div>
-
-    <ul class="essays-list">
-      <li><a href="/essays/tattoos-are-for-the-non-risk-takers"><span class="essay-title">tattoos are for the non-risk takers</span><span class="essay-date">DEC 2026</span></a></li>
-      <li><a href="/essays/the-case-for-homegirls"><span class="essay-title">the case for homegirls</span><span class="essay-date">NOV 2026</span></a></li>
-      <li><a href="/essays/how-to-make-your-first-video"><span class="essay-title">how to make your first video</span><span class="essay-date">NOV 2025</span></a></li>
-      <li><a href="/essays/why-do-people-watch-me"><span class="essay-title">why do people watch me?</span><span class="essay-date">JUL 2025</span></a></li>
-      <li><a href="/essays/on-burnout"><span class="essay-title">on burnout</span><span class="essay-date">JUL 2025</span></a></li>
-      <li><a href="/essays/pursuing-greatness"><span class="essay-title">pursuing greatness</span><span class="essay-date">JUL 2025</span></a></li>
+  <main class="wrap">
+    <a class="home-link" href="/">Henry Pan</a>
+    <h1 class="title">essays</h1>
+    <p class="lede">essays are the purest form of content, and yet i have written very few of them. aiming for one or two a month going forward.</p>
+    <ul class="list">
+      <li><a href="/essays/tattoos-are-for-the-non-risk-takers/"><span class="row-title">tattoos are for the non-risk takers</span><span class="row-meta">Dec 2026</span></a></li>
+      <li><a href="/essays/the-case-for-homegirls/"><span class="row-title">the case for homegirls</span><span class="row-meta">Nov 2026</span></a></li>
+      <li><a href="/essays/how-to-make-your-first-video/"><span class="row-title">how to make your first video</span><span class="row-meta">Nov 2025</span></a></li>
+      <li><a href="/essays/why-do-people-watch-me/"><span class="row-title">why do people watch me?</span><span class="row-meta">Jul 2025</span></a></li>
+      <li><a href="/essays/on-burnout/"><span class="row-title">on burnout</span><span class="row-meta">Jul 2025</span></a></li>
+      <li><a href="/essays/pursuing-greatness/"><span class="row-title">pursuing greatness</span><span class="row-meta">Jul 2025</span></a></li>
     </ul>
-
-    <div class="cta"><a href="/contact">want to get in touch? &rarr;</a></div>
-    <div class="blend-band">PHILOSOPHY &amp; ECONOMICS BLEND</div>
+    <nav class="more" aria-label="More"><a href="/contact/">want to get in touch? &rarr;</a></nav>
   </main>
-  </div>
-
-  <footer class="colophon">
-    <div class="socials">
-      <a href="https://www.instagram.com/henrybpan" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="0.85" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://www.youtube.com/@henrybpan" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg></a>
-      <a href="mailto:work@henrybpan.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></a>
-    </div>
-    <div class="colophon-line">Set in Advercase &amp; Satoshi. Charlottesville, Virginia — MMXXVI.</div>
-  </footer>
-
 </body>
 </html>

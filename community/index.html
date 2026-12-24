@@ -1,205 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}}());</script>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=4">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Free weekly Bible study for creators. Paid room where we tear apart each other's content.">
   <meta name="robots" content="noindex, nofollow">
   <title>Communities — Henry Pan</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="/assets/theme.css?v=14">
-  <script src="/assets/theme.js?v=4" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-font-smoothing: antialiased; }
-
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: clamp(1rem, 1.8vw, 1.125rem);
-      line-height: 1.65;
-      min-height: 100dvh;
-    }
-
-    .page {
-      max-width: 620px;
-      margin: 0 auto;
-      padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 6vw, 2rem) clamp(3rem, 6vw, 5rem);
-    }
-
-    h1 {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-size: clamp(1.8rem, 5vw, 2.4rem);
-      font-weight: 500;
-      line-height: 1.15;
-      margin-bottom: 1rem;
-    }
-
-    .subhead {
-      color: var(--fg-mut);
-      font-size: clamp(1.05rem, 2vw, 1.15rem);
-      margin-bottom: 3rem;
-      line-height: 1.5;
-    }
-
-    .room {
-      margin-bottom: 3rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .room:last-of-type { border-bottom: none; padding-bottom: 0; }
-
-    .room-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--fg-dim);
-      margin-bottom: 0.6rem;
-    }
-    .room-tag.paid { color: var(--fg); font-weight: 500; }
-
-    .room h2 {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-size: clamp(1.4rem, 3.5vw, 1.8rem);
-      font-weight: 500;
-      margin-bottom: 0.8rem;
-      line-height: 1.2;
-    }
-
-    .room-cadence {
-      color: var(--fg-mut);
-      font-size: 0.95rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .room p + p { margin-top: 1em; }
-
-    .room ul {
-      list-style: none;
-      margin: 1rem 0 1.5rem;
-      padding: 0;
-      font-size: 0.98rem;
-      color: var(--fg-mut);
-    }
-    .room li {
-      padding: 0.3rem 0;
-      padding-left: 1.1rem;
-      position: relative;
-    }
-    .room li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--fg-dim);
-    }
-
-    .price {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-size: 1.4rem;
-      font-weight: 500;
-      margin: 0.5rem 0 1rem;
-    }
-    .price .pu {
-      font-size: 0.85rem;
-      color: var(--fg-dim);
-      margin-left: 0.3rem;
-    }
-
-    .cta {
-      display: inline-block;
-      padding: 0.85rem 1.6rem;
-      background: var(--fg);
-      color: var(--bg);
-      text-decoration: none;
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: opacity 0.15s ease;
-    }
-    .cta:hover { opacity: 0.88; }
-
-    .cta.secondary {
-      background: transparent;
-      color: var(--fg);
-      border: 1px solid var(--fg);
-    }
-    .cta.secondary:hover {
-      background: var(--fg);
-      color: var(--bg);
-      opacity: 1;
-    }
-
-    .cross {
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.92rem;
-      color: var(--fg-dim);
-      text-align: center;
-    }
-    .cross a {
-      color: var(--fg);
-      font-style: normal;
-      text-decoration: underline;
-      text-decoration-color: var(--border-strong);
-      text-underline-offset: 3px;
-    }
-    .cross a:hover { text-decoration-color: var(--fg); }
-
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .room { padding: 2rem 0; border-top: 1px solid var(--rule); }
+    .room h2 { font-size: 1.9rem; margin-bottom: 0.6rem; }
+    .room .dashes { margin: 1rem 0 1.5rem; }
+    .price { margin-bottom: 1rem; font-family: var(--head); font-weight: 700; font-size: 1.6rem; }
+    .price .pu { color: var(--mut); font-family: var(--body); font-weight: 400; font-size: var(--small); }
   </style>
-  <link rel="stylesheet" href="/assets/mobile.css?v=1" media="(max-width: 759px)">
 </head>
 <body>
-  <nav class="site-nav">
-    <div class="site-nav-inner">
-      <a href="/" class="nav-home">henry</a>
-      <ul class="nav-links">
-        <li><a href="/essays">essays</a></li>
-        <li><a href="/contact">contact</a></li>
-      </ul>
-      <div class="nav-right">
-        <button type="button" class="theme-toggle" aria-label="Toggle light or dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-        </button>
-      </div>
-    </div>
-  </nav>
-  <main class="page">
-    <h1>Two rooms.</h1>
+  <main class="wrap">
+    <a class="home-link" href="/">Henry Pan</a>
+    <h1 class="title">Two rooms.</h1>
 
-    <p class="subhead">One's free. We read scripture together. The other's paid — we tear apart the work we're making. Pick one. Come to both. Up to you.</p>
+    <p class="lede">One's free. We read scripture together. The other's paid — we tear apart the work we're making. Pick one. Come to both. Up to you.</p>
 
     <section class="room">
-      <span class="room-tag">Free</span>
+      <p class="eyebrow">Free</p>
       <h2>Weekly Bible Study</h2>
-      <p class="room-cadence">Once a week. Live if you can, async if you can't.</p>
+      <p class="lede">Once a week. Live if you can, async if you can't.</p>
 
       <p>A weekly pass through scripture with other creators trying to make work that means something. No performance. No polish. Just reading, arguing, sitting with the parts we don't get. I'm a 19 year old goober who never went to seminary — come as you are, I'm figuring it out with you.</p>
 
-      <ul>
+      <ul class="dashes">
         <li>One live study a week</li>
         <li>Async thread so you never miss one</li>
         <li>No prerequisites. Never read the Bible before? Good.</li>
       </ul>
 
-      <a href="[COMMUNITY_FREE_URL]" class="cta secondary">Join the study</a>
+      <a href="[COMMUNITY_FREE_URL]" class="button button--line">Join the study</a>
     </section>
 
     <section class="room">
-      <span class="room-tag paid">Paid</span>
+      <p class="eyebrow">Paid</p>
       <h2>Content Review Room</h2>
-      <p class="room-cadence">Ongoing. Monthly.</p>
+      <p class="lede">Ongoing. Monthly.</p>
 
       <p><em>[PLACEHOLDER — define the deliverable before this goes live. Options in the funnel-buildout doc: weekly 1:1 review, async Loom feedback, group critique sessions, monthly call. Pricing stays at $50 but the promise needs to be concrete.]</em></p>
 
-      <ul>
+      <ul class="dashes">
         <li>[What members get — review cadence]</li>
         <li>[What they submit — reels, scripts, carousels?]</li>
         <li>[Group size cap]</li>
@@ -207,7 +57,7 @@
 
       <div class="price">$50<span class="pu">/month</span></div>
 
-      <a href="[COMMUNITY_PAID_URL]" class="cta">Join the review room</a>
+      <a href="[COMMUNITY_PAID_URL]" class="button">Join the review room</a>
     </section>
 
     <div class="cross">

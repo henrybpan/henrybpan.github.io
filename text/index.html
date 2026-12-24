@@ -6,138 +6,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A text from Henry Pan when he finds something actually worth reading, writing, or listening to.">
   <title>textletter — Henry Pan</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="/assets/theme.css?v=14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
   <style>
-    .cartouche-name { text-transform: uppercase; }
-    .text-page {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 0 clamp(0.5rem, 2vw, 1.5rem);
-    }
-    .text-page h1 {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(2.4rem, 5.5vw, 3.6rem);
-      line-height: 1;
-      color: var(--ink);
-      margin-bottom: 0.7rem;
-      text-align: center;
-    }
-    .text-page .subhead {
-      font-family: var(--font-body);
-      color: var(--ink-mut);
-      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-      line-height: 1.6;
-      margin-bottom: 1.2rem;
-      text-align: center;
-    }
-    .text-page p { line-height: 1.7; margin-bottom: 1rem; text-align: center; }
-    form { margin-top: 2.2rem; }
-    label.field-label {
-      display: block;
-      font-family: var(--font-caps);
-      font-size: 0.66rem;
-      letter-spacing: 0.32em;
-      text-indent: 0.32em;
-      color: var(--ink-dim);
-      margin-bottom: 0.6rem;
-      font-weight: 600;
-    }
-    input[type="tel"] {
-      width: 100%; padding: 0.9rem 1rem;
-      font-family: var(--font-body); font-size: 1.05rem;
-      border: 1px solid var(--ink); background: var(--paper);
-      color: var(--ink); margin-bottom: 1rem;
-      transition: box-shadow 0.15s ease;
-    }
-    input[type="tel"]:focus { outline: none; box-shadow: 0 0 0 2px var(--ember); }
-    .consent {
-      font-size: 0.82rem; color: var(--ink-mut);
-      line-height: 1.5; margin: 1rem 0 1.3rem;
-      display: flex; gap: 0.6rem; align-items: flex-start;
-    }
-    .consent input[type="checkbox"] { margin-top: 0.35rem; flex-shrink: 0; }
-    button {
-      width: 100%; padding: 0.95rem 1rem;
-      background: var(--ink); color: var(--paper); border: none;
-      font-family: var(--font-caps); font-size: 0.72rem;
-      letter-spacing: 0.32em; text-indent: 0.32em;
-      text-transform: uppercase; font-weight: 600;
-      cursor: pointer; transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-    button:hover { opacity: 0.88; transform: translateY(-1px); }
-    .fine {
-      font-size: 0.78rem; color: var(--ink-dim);
-      line-height: 1.5; margin-top: 1.2rem; text-align: center;
-    }
-    .cross {
-      margin-top: 3rem; padding-top: 1.5rem;
-      border-top: 0.5px solid var(--rule);
-      font-family: var(--font-body);      font-size: 0.95rem; color: var(--ink-mut);
-      text-align: center;
-    }
-    .cross a {
-      color: var(--ink); font-style: normal;
-      text-decoration: underline; text-decoration-color: var(--rule);
-      text-underline-offset: 3px;
-      transition: color 0.25s ease, text-decoration-color 0.25s ease;
-    }
-    .cross a:hover { color: var(--ember); text-decoration-color: var(--ember); }
+    .consent { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 1.4rem; color: var(--mut); font-size: var(--small); }
+    .consent input { flex-shrink: 0; margin-top: 0.4rem; }
+    .fine { margin-top: 1.2rem; }
   </style>
-  <link rel="stylesheet" href="/assets/mobile.css?v=1" media="(max-width: 759px)">
 </head>
 <body>
-
-  <div class="pack-frame">
-    <!-- Camel-pack stepped corners -->
-    <span class="pack-corner tl" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner tr" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner bl" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner br" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-
-  <main class="sheet">
-
-    <div class="est-badge">EST. MMVI</div>
-
-    <header class="cartouche">
-      <div class="cartouche-name"><a href="/">Henry <span class="cartouche-dot"></span> Pan</a></div>
-      <nav class="cartouche-nav" aria-label="primary">
-        <a href="/essays">essays</a>
-        <a href="/contact">contact</a>
-      </nav>
-    </header>
-
-    <div class="text-page">
-      <h1>join my textletter!</h1>
-      <p class="subhead">the bodies of unopened newsletters clutter my inbox. who the hell checks their email anymore?</p>
+  <main class="wrap">
+    <a class="home-link" href="/">Henry Pan</a>
+    <h1 class="title">join my textletter!</h1>
+    <div class="prose">
+      <p>the bodies of unopened newsletters clutter my inbox. who the hell checks their email anymore?</p>
       <p>i'll send you cool stuff through text. i promise i won't spam.</p>
-
-      <form id="text-signup" action="[SMS_FORM_ACTION_URL]" method="POST">
-        <label class="field-label" for="phone">YOUR PHONE NUMBER</label>
-        <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required autocomplete="tel">
-
-        <label class="consent">
-          <input type="checkbox" id="consent" name="consent" required>
-          <span>By entering my number, I consent to receive recurring marketing texts from Henry Pan. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span>
-        </label>
-
-        <button type="submit">Text me</button>
-
-        <p class="fine">One-click unsubscribe. I'm not selling your number to anyone, ever. You'll get a confirmation text — reply <strong>YES</strong> to lock it in.</p>
-      </form>
-
-      <div class="cross">
-        want the creative director instead? <a href="/director">see the install offer</a>
-      </div>
     </div>
-    <div class="blend-band">PHILOSOPHY &amp; ECONOMICS BLEND</div>
-  </main>
-  </div>
 
-  <footer class="colophon">
-    <div class="colophon-line">Set in Advercase &amp; Satoshi. Charlottesville, Virginia — MMXXVI.</div>
-  </footer>
+    <form class="section" id="text-signup" action="[SMS_FORM_ACTION_URL]" method="POST">
+      <div class="field"><label for="phone">Your phone number</label><input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required autocomplete="tel"></div>
+      <label class="consent">
+        <input type="checkbox" id="consent" name="consent" required>
+        <span>By entering my number, I consent to receive recurring marketing texts from Henry Pan. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span>
+      </label>
+      <button class="button" type="submit">Text me</button>
+      <p class="fine">One-click unsubscribe. I'm not selling your number to anyone, ever. You'll get a confirmation text — reply <strong>YES</strong> to lock it in.</p>
+    </form>
+
+    <p class="cross">want the creative director instead? <a href="/director">see the install offer</a></p>
+  </main>
 </body>
 </html>

@@ -1,0 +1,59 @@
+"""Every live page uses the one shared stylesheet, so the site can't drift apart again."""
+import re
+import subprocess
+from pathlib import Path
+
+from scripts.dashboard_lib import SITE_CSS_HREF
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE_CSS = re.compile(r'href="/assets/site\.css\?v=(\d+)"')
+# Kept on purpose in an older look, or not part of the live site.
+KEPT = ("_archive/", "archive/", "card/", "graph/", "mockups/", "sandbox/", "docs/")
+HOME = "index.html"
+OLD = ("minimal.css", "mobile.css", "theme.css", "theme.js", "fontshare", "Satoshi",
+       "Garamond", "pack-frame", "theme-toggle", "cartouche")
+
+
+def live_pages():
+    listed = subprocess.check_output(
+        ["git", "ls-files", "-co", "--exclude-standard", "*.html"], cwd=ROOT, text=True).split("\n")
+    for name in filter(None, listed):
+        if name == HOME or name.startswith(KEPT) or not (ROOT / name).exists():
+            continue
+        text = (ROOT / name).read_text()
+        if "location.replace" in text or 'http-equiv="refresh"' in text:
+            continue  # redirect, never seen
+        yield name, text
+
+
+def tokens(css):
+    block = re.search(r":root\s*\{(.*?)\}", css, re.S).group(1)
+    return dict(re.findall(r"--(paper|ink|mut|rule|rust|head|body):\s*([^;]+);", block))
+
+
+def test_every_live_page_links_the_same_site_css():
+    versions = {name: SITE_CSS.findall(text) for name, text in live_pages()}
+    assert len(versions) > 20
+    assert {n: v for n, v in versions.items() if len(v) != 1} == {}
+    assert {f"/assets/site.css?v={v[0]}" for v in versions.values()} == {SITE_CSS_HREF}
+
+
+def test_no_live_page_uses_the_old_looks():
+    found = {name: [o for o in OLD if o in text] for name, text in live_pages()}
+    assert {n: o for n, o in found.items() if o} == {}
+
+
+def test_homepage_and_site_css_share_colours_and_fonts():
+    home = tokens((ROOT / HOME).read_text())
+    assert len(home) == 7
+    assert tokens((ROOT / "assets/site.css").read_text()) == home
+
+
+def test_every_live_page_links_home():
+    assert [n for n, text in live_pages() if "home-link" not in text] == []
+
+
+def test_projects_page_gives_nothing_away_about_the_family_tree():
+    text = (ROOT / "projects/index.html").read_text()
+    for private in ("pan-family-tree", "github.com/henrybpan/pan"):
+        assert private not in text

@@ -1,206 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}}());</script>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=4">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Welcome in. Next step: drop your GitHub username so I can invite you to the director repo.">
   <meta name="robots" content="noindex, nofollow">
   <title>Welcome — Henry Pan</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="/assets/theme.css?v=14">
-  <script src="/assets/theme.js?v=4" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-font-smoothing: antialiased; }
-
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: clamp(1rem, 1.8vw, 1.125rem);
-      line-height: 1.65;
-      min-height: 100dvh;
-    }
-
-    .page {
-      max-width: 580px;
-      margin: 0 auto;
-      padding: clamp(2.5rem, 8vw, 5rem) clamp(1.5rem, 6vw, 2rem);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--fg-dim);
-      margin-bottom: 1.2rem;
-    }
-
-    h1 {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-size: clamp(2rem, 5.5vw, 2.6rem);
-      font-weight: 500;
-      line-height: 1.1;
-      margin-bottom: 1.2rem;
-    }
-
-    .lede {
-      color: var(--fg-mut);
-      font-size: clamp(1.05rem, 2vw, 1.18rem);
-      margin-bottom: 2.6rem;
-      line-height: 1.5;
-    }
-
-    h2 {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-size: clamp(1.25rem, 3vw, 1.5rem);
-      font-weight: 500;
-      margin: 2.6rem 0 1rem;
-      line-height: 1.2;
-    }
-
-    p { margin-bottom: 1rem; }
-    p:last-child { margin-bottom: 0; }
-
-    .steps {
-      list-style: none;
-      margin: 1.4rem 0 2rem;
-      padding: 0;
-      counter-reset: step;
-    }
-    .steps li {
-      padding: 0.9rem 0 0.9rem 2.4rem;
-      border-top: 1px solid var(--border);
-      position: relative;
-      counter-increment: step;
-    }
-    .steps li:last-child { border-bottom: 1px solid var(--border); }
-    .steps li::before {
-      content: counter(step);
-      position: absolute;
-      left: 0;
-      top: 0.95rem;
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-size: 1.15rem;
-      color: var(--fg-dim);
-      width: 1.6rem;
-      text-align: center;
-    }
-    .steps .step-title {
-      font-weight: 500;
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-    .steps .step-body {
-      font-size: 0.95rem;
-      color: var(--fg-mut);
-      line-height: 1.55;
-    }
-
-    form {
-      margin-top: 1rem;
-      padding: 1.6rem 1.4rem;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-    }
-
-    label {
-      display: block;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--fg-dim);
-      margin-bottom: 0.55rem;
-    }
-
-    input[type="text"],
-    input[type="email"] {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 1.05rem;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--fg);
-      margin-bottom: 1rem;
-    }
-    input:focus {
-      outline: none;
-      border-color: var(--fg);
-    }
-
-    .hint {
-      font-size: 0.82rem;
-      color: var(--fg-dim);
-      margin: -0.6rem 0 1rem;
-    }
-
-    button {
-      width: 100%;
-      padding: 0.95rem 1rem;
-      background: var(--fg);
-      color: var(--bg);
-      border: none;
-      font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 0.85rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-    button:hover { opacity: 0.88; }
-
-    .fine {
-      font-size: 0.82rem;
-      color: var(--fg-dim);
-      line-height: 1.55;
-      margin-top: 1.2rem;
-    }
-
-    .signoff {
-      margin-top: 3rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      color: var(--fg-mut);
-    }
-    .signoff .name {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-style: normal;
-      color: var(--fg);
-      margin-top: 0.6rem;
-      display: block;
-    }
-
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    h2 { font-size: 1.7rem; margin: 2.8rem 0 1rem; }
+    h3 { font-size: 1.35rem; margin-bottom: 0.7rem; }
+    .field .fine { margin-top: 0.35rem; }
+    form > .fine { margin-top: 1.2rem; }
   </style>
-  <link rel="stylesheet" href="/assets/mobile.css?v=1" media="(max-width: 759px)">
 </head>
 <body>
-  <button type="button" class="theme-toggle" aria-label="Toggle light or dark mode">
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-  </button>
-  <main class="page">
+  <main class="wrap">
+    <a class="home-link" href="/">Henry Pan</a>
 
-    <span class="eyebrow">Payment received</span>
+    <p class="eyebrow">Payment received</p>
 
-    <h1>You're in.</h1>
+    <h1 class="title">You're in.</h1>
 
     <p class="lede">One more thing before I can hand over the repo — I need your GitHub username so I can add you as a collaborator. Drop it below and I'll have you inside within 24 hours.</p>
 
-    <form action="[FORMSPREE_WELCOME_URL]" method="POST">
-      <label for="github">Your GitHub username</label>
-      <input type="text" id="github" name="github" placeholder="e.g. henrybpan" required autocomplete="username">
-      <p class="hint">The username on your GitHub profile URL — github.com/<em>your-username</em>.</p>
+    <form class="box" action="[FORMSPREE_WELCOME_URL]" method="POST">
+      <div class="field"><label for="github">Your GitHub username</label><input type="text" id="github" name="github" placeholder="e.g. henrybpan" required autocomplete="username"><p class="fine">The username on your GitHub profile URL — github.com/<em>your-username</em>.</p></div>
 
-      <label for="email">The email you paid with</label>
-      <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+      <div class="field"><label for="email">The email you paid with</label><input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email"></div>
 
-      <button type="submit">Send it to Henry</button>
+      <button class="button" type="submit">Send it to Henry</button>
 
       <p class="fine">Don't have a GitHub account? <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">Sign up here</a> — free, takes 60 seconds. Then come back and submit.</p>
     </form>
@@ -222,11 +55,11 @@
       </li>
     </ol>
 
-    <p>If anything breaks or you're stuck on setup, text me or DM <a href="https://instagram.com/henrybpan" target="_blank" rel="noopener noreferrer">@henrybpan</a> — I'd rather you interrupt me than quietly give up.</p>
+    <p class="lede">If anything breaks or you're stuck on setup, text me or DM <a href="https://instagram.com/henrybpan" target="_blank" rel="noopener noreferrer">@henrybpan</a> — I'd rather you interrupt me than quietly give up.</p>
 
-    <div class="signoff">
+    <div class="cross">
       Glad you're here.
-      <span class="name">— Henry</span>
+      <p>— Henry</p>
     </div>
 
   </main>

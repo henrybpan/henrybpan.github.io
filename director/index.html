@@ -7,485 +7,55 @@
        Creative Director Partnership — gated copy page, DFY-only, /director/partnership/ -->
 <html lang="en">
 <head>
-  <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}}());</script>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=4">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Install an AI creative director built from your own content, voice, and audience data. Limited spots. Application required. — Henry Pan">
   <title>AI Creative Director — Henry Pan</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="/assets/theme.css?v=14">
-  <script src="/assets/theme.js?v=4" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-font-smoothing: antialiased; }
-
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: clamp(1rem, 1.8vw, 1.125rem);
-      line-height: 1.65;
-      min-height: 100dvh;
-    }
-
-    .page {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 6vw, 2rem) clamp(3rem, 6vw, 5rem);
-    }
-
-    /* ============================================================
-       HERO
-    ============================================================ */
-    .hero-wrap {
-      position: relative;
-    }
-
-    .hero-monogram {
-      position: absolute;
-      top: -1rem;
-      left: -0.8rem;
-      height: clamp(130px, 20vw, 200px);
-      width: auto;
-      opacity: 0.06;
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
-    }
-    [data-theme="dark"] .hero-monogram {
-      filter: invert(1);
-      opacity: 0.09;
-    }
-
-    h1 {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-weight: 500;
-      font-size: clamp(2rem, 5.6vw, 3rem);
-      letter-spacing: 0.005em;
-      line-height: 1.12;
-      margin-bottom: 1.2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .rotate-slot {
-      display: inline-block;
-      overflow: hidden;
-      height: 1.15em;
-      vertical-align: bottom;
-      position: relative;
-      width: auto;
-    }
-
-    .rotate-words {
-      display: flex;
-      flex-direction: column;
-      animation: rotateWords 8s cubic-bezier(.35, .1, .25, 1) infinite;
-    }
-
-    .rotate-words span {
-      display: block;
-      height: 1.15em;
-      line-height: 1.15;
-      color: var(--fg-mut);
-    }
-
+    section { margin-top: 3.2rem; }
+    section:first-of-type { margin-top: 0; }
+    section > h2 { font-size: 1.9rem; margin-bottom: 1rem; }
+    section p { margin-bottom: 0.9em; }
+    .rotate-slot { display: inline-block; height: 1.15em; overflow: hidden; vertical-align: bottom; }
+    .rotate-words { display: flex; flex-direction: column; animation: rotateWords 8s cubic-bezier(.35, .1, .25, 1) infinite; }
+    .rotate-words span { display: block; height: 2.3em; line-height: 1.15; color: var(--rust); }
     @keyframes rotateWords {
-      0%, 20%   { transform: translateY(0); }
-      25%, 45%  { transform: translateY(-1.15em); }
-      50%, 70%  { transform: translateY(-2.30em); }
-      75%, 95%  { transform: translateY(-3.45em); }
-      100%      { transform: translateY(0); }
+      0%, 20% { transform: translateY(0); }
+      25%, 45% { transform: translateY(-25%); }
+      50%, 70% { transform: translateY(-50%); }
+      75%, 95% { transform: translateY(-75%); }
+      100% { transform: translateY(0); }
     }
-
-    .subhead {
-      color: var(--fg-mut);
-      font-size: clamp(1.05rem, 2vw, 1.2rem);
-      line-height: 1.5;
-      margin-bottom: 2rem;
-      max-width: 34rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-cta {
-      display: inline-block;
-      padding: 0.9rem 1.6rem;
-      font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      background: var(--fg);
-      color: var(--bg);
-      border: 0.5px solid var(--fg);
-      transition: transform 0.15s ease;
-    }
-    .hero-cta:hover { transform: translateY(-1px); }
-
-    /* ============================================================
-       SECTION TYPOGRAPHY
-    ============================================================ */
-    h2 {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-weight: 500;
-      font-size: clamp(1.4rem, 3.2vw, 1.75rem);
-      margin-top: clamp(3.5rem, 7vw, 5rem);
-      margin-bottom: 1.2rem;
-      line-height: 1.15;
-    }
-
-    .section-intro {
-      color: var(--fg-mut);
-      font-size: clamp(1.02rem, 1.8vw, 1.1rem);
-      line-height: 1.6;
-      margin-bottom: 1.8rem;
-      max-width: 34rem;
-    }
-
-    /* ============================================================
-       PROBLEM — short punchy paragraphs (eden-style)
-    ============================================================ */
-    .problem p {
-      margin-bottom: 1.1em;
-      max-width: 38rem;
-    }
-    .problem p:last-child { margin-bottom: 0; }
-
-    .landing-line {
-      font-weight: 500;
-      margin-top: 1.5rem;
-    }
-
-    /* ============================================================
-       NOT / IS — comparison block
-    ============================================================ */
-    .not-is {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(1.5rem, 3vw, 2.5rem);
-      margin-top: 1.8rem;
-    }
-    @media (max-width: 500px) {
-      .not-is { grid-template-columns: 1fr; }
-    }
-    .not-is-col h3 {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-weight: 500;
-      font-size: 1.15rem;
-      margin-bottom: 0.8rem;
-      letter-spacing: 0.02em;
-    }
-    .not-is-col ul {
-      list-style: none;
-      padding: 0;
-    }
-    .not-is-col li {
-      position: relative;
-      padding-left: 1.3rem;
-      margin-bottom: 0.5em;
-      color: var(--fg-mut);
-      font-size: 0.98rem;
-    }
-    .not-is-col li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      opacity: 0.4;
-    }
-
-    /* ============================================================
-       PHASES — numbered steps
-    ============================================================ */
-    .phases {
-      margin-top: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-    .phase {
-      display: grid;
-      grid-template-columns: 2.5rem 1fr;
-      gap: 0.8rem;
-      align-items: start;
-    }
-    .phase-num {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-size: 2rem;
-      font-weight: 600;
-      line-height: 1;
-      color: var(--fg-dim);
-      opacity: 0.35;
-    }
-    .phase-title {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-weight: 500;
-      font-size: 1.2rem;
-      line-height: 1.2;
-      margin-bottom: 0.3rem;
-    }
-    .phase-body {
-      color: var(--fg-mut);
-      font-size: 0.98rem;
-      line-height: 1.55;
-    }
-
-    /* ============================================================
-       OFFER CARDS
-    ============================================================ */
-    .offers {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 1.8rem;
-    }
-    @media (max-width: 560px) { .offers { grid-template-columns: 1fr; } }
-
-    .offer-card {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      padding: clamp(1.4rem, 3vw, 1.8rem) clamp(1.2rem, 2.5vw, 1.5rem);
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-      transition: border-color 0.2s ease;
-    }
-    .offer-card:hover { border-color: var(--border-strong); }
-
-    .offer-card.featured {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
-    }
-    .offer-card.full-span { grid-column: 1 / -1; }
-    .offer-card.featured .offer-sub,
-    .offer-card.featured .offer-details li {
-      opacity: 0.72;
-    }
-
-    .offer-name {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-size: clamp(1.15rem, 2.2vw, 1.35rem);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .offer-price {
-      font-family: 'Advercase', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-      font-size: clamp(1.6rem, 3.5vw, 2rem);
-      font-weight: 500;
-      line-height: 1;
-    }
-    .offer-price .per {
-      font-size: 0.55em;
-      opacity: 0.55;
-      margin-left: 0.3em;
-    }
-    .offer-sub {
-      color: var(--fg-mut);
-      font-size: 0.95rem;
-      min-height: 1.6em;
-    }
-    .offer-card.featured .offer-sub { color: inherit; }
-
-    .offer-details {
-      list-style: none;
-      padding: 0;
-      margin-top: 0.3rem;
-    }
-    .offer-details li {
-      position: relative;
-      padding-left: 1.3rem;
-      margin-bottom: 0.45em;
-      font-size: 0.95rem;
-      line-height: 1.45;
-    }
-    .offer-details li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      opacity: 0.4;
-    }
-
-    .offer-cta {
-      display: block;
-      margin-top: auto;
-      padding: 0.85rem 1.2rem;
-      text-align: center;
-      font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid;
-      transition: opacity 0.15s ease;
-    }
-    .offer-cta:hover { opacity: 0.75; }
-
-    .offer-card:not(.featured) .offer-cta {
-      background: transparent;
-      color: var(--fg);
-      border-color: var(--border-strong);
-    }
-    .offer-card.featured .offer-cta {
-      background: var(--bg);
-      color: var(--fg);
-      border-color: var(--bg);
-    }
-
-    /* ============================================================
-       OUTCOMES
-    ============================================================ */
-    .outcomes ul {
-      list-style: none;
-      padding: 0;
-    }
-    .outcomes li {
-      position: relative;
-      padding-left: 1.3rem;
-      margin-bottom: 0.6em;
-      font-size: 1.05rem;
-    }
-    .outcomes li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      opacity: 0.4;
-    }
-    .outcomes .tangible {
-      font-weight: 500;
-      margin-top: 1.5rem;
-      max-width: 36rem;
-      line-height: 1.55;
-    }
-
-    /* ============================================================
-       FINAL CTA — inverted block
-    ============================================================ */
-    .final {
-      background: var(--fg);
-      color: var(--bg);
-      text-align: center;
-      padding: clamp(2rem, 5vw, 2.8rem) clamp(1.5rem, 4vw, 2rem);
-      margin-top: clamp(3.5rem, 7vw, 5rem);
-    }
-    .final h2 { color: inherit; margin-top: 0; }
-    .final p { color: inherit; opacity: 0.7; margin-bottom: 1.5rem; }
-
-    .final-qual {
-      font-size: 0.88rem;
-      opacity: 0.55;
-      margin-top: 0.5rem;
-      line-height: 1.5;
-    }
-
-    .final-ctas {
-      display: flex;
-      gap: 0.8rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 1.5rem;
-    }
-    .final-ctas a {
-      display: inline-block;
-      padding: 0.85rem 1.6rem;
-      font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: opacity 0.15s ease;
-    }
-    .final-ctas a:hover { opacity: 0.8; }
-    .final-ctas .primary {
-      background: var(--bg);
-      color: var(--fg);
-    }
-    .final-ctas .secondary {
-      background: transparent;
-      color: var(--bg);
-      border: 1px solid;
-      opacity: 0.75;
-    }
-    .final-ctas .secondary:hover { opacity: 1; }
-
-    /* ============================================================
-       VALUE SECTION
-    ============================================================ */
-    .value-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.3rem 1.5rem;
-      margin-top: 1rem;
-    }
-    @media (max-width: 500px) { .value-grid { grid-template-columns: 1fr; } }
-    .value-grid li {
-      list-style: none;
-      position: relative;
-      padding-left: 1.3rem;
-      margin-bottom: 0.5em;
-      font-size: 1rem;
-    }
-    .value-grid li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      opacity: 0.4;
-    }
-
-    /* ============================================================
-       CROSS-LINK
-    ============================================================ */
-    .cross {
-      margin-top: clamp(2rem, 4vw, 3rem);
-      text-align: center;
-      font-size: 0.92rem;
-      color: var(--fg-dim);
-    }
-    .cross a {
-      color: var(--fg);
-      font-style: normal;
-      text-decoration: underline;
-      text-decoration-color: var(--border-strong);
-      text-underline-offset: 3px;
-      transition: text-decoration-color 0.15s ease;
-    }
-    .cross a:hover { text-decoration-color: var(--fg); }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
-      .rotate-words { animation: none !important; }
-    }
+    h3 { font-size: 1.35rem; margin-bottom: 0.7rem; }
+    .not-is { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.8rem; }
+    .offer { margin-top: 1.2rem; }
+    .offer-sub, .offer-price { margin-bottom: 0.9rem; }
+    .offer-price { color: var(--rust); }
+    .offer .button { margin-top: 0.8rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.4rem 0; }
+    /* Buttons and small text on the dark box */
+    .box--ink .button { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+    .box--ink .button--line { background: transparent; color: var(--paper); }
+    .box--ink .button:hover { background: var(--rule); border-color: var(--rule); color: var(--ink); }
+    .box--ink .fine, .box--ink li::before { color: var(--rule); }
+    @media (min-width: 900px) { section { margin-top: 5rem; } section > h2 { font-size: 2.4rem; } h3 { font-size: 1.6rem; } }
+    @media (prefers-reduced-motion: reduce) { .rotate-words { animation: none; } }
   </style>
-  <link rel="stylesheet" href="/assets/mobile.css?v=1" media="(max-width: 759px)">
 </head>
 <body>
 
-  <nav class="site-nav">
-    <div class="site-nav-inner">
-      <a href="/" class="nav-home">henry</a>
-      <ul class="nav-links">
-        <li><a href="/essays">essays</a></li>
-        <li><a href="/contact">contact</a></li>
-      </ul>
-      <div class="nav-right">
-        <button type="button" class="theme-toggle" aria-label="Toggle light or dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
-        </button>
-      </div>
-    </div>
-  </nav>
 
-  <main class="page">
+  <main class="wrap">
+    <a class="home-link" href="/">Henry Pan</a>
 
     <!-- ===== 1. HERO ===== -->
     <section class="hero-wrap">
-      <img src="/monogram.png" class="hero-monogram" alt="" aria-hidden="true">
-
-      <h1>A creative director that<br>already knows your
+      <h1 class="title">A creative director that<br>already knows your
         <span class="rotate-slot">
           <span class="rotate-words">
             <span>voice.</span>
@@ -496,9 +66,9 @@
         </span>
       </h1>
 
-      <p class="subhead">A personalized content intelligence system — built from your data, installed on your machine, designed to tell you exactly what to create next. No more guessing. Better ideas. Faster output. Higher-performing content.</p>
+      <p class="lede">A personalized content intelligence system — built from your data, installed on your machine, designed to tell you exactly what to create next. No more guessing. Better ideas. Faster output. Higher-performing content.</p>
 
-      <a href="https://buy.stripe.com/dRm9AT78IbPUgWZ00K4sE05" class="hero-cta">Install now</a>
+      <a href="https://buy.stripe.com/dRm9AT78IbPUgWZ00K4sE05" class="button">Install now</a>
     </section>
 
 
@@ -524,12 +94,12 @@
     <section>
       <h2>Meet your AI Creative Director.</h2>
 
-      <p class="section-intro">A system that reads every piece of content you've ever made, studies your niche and competitors, learns what works for your audience — and gives you tailored ideas, hooks, and scripts on demand. It gets smarter every time you use it.</p>
+      <p class="lede">A system that reads every piece of content you've ever made, studies your niche and competitors, learns what works for your audience — and gives you tailored ideas, hooks, and scripts on demand. It gets smarter every time you use it.</p>
 
       <div class="not-is">
         <div class="not-is-col">
           <h3>This is not</h3>
-          <ul>
+          <ul class="dashes">
             <li>A tool you prompt from scratch</li>
             <li>A template pack you download</li>
             <li>A course you take and forget</li>
@@ -538,7 +108,7 @@
         </div>
         <div class="not-is-col">
           <h3>This is</h3>
-          <ul>
+          <ul class="dashes">
             <li>A personalized content system</li>
             <li>Built from your own data</li>
             <li>Installed and configured for you</li>
@@ -553,42 +123,24 @@
     <section>
       <h2>Three phases.</h2>
 
-      <div class="phases">
-        <div class="phase">
-          <span class="phase-num">1</span>
-          <div>
-            <div class="phase-title">Install</div>
-            <p class="phase-body">We build your AI Creative Director from your content history, niche, and audience. We install it on your machine and configure it for your workflow.</p>
-          </div>
-        </div>
-        <div class="phase">
-          <span class="phase-num">2</span>
-          <div>
-            <div class="phase-title">Optimize</div>
-            <p class="phase-body">We refine and upgrade the system as your content evolves. New prompts, better workflows, sharper outputs — tuned to your performance data.</p>
-          </div>
-        </div>
-        <div class="phase">
-          <span class="phase-num">3</span>
-          <div>
-            <div class="phase-title">Scale</div>
-            <p class="phase-body">You make better content decisions consistently. More ideas, faster execution, higher-performing posts. Week after week.</p>
-          </div>
-        </div>
-      </div>
+      <ol class="steps">
+        <li><span class="step-title">Install</span><span class="step-body">We build your AI Creative Director from your content history, niche, and audience. We install it on your machine and configure it for your workflow.</span></li>
+        <li><span class="step-title">Optimize</span><span class="step-body">We refine and upgrade the system as your content evolves. New prompts, better workflows, sharper outputs — tuned to your performance data.</span></li>
+        <li><span class="step-title">Scale</span><span class="step-body">You make better content decisions consistently. More ideas, faster execution, higher-performing posts. Week after week.</span></li>
+      </ol>
     </section>
 
 
     <!-- ===== 5. CORE OFFER ===== -->
     <section>
       <h2>The installation.</h2>
-      <p class="section-intro">Two ways in. I build and install the full system for you, or you install it yourself with my guidance.</p>
+      <p class="lede">Two ways in. I build and install the full system for you, or you install it yourself with my guidance.</p>
 
       <div class="offers">
-        <article class="offer-card featured">
-          <div class="offer-name">Done-for-you install</div>
+        <article class="offer box box--ink">
+          <h3>Done-for-you install</h3>
           <div class="offer-sub">I build and install the full system. Delivered over 14–30 days.</div>
-          <ul class="offer-details">
+          <ul class="dashes">
             <li>Full system build — Claude + Obsidian integration, personalized to your content history, niche, and audience</li>
             <li>Ingestion and analysis of your existing content library</li>
             <li>Custom workflows for idea generation, hooks, scripts, and performance breakdowns</li>
@@ -596,30 +148,30 @@
             <li>30–50 tailored content ideas, hooks, and angles delivered at install</li>
             <li>14–30 days of post-install support</li>
           </ul>
-          <a href="https://buy.stripe.com/dRm9AT78IbPUgWZ00K4sE05" class="offer-cta">Pay &amp; book your call</a>
+          <a href="https://buy.stripe.com/dRm9AT78IbPUgWZ00K4sE05" class="button">Pay &amp; book your call</a>
         </article>
 
-        <article class="offer-card">
-          <div class="offer-name">Do-with-you install</div>
+        <article class="offer box">
+          <h3>Do-with-you install</h3>
           <div class="offer-sub">You install it yourself with my guidance. Coming soon — waitlist open.</div>
-          <ul class="offer-details">
+          <ul class="dashes">
             <li>Access to the director repo and prompt library</li>
             <li>Loom walkthrough of the full setup</li>
             <li>1 live setup call with me</li>
             <li>Template workflows you adapt to your own content</li>
             <li>30 days of async support while you get it running</li>
           </ul>
-          <a href="/director/waitlist" class="offer-cta">Join the waitlist</a>
+          <a href="/director/waitlist" class="button">Join the waitlist</a>
         </article>
       </div>
     </section>
 
 
     <!-- ===== 6. OUTCOMES ===== -->
-    <section class="outcomes">
+    <section>
       <h2>What changes.</h2>
 
-      <ul>
+      <ul class="dashes">
         <li>Stop guessing what to post</li>
         <li>Turn your past content into a data engine</li>
         <li>Generate high-probability ideas on demand</li>
@@ -634,32 +186,32 @@
     <!-- ===== 7. RETAINERS ===== -->
     <section>
       <h2>After the install.</h2>
-      <p class="section-intro">Two ways to keep your system evolving after installation.</p>
+      <p class="lede">Two ways to keep your system evolving after installation.</p>
 
       <div class="offers">
-        <article class="offer-card">
-          <div class="offer-name">System Optimization</div>
+        <article class="offer box">
+          <h3>System Optimization</h3>
           <div class="offer-sub">Your system gets better over time.</div>
-          <ul class="offer-details">
+          <ul class="dashes">
             <li>Prompt upgrades and workflow improvements</li>
             <li>System expansion to new platforms — Instagram, X, LinkedIn, YouTube</li>
             <li>Performance tuning based on your results</li>
             <li>Priority support</li>
           </ul>
-          <a href="https://buy.stripe.com/7sY9AT50Af2636900K4sE06" class="offer-cta">Subscribe</a>
+          <a href="https://buy.stripe.com/7sY9AT50Af2636900K4sE06" class="button">Subscribe</a>
         </article>
 
-        <article class="offer-card">
-          <div class="offer-name">Creative Director Partnership</div>
+        <article class="offer box">
+          <h3>Creative Director Partnership</h3>
           <div class="offer-price">By invitation</div>
           <div class="offer-sub">We actively improve your content together, every week.</div>
-          <ul class="offer-details">
+          <ul class="dashes">
             <li>Weekly content reviews and performance breakdowns</li>
             <li>Idea and hook refinement every week</li>
             <li>Competitor analysis and strategic direction</li>
             <li>Direct access for creative decisions</li>
           </ul>
-          <a href="/director/partnership" class="offer-cta">Check eligibility</a>
+          <a href="/director/partnership" class="button">Check eligibility</a>
         </article>
       </div>
     </section>
@@ -672,7 +224,7 @@
       <div class="not-is">
         <div class="not-is-col">
           <h3>Not</h3>
-          <ul>
+          <ul class="dashes">
             <li>A course you watch and forget</li>
             <li>A Notion template you never open</li>
             <li>A generic AI tool that sounds like everyone</li>
@@ -681,7 +233,7 @@
         </div>
         <div class="not-is-col">
           <h3>Is</h3>
-          <ul>
+          <ul class="dashes">
             <li>A personalized content intelligence system</li>
             <li>Built using your own data and voice</li>
             <li>Designed to improve the longer you use it</li>
@@ -698,31 +250,31 @@
 
       <p>One strong piece of content can generate massive reach, drive inbound leads, close high-ticket offers, and unlock brand deals worth more than this entire system.</p>
 
-      <p style="margin-top: 1em;">This system increases your:</p>
+      <p>This system increases your:</p>
 
-      <ul class="value-grid">
+      <ul class="dashes">
         <li>Speed</li>
         <li>Consistency</li>
         <li>Quality</li>
         <li>Probability of success</li>
       </ul>
 
-      <p style="margin-top: 1.5em;  color: var(--fg-mut);">You don't need more time. You need a better system for deciding what to make — and this is it.</p>
+      <p>You don't need more time. You need a better system for deciding what to make — and this is it.</p>
     </section>
 
 
     <!-- ===== 11. FINAL CTA ===== -->
-    <section class="final">
+    <section class="box box--ink">
       <h2>Install your Creative Director.</h2>
 
       <p>Limited spots. I work with a small number of creators at a time to ensure every system is built properly.</p>
 
-      <div class="final-ctas">
-        <a href="https://buy.stripe.com/dRm9AT78IbPUgWZ00K4sE05" class="primary">Install</a>
-        <a href="/director/waitlist" class="secondary">Join DWY waitlist</a>
+      <div class="actions">
+        <a href="https://buy.stripe.com/dRm9AT78IbPUgWZ00K4sE05" class="button">Install</a>
+        <a href="/director/waitlist" class="button button--line">Join DWY waitlist</a>
       </div>
 
-      <p class="final-qual">This is for creators who are already producing content, already monetizing, and want to scale seriously. Not for beginners.</p>
+      <p class="fine">This is for creators who are already producing content, already monetizing, and want to scale seriously. Not for beginners.</p>
     </section>
 
 

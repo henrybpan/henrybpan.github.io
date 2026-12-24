@@ -61,35 +61,11 @@ def build_dates(devotionals, feed, last_essay):
     }
 
 
-ANTI_FLASH = (
-    "<script>(function(){try{var t=localStorage.getItem('theme');"
-    "if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';"
-    "document.documentElement.dataset.theme=t;}catch(e){"
-    "document.documentElement.dataset.theme='light';}}());</script>"
+SITE_CSS_HREF = "/assets/site.css?v=1"
+FONT_HREF = (
+    "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@"
+    "0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
 )
-
-CARTOUCHE = """      <header class="cartouche">
-        <div class="cartouche-name"><a href="/">HENRY <span class="cartouche-dot"></span> PAN</a></div>
-        <nav class="cartouche-nav" aria-label="primary">
-          <a href="/devotionals">devotionals</a>
-          <a href="/lindy-library">library</a>
-          <a href="/essays">writing</a>
-          <a href="/graph">graph</a>
-          <a href="/about">about</a>
-          <a href="/contact">contact</a>
-        </nav>
-      </header>"""
-
-LIST_STYLES = """  <style>
-    .list-block{max-width:640px;margin:0 auto;padding:0 1rem}
-    .list-label{font-family:var(--font-caps);font-size:.6rem;letter-spacing:.3em;text-indent:.3em;font-weight:600;color:var(--ink-mut);text-transform:uppercase;text-align:center;margin-bottom:1.2rem}
-    .list-block ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
-    .list-block ul a{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;text-decoration:none;color:var(--ink);padding:.15rem 0}
-    .item-title{font-family:var(--font-display);font-style:italic;font-size:1.2rem;font-weight:500}
-    .item-meta{font-family:var(--font-caps);font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-dim);white-space:nowrap;align-self:center}
-    .more-link{display:block;text-align:center;margin-top:1.4rem;font-family:var(--font-display);font-style:italic;color:var(--ink-mut);text-decoration:none}
-    .more-link::before{content:"— ";color:var(--ink-dim)}
-  </style>"""
 
 
 def _shell(title, inner):
@@ -97,26 +73,19 @@ def _shell(title, inner):
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  {ANTI_FLASH}
   <link rel="icon" type="image/png" href="/favicon.png?v=4">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/theme.css?v=13">
-{LIST_STYLES}
+  <link rel="stylesheet" href="{FONT_HREF}">
+  <link rel="stylesheet" href="{SITE_CSS_HREF}">
 </head>
 <body>
-  <div class="pack-frame">
-    <span class="pack-corner tl" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <span class="pack-corner tr" aria-hidden="true"><svg viewBox="0 0 56 40" preserveAspectRatio="none"><rect class="cnr-navy" width="56" height="40"/><path class="cnr-cream" d="M 56 22 L 56 40 L 22 40 a 6 6 0 0 1 6 -6 L 36 34 a 6 6 0 0 1 6 -6 L 50 28 a 6 6 0 0 1 6 -6 Z"/></svg></span>
-    <main class="sheet">
-{CARTOUCHE}
+  <main class="wrap">
+    <a class="home-link" href="/">Henry Pan</a>
 {inner}
-      <div class="blend-band">PHILOSOPHY &amp; ECONOMICS BLEND</div>
-    </main>
-  </div>
+  </main>
 </body>
 </html>
 """
@@ -125,27 +94,23 @@ def _shell(title, inner):
 def render_devotional_page(title, date, body_html):
     safe_title = html.escape(title)
     safe_date = html.escape(date)
-    inner = f"""      <article class="devotional" style="max-width:640px;margin:0 auto;padding:0 1rem;">
-        <p class="list-label" style="text-align:center">{safe_date}</p>
-        <h1 style="font-family:var(--font-display);text-align:center;font-weight:500;">{safe_title}</h1>
-        <div class="devotional-body" style="font-size:1.1rem;line-height:1.75;">{body_html}</div>
-        <a href="/devotionals" class="more-link">all devotionals</a>
-      </article>"""
+    inner = f"""    <h1 class="title">{safe_title}</h1>
+    <p class="meta">{safe_date}</p>
+    <div class="prose">{body_html}</div>
+    <nav class="more"><a href="/devotionals">all devotionals</a></nav>"""
     return _shell(safe_title, inner)
 
 
 def render_archive_page(entries):
     rows = sorted(entries, key=lambda e: e["date"], reverse=True)
     items = "\n".join(
-        f'          <li><a href="/devotionals/{quote(e["slug"])}">'
-        f'<span class="item-title">{html.escape(e["title"])}</span>'
-        f'<span class="item-meta">{html.escape(e["date"])}</span></a></li>'
+        f'      <li><a href="/devotionals/{quote(e["slug"])}">'
+        f'<span class="row-title">{html.escape(e["title"])}</span>'
+        f'<span class="row-meta">{html.escape(e["date"])}</span></a></li>'
         for e in rows
     )
-    inner = f"""      <section class="list-block">
-        <p class="list-label">devotional · daily</p>
-        <ul>
+    inner = f"""    <h1 class="title">Devotionals</h1>
+    <ul class="list">
 {items}
-        </ul>
-      </section>"""
+    </ul>"""
     return _shell("Devotionals", inner)

@@ -16,8 +16,8 @@
 }
 .shelf-row::-webkit-scrollbar { display: none; }
 .shelf-fade { pointer-events: none; position: absolute; top: 0; bottom: 0; width: clamp(4rem, 8vw, 8rem); z-index: 2; }
-.shelf-fade--l { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
-.shelf-fade--r { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+.shelf-fade--l { left: 0; background: linear-gradient(to right, var(--paper), transparent); }
+.shelf-fade--r { right: 0; background: linear-gradient(to left, var(--paper), transparent); }
 .shelf-plank { height: 1px; background: linear-gradient(to right, transparent, oklch(0.28 0.008 80 / .35), transparent); }
 .shelf-shadow { height: clamp(1.5rem, 6vh, 6rem); background: linear-gradient(to bottom, oklch(0.28 0.008 80 / .08), transparent); }
 
@@ -63,10 +63,8 @@
 .spine-title-wrap { left: 0; right: 0; top: 22px; bottom: 34px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0 3px; }
 .spine-title {
   writing-mode: vertical-rl;
-  font-family: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: .03em;
+  font-family: var(--body);
+  font-size: 13px;
   line-height: 1;
   max-height: 100%;
   overflow: hidden;
@@ -76,7 +74,7 @@
 .spine-foot {
   left: 0; right: 0; bottom: 11px;
   text-align: center;
-  font-family: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--body);
   font-size: 6px;
   font-weight: 700;
   letter-spacing: .06em;

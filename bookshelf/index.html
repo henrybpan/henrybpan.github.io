@@ -4,70 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Books Henry Pan is reading, has read, and wants to read.">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=4">
   <title>Bookshelf — Henry Pan</title>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-  <link rel="stylesheet" href="/assets/spines.css?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
+  <link rel="stylesheet" href="/assets/spines.css?v=5">
   <style>
-    @font-face { font-family: 'Advercase'; src: url('/assets/fonts/advercase-bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
-    :root {
-      --bg: oklch(0.895 0.004 95);
-      --fg: oklch(0.28 0.008 80);
-      --fg-mut: oklch(0.28 0.008 80 / .6);
-      --accent: oklch(0.52 0.11 45);
-      --rule: oklch(0.28 0.008 80 / .18);
-      --sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      --display: 'Advercase', var(--sans);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-font-smoothing: antialiased; }
-    body { background: var(--bg); color: var(--fg); font-family: var(--sans); min-height: 100vh; overflow-x: hidden; }
-    a { color: inherit; }
-    button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
-    :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-
-    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .mono { font-family: var(--sans); font-weight: 500; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; }
-
-    .home-link { position: fixed; top: 1.25rem; left: 1.5rem; z-index: 30; text-decoration: none; color: var(--fg-mut); }
-    .home-link:hover { color: var(--fg); }
-
-    header { text-align: center; padding: clamp(4.5rem, 11vh, 6rem) 1.5rem 0; }
-    header .eyebrow { color: var(--fg-mut); letter-spacing: .28em; }
-    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1; letter-spacing: 0; margin-top: 1.5rem; }
-    .count { color: var(--accent); margin-top: 1.6rem; }
-
-    .controls { width: min(45rem, calc(100% - 3rem)); margin: 2.5rem auto 0; }
-    .search { display: block; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .6rem 0; text-align: center; font-family: var(--sans); font-size: 1.05rem; color: var(--fg); }
-    .search::placeholder { color: var(--fg-mut); }
-    .search:focus { outline: none; border-bottom-color: var(--fg); }
-    .filters { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
-    .chip { background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .45rem .9rem; cursor: pointer; letter-spacing: .12em; transition: background-color .2s, color .2s, border-color .2s; }
-    .chip:hover { border-color: var(--fg); }
-    .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-
+    body { overflow-x: hidden; }
+    /* The name, title and search share the reading column; the shelves run full width. */
+    .top { padding-bottom: 0; }
+    .search { border-width: 0 0 1px; padding-inline: 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin-top: 1rem; }
+    .chip { padding: .2rem 0; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--mut); font-size: var(--small); cursor: pointer; }
+    .chip:hover { color: var(--rust); }
+    .chip[aria-pressed="true"] { color: var(--ink); border-color: var(--rust); }
     main { position: relative; z-index: 0; isolation: isolate; }
-    .shelf-section { margin-top: clamp(2.5rem, 6vh, 4rem); }
-    .empty { text-align: center; color: var(--fg-mut); font-family: var(--sans); font-size: 1rem; padding: 3rem 1rem; }
-
-    footer { text-align: center; padding: 4rem 1rem 3rem; color: var(--fg-mut); }
-    footer a { text-decoration: none; margin: 0 .75rem; }
-    footer a:hover { color: var(--fg); }
+    .shelf-section { margin-top: 1.5rem; }
+    .empty { padding: 3rem 1.5rem; text-align: center; color: var(--mut); }
+    .bottom { padding-top: 0; padding-bottom: 3rem; }
+    .bottom .more { margin-top: 1rem; }
 
     /* ---- hover info on spines ---- */
-    .spine-tip { position: fixed; z-index: 40; pointer-events: none; background: #1a1a1a; color: #f4f1ec; padding: .45rem .65rem; border-radius: 3px; font-size: .78rem; line-height: 1.3; white-space: nowrap; opacity: 0; transform: translate(-50%, calc(-100% - 10px)); transition: opacity .15s; }
+    .spine-tip { position: fixed; z-index: 40; pointer-events: none; background: #1a1a1a; color: #f4f1ec; padding: .45rem .65rem; border-radius: 3px; font-size: 1rem; line-height: 1.3; white-space: nowrap; opacity: 0; transform: translate(-50%, calc(-100% - 10px)); transition: opacity .15s; }
     .spine-tip.show { opacity: 1; }
-    .spine-tip span { display: block; color: rgba(244, 241, 236, .55); font-size: .7rem; }
+    .spine-tip span { display: block; color: rgba(244, 241, 236, .55); font-size: .875rem; }
 
     /* ---- detail view ---- */
     .detail { --ink: #c9c6c0; position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; overflow-y: auto; color: var(--ink); background: color-mix(in oklab, var(--spine, #333) 18%, #0a0910); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
     .detail.open { opacity: 1; visibility: visible; }
     .detail-bar { display: flex; align-items: center; gap: .5rem; padding: 1rem 2rem; }
-    .detail-btn, .detail-pos, .detail-buy { font-family: var(--sans); font-weight: 500; text-transform: uppercase; letter-spacing: .12em; }
-    .detail-btn { background: none; border: 1px solid currentColor; color: var(--ink); padding: .5rem .9rem; font-size: .78rem; cursor: pointer; transition: background-color .2s, color .2s; }
+    .detail-btn, .detail-pos, .detail-buy { font-family: var(--body); }
+    .detail-btn { background: none; border: 1px solid currentColor; color: var(--ink); padding: .5rem .9rem; font-size: 1rem; cursor: pointer; transition: background-color .2s, color .2s; }
     .detail-btn:hover { background: var(--ink); color: #0a0910; }
-    .detail-pos { min-width: 4.5rem; text-align: center; font-size: .78rem; }
+    .detail-pos { min-width: 4.5rem; text-align: center; font-size: 1rem; }
     .detail-close { margin-left: auto; }
     .detail-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5.7rem); align-items: center; width: min(75rem, calc(100% - 4rem)); margin: 0 auto; padding: 1rem 0 3rem; }
     .detail-book { justify-self: end; perspective: 1800px; cursor: grab; touch-action: pan-y; user-select: none; }
@@ -81,22 +52,22 @@
     .book3d-front { inset: 0; transform: translateZ(calc(var(--d) / 2)); background: var(--spine, #555); overflow: hidden; display: grid; place-items: center; }
     .book3d-front img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .book3d-front::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.25) 0, rgba(255,255,255,.15) 1.5%, rgba(0,0,0,0) 4%, rgba(0,0,0,0) 100%); }
-    .book3d-front .placeholder { font-family: var(--display); font-weight: 700; color: #f4f1ec; font-size: 2rem; line-height: 1.05; padding: 1.5rem; text-align: center; }
+    .book3d-front .placeholder { font-family: var(--head); font-weight: 700; color: #f4f1ec; font-size: 2rem; line-height: 1.05; padding: 1.5rem; text-align: center; }
     .book3d-back { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); background: var(--spine, #555); filter: brightness(.75); }
     .book3d-spine { top: 0; height: 100%; width: var(--d); left: calc(var(--d) / -2); transform: rotateY(-90deg); background-color: var(--spine, #555); background-image: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.08) 45%, rgba(0,0,0,.3)); color: var(--spine-ink, #f4f1ec); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .book3d-spine span { writing-mode: vertical-rl; font-family: var(--sans); font-weight: 500; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 90%; }
+    .book3d-spine span { writing-mode: vertical-rl; font-family: var(--body); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 90%; }
     .book3d-pages { top: 1.5%; height: 97%; width: var(--d); left: calc(100% - var(--d) / 2); transform: rotateY(90deg); background: repeating-linear-gradient(90deg, #ece6d8 0 1px, #d9d2c2 1px 2px); }
     .detail-shadow { width: 80%; height: 24px; margin: 1.5rem auto 0; border-radius: 50%; background: radial-gradient(rgba(0,0,0,.5), rgba(0,0,0,0) 70%); }
     .detail-info { max-width: 34rem; }
-    .detail-title { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 4.2vw, 3.8rem); line-height: 1.02; color: var(--ink); }
-    .detail-author { margin-top: 1rem; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+    .detail-title { font-family: var(--head); font-weight: 700; font-size: clamp(2.4rem, 4.2vw, 3.8rem); line-height: 1.02; color: var(--ink); }
+    .detail-author { margin-top: .6rem; opacity: .8; }
     .detail-marks { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in oklab, var(--ink) 30%, transparent); }
     .detail-marks:empty { display: none; }
-    .detail-status { font-family: var(--display); font-weight: 700; font-size: 1.3rem; }
-    .detail-notes { margin-top: .75rem; line-height: 1.6; font-size: .95rem; opacity: .85; white-space: pre-line; }
-    .detail-tags { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+    .detail-status { font-family: var(--head); font-weight: 700; font-size: 1.3rem; }
+    .detail-notes { margin-top: .75rem; line-height: 1.5; opacity: .9; white-space: pre-line; }
+    .detail-tags { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 1rem; opacity: .8; }
     .detail-tags a { text-underline-offset: .3em; }
-    .detail-buy { display: inline-flex; gap: .6rem; margin-top: 1.8rem; font-size: .85rem; color: var(--ink); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: .2rem; }
+    .detail-buy { display: inline-flex; gap: .6rem; margin-top: 1.8rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .2rem; }
     .detail-buy:hover { opacity: .75; }
     .detail :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
@@ -113,32 +84,26 @@
       .detail.open .book3d { --ry: 22deg; --rx: 3deg; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/mobile.css?v=1" media="(max-width: 759px)">
 </head>
 <body>
-  <a class="home-link mono" href="/">← Henry Pan</a>
-
-  <header>
-    <p class="eyebrow mono">Henry Pan</p>
-    <h1>Bookshelf</h1>
-    <p class="count mono" id="total-count" aria-live="polite">&nbsp;</p>
-  </header>
-
-  <div class="controls">
+  <div class="wrap top">
+    <a class="home-link" href="/">Henry Pan</a>
+    <h1 class="title">Bookshelf</h1>
+    <p class="meta" id="total-count" aria-live="polite">&nbsp;</p>
     <label class="visually-hidden" for="search">Search books</label>
     <input class="search" id="search" type="search" placeholder="Search books" autocomplete="off">
     <div class="filters" role="group" aria-label="Filter by status">
-      <button class="chip mono" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="chip mono" type="button" data-filter="Reading" aria-pressed="false">Reading</button>
-      <button class="chip mono" type="button" data-filter="Read" aria-pressed="false">Read</button>
-      <button class="chip mono" type="button" data-filter="To read" aria-pressed="false">To read</button>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="Reading" aria-pressed="false">Reading</button>
+      <button class="chip" type="button" data-filter="Read" aria-pressed="false">Read</button>
+      <button class="chip" type="button" data-filter="To read" aria-pressed="false">To read</button>
     </div>
   </div>
 
   <main id="shelves"></main>
 
-  <footer class="mono">
-    <a href="/">Home</a><a href="/affiliates/">Affiliates</a><a href="/now/">Now</a>
+  <footer class="wrap bottom">
+    <nav class="more" aria-label="More pages"><a href="/">Home</a><a href="/affiliates/">UGC Deals</a><a href="/now/">Now</a></nav>
   </footer>
 
   <div class="spine-tip" id="spine-tip" aria-hidden="true"></div>
