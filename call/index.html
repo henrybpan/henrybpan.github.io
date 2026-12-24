@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/favicon.png?v=4">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book a call with Henry Pan.">
+  <title>book a call — Henry Pan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/assets/site.css?v=1">
+  <style>
+    fieldset { border: 0; min-width: 0; max-width: 39rem; margin-bottom: 2rem; }
+    legend { color: var(--mut); margin-bottom: 0.7rem; }
+    .pick { display: flex; align-items: baseline; gap: 0.8rem; padding: 0.8rem 0; border-top: 1px solid var(--rule); cursor: pointer; }
+    .pick:last-child { border-bottom: 1px solid var(--rule); }
+    .pick input { flex: none; width: 1.05rem; height: 1.05rem; accent-color: var(--rust); }
+    .pick .row-meta { margin-left: auto; text-align: right; }
+    .pick:hover .row-title { color: var(--rust); }
+    .ways .row-title { font-family: var(--body); font-weight: 400; font-size: inherit; }
+    .note { max-width: 39rem; margin-bottom: 1.5rem; }
+    .calendar { min-height: 32rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap wrap--wide">
+    <a class="home-link" href="/">Henry Pan</a>
+    <h1 class="title">Book a call</h1>
+
+    <form id="choices" hidden>
+      <fieldset>
+        <legend>Which call?</legend>
+        <label class="pick"><input type="radio" name="call" value="clarity-call" data-card="$100" data-direct="$97" checked><span class="row-title">Clarity call</span><span class="row-meta">30 minutes, just to yap</span></label>
+        <label class="pick"><input type="radio" name="call" value="content-consulting-call" data-card="$300" data-direct="$297"><span class="row-title">Content consulting call</span><span class="row-meta">1 hour</span></label>
+      </fieldset>
+      <fieldset class="ways">
+        <legend>How do you want to pay?</legend>
+        <label class="pick"><input type="radio" name="way" value="card" checked><span class="row-title">Card</span><span class="row-meta" data-price="card">$100</span></label>
+        <label class="pick"><input type="radio" name="way" value="direct"><span class="row-title">Venmo, Zelle or wire</span><span class="row-meta" data-price="direct">$97</span></label>
+      </fieldset>
+      <p class="note fine" id="direct-note" hidden>Pick a time to send me a request. I'll email you where to send the payment, and confirm the call once it arrives.</p>
+    </form>
+    <div id="calendars"></div>
+
+    <!-- Without JavaScript, or if the calendar can't load. -->
+    <ul class="list" id="links">
+      <li><a href="https://cal.com/henrypan/clarity-call" target="_blank" rel="noopener noreferrer"><span class="row-title">Clarity call</span><span class="row-meta">30 minutes, $100 by card</span></a></li>
+      <li><a href="https://cal.com/henrypan/clarity-call-direct" target="_blank" rel="noopener noreferrer"><span class="row-title">Clarity call</span><span class="row-meta">30 minutes, $97 by Venmo, Zelle or wire</span></a></li>
+      <li><a href="https://cal.com/henrypan/content-consulting-call" target="_blank" rel="noopener noreferrer"><span class="row-title">Content consulting call</span><span class="row-meta">1 hour, $300 by card</span></a></li>
+      <li><a href="https://cal.com/henrypan/content-consulting-call-direct" target="_blank" rel="noopener noreferrer"><span class="row-title">Content consulting call</span><span class="row-meta">1 hour, $297 by Venmo, Zelle or wire</span></a></li>
+    </ul>
+  </main>
+
+  <script>
+    // Cal.com's embed loader, as they publish it.
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; let s = d.createElement("script"); s.src = A; s.onerror = showLinks; d.head.appendChild(s); cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+
+    var form = document.getElementById('choices');
+    var links = document.getElementById('links');
+    var calendars = document.getElementById('calendars');
+
+    function showLinks() {
+      form.hidden = true;
+      calendars.hidden = true;
+      links.hidden = false;
+    }
+
+    // Each calendar loads the first time it is picked, then stays.
+    function calendarFor(slug) {
+      var id = 'cal-' + slug;
+      var existing = document.getElementById(id);
+      if (existing) return existing;
+      var box = document.createElement('div');
+      box.id = id;
+      box.className = 'calendar';
+      calendars.appendChild(box);
+      Cal('init', slug, { origin: 'https://app.cal.com' });
+      Cal.ns[slug]('inline', { elementOrSelector: '#' + id, calLink: 'henrypan/' + slug, config: { layout: 'month_view', theme: 'light' } });
+      Cal.ns[slug]('ui', { theme: 'light', layout: 'month_view', cssVarsPerTheme: { light: { 'cal-brand': '#16211d' } } });
+      return box;
+    }
+
+    function show() {
+      var call = form.elements.call;
+      var picked = form.querySelector('input[name="call"]:checked');
+      var direct = form.elements.way.value === 'direct';
+      form.querySelector('[data-price="card"]').textContent = picked.dataset.card;
+      form.querySelector('[data-price="direct"]').textContent = picked.dataset.direct;
+      document.getElementById('direct-note').hidden = !direct;
+      var current = calendarFor(call.value + (direct ? '-direct' : ''));
+      Array.prototype.forEach.call(calendars.children, function (box) { box.hidden = box !== current; });
+    }
+
+    form.hidden = false;
+    links.hidden = true;
+    form.addEventListener('change', show);
+    show();
+  </script>
+</body>
+</html>

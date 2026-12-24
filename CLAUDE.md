@@ -20,6 +20,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - `director/index.html` — Paid offer page (DWY $750 / DFY $1,500). Has FAQ, testimonials grid, inverted final CTA block.
 - `director/welcome/index.html` — Post-payment welcome page (GitHub username capture form). `noindex`.
 - `text/index.html` — SMS list signup page.
+- `call/index.html` — "Book a call" from the homepage. Embeds four Cal.com calendars: two calls, each by card (Stripe, $100 / $300) or by Venmo/Zelle/wire (`-direct`, $97 / $297, Henry confirms by hand once paid). Prices live in Cal.com and are repeated on this page. The repo is public: never put a free call's Cal link in it (a test checks the pages).
 - `community/index.html` — Two rooms (free Bible study + paid content review). `noindex` — hidden until deliverable is defined.
 - `projects/index.html` — Projects. The family tree entry must stay without links or names (it is private).
 - `writings/index.html`, `essays/index.html` — the same essay list, with and without an intro. Add new essays to both.

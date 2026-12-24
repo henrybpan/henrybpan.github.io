@@ -57,3 +57,25 @@ def test_projects_page_gives_nothing_away_about_the_family_tree():
     text = (ROOT / "projects/index.html").read_text()
     for private in ("pan-family-tree", "github.com/henrybpan/pan"):
         assert private not in text
+
+
+CAL_LINK = re.compile(r"cal\.com/henrypan/([\w-]+)")
+PAID_CALLS = {"clarity-call", "content-consulting-call"}
+
+
+def test_homepage_book_a_call_goes_to_the_call_page():
+    assert '<a href="/call/">Book a call</a>' in (ROOT / HOME).read_text()
+
+
+def test_call_page_offers_each_paid_call_both_ways():
+    text = (ROOT / "call/index.html").read_text()
+    assert set(CAL_LINK.findall(text)) == PAID_CALLS | {c + "-direct" for c in PAID_CALLS}
+    for price in ("$100", "$97", "$300", "$297"):
+        assert price in text
+
+
+def test_no_page_gives_away_a_free_call():
+    allowed = PAID_CALLS | {c + "-direct" for c in PAID_CALLS}
+    pages = [*live_pages(), (HOME, (ROOT / HOME).read_text())]
+    found = {name: set(CAL_LINK.findall(text)) - allowed for name, text in pages}
+    assert {n: s for n, s in found.items() if s} == {}
