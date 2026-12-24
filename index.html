@@ -58,7 +58,7 @@
     .name { font-family: var(--head); font-weight: 700; font-size: 3.4rem; line-height: 0.95; letter-spacing: -0.015em; }
 
     /* PHONE: a letter. No painting. */
-    .cover-stage { display: none; }
+    .cover-stage, .nudge { display: none; }
     .letter { max-width: 36rem; margin: 0 auto; padding: 2.6rem 1.5rem 2.5rem; }
 
     .socials { list-style: none; display: flex; gap: 1.3rem; }
@@ -122,11 +122,37 @@
         top: 0;
         height: calc(var(--w) * 0.5);
         background-image: url('/assets/home/fog.webp');
-        transform: translateY(calc(88vh - var(--rise, 0) * (88vh + var(--w) * 0.36)));
+        /* No brackets after --rise: Chrome 145 gets the sign wrong when --rise is exactly 1. */
+        transform: translateY(calc(88vh - var(--rise, 0) * 88vh - var(--rise, 0) * var(--w) * 0.36));
       }
       .fog::after { content: ''; position: absolute; inset: calc(100% - 2px) 0 auto; height: 120vh; background: var(--paper); }
 
-      .letter { position: relative; max-width: 38rem; padding: 5rem 0 7rem; font-size: 1.375rem; }
+      /* Fades in only if nobody has scrolled after 3 seconds. */
+      .nudge {
+        display: block;
+        position: absolute;
+        left: 50%;
+        bottom: 2.2vh;
+        width: 12rem;
+        margin-left: -6rem;
+        padding: 0.75rem;
+        background: none;
+        border: 0;
+        font: 1.375rem/1.2 var(--body);
+        color: var(--paper);   /* it sits on the dark rock */
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s, visibility 0.4s;
+      }
+      .nudge.is-on { opacity: 0.92; visibility: visible; transition: opacity 1.2s; }
+      .nudge:hover { opacity: 1; }
+      .nudge:focus-visible { outline: 2px solid var(--rust); }
+      .nudge svg { display: block; width: 40px; height: 20px; margin: 0.6rem auto 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+      .fog-rises .nudge.is-on svg { animation: drift 2.8s ease-in-out infinite; }
+      @keyframes drift { 50% { transform: translateY(8px); } }
+
+      .letter { scroll-margin-top: 14vh; position: relative; max-width: 38rem; padding: 5rem 0 7rem; font-size: 1.375rem; }
       .letter > .name, .letter > .socials { display: none; }
       .go { margin: 3.5rem 0 2rem; }
       .go a { font-size: 2.4rem; }
@@ -148,6 +174,10 @@
       <div class="painting" role="img" aria-label="Wanderer above the Sea of Fog: a man in a dark green coat, seen from behind, on a mountain peak"></div>
       <h1 class="name"><span>Henry</span> <span>Pan</span></h1>
       <div class="fog" aria-hidden="true"></div>
+      <button class="nudge" type="button">
+        Scroll down
+        <svg viewBox="0 0 30 15" aria-hidden="true"><path d="M2 2l13 11L28 2"/></svg>
+      </button>
     </div>
   </header>
 
@@ -268,6 +298,22 @@
       window.addEventListener('scroll', queue, { passive: true });
       window.addEventListener('resize', queue);
       lift();
+    }());
+
+    // Desktop: if nobody scrolls in the first 3 seconds, show "Scroll down" until they do.
+    (function () {
+      var nudge = document.querySelector('.nudge');
+      var wait = setTimeout(function () {
+        if (window.scrollY < 10) nudge.classList.add('is-on');
+      }, 3000);
+      window.addEventListener('scroll', function () {
+        clearTimeout(wait);
+        nudge.classList.remove('is-on');
+      }, { passive: true, once: true });
+      nudge.addEventListener('click', function () {
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelector('.letter').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+      });
     }());
 
     // Open the YouTube app on phones, with the normal video URL as a fallback.
