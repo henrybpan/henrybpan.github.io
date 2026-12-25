@@ -24,6 +24,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - `community/index.html` — Two rooms (free Bible study + paid content review). `noindex` — hidden until deliverable is defined.
 - `projects/index.html` — Projects. The family tree entry must stay without links or names (it is private).
 - `writings/index.html`, `essays/index.html` — the same essay list, with and without an intro. Add new essays to both.
+- `about/` — archived; redirects to the homepage's "About me" (`/#about`). Original kept in `_archive/`.
 - `library/`, `lindy-library/` — archived; both redirect to `/bookshelf/`. Originals kept in `_archive/`.
 - `testimonies-results/index.html` — video testimonial grid. `noindex` — accessible via direct link from `/director` only, not listed in nav.
 - `work-with-me/index.html` — Instant redirect to `/director` (`<meta http-equiv="refresh">` + JS `location.replace`). Not themed because it never renders for long.
@@ -43,6 +44,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - **Desktop (≥ 900px):** full-screen painting (`/assets/home/wanderer.jpg`) with "Henry" and "Pan" either side of the man. Scrolling raises `/assets/home/fog.webp` over it (`--rise`, 0 to 1) and the same letter comes up out of the fog.
 - `--paper` must match the solid colour baked into `fog.webp` (`#e8eaf0`), or a seam shows.
 - `.fog-rises` on `<html>` turns the effect on. Without JS or with reduced motion, the cover is still and the text sits below it.
+- The letter opens with "About me". On desktop the column (53rem) is wide enough to keep each bullet on a single line; longer asides go in the footnotes (`.notes`).
 - The latest video ID is hardcoded in the "Watch my latest video" link (both `href` and `data-youtube-video`). Phones try the YouTube app first.
 
 **Card page (`/card/index.html`) — preserved easter egg:**
@@ -60,7 +62,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - Social links use `target="_blank" rel="noopener noreferrer"` — maintain this on all external links.
 - Favicon lives at `/favicon.png` (root) — all pages reference it as `<link rel="icon" type="image/png" href="/favicon.png">`.
 - Open Graph + Twitter Card meta tags live only on `index.html`; preview image is `/preview.jpg` (a 1200x630 screenshot of the desktop cover; retake it if the cover changes); canonical URL is `https://henrybpan.com/`.
-- New page: copy the `<head>` and shell from `about/index.html`.
+- New page: copy the `<head>` and shell from `now/index.html`.
 
 ## Accountability dashboard
 

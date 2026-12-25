@@ -61,7 +61,7 @@ def build_dates(devotionals, feed, last_essay):
     }
 
 
-SITE_CSS_HREF = "/assets/site.css?v=1"
+SITE_CSS_HREF = "/assets/site.css?v=2"
 FONT_HREF = (
     "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@"
     "0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
