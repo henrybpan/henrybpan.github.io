@@ -60,7 +60,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - Font sizes on the card use `em` relative to the card's root `font-size` (set via `clamp()` on `.card-face`).
 - `@media (prefers-reduced-motion: reduce)` blocks must be included when adding any animation.
 - Social links use `target="_blank" rel="noopener noreferrer"` — maintain this on all external links.
-- Favicon lives at `/favicon.png` (root) — all pages reference it as `<link rel="icon" type="image/png" href="/favicon.png">`.
+- Logo: the HP monogram with a cross, fog `#e8eaf0` on ridge blue `#263a57`. Vector files are in `/assets/logo/`. `/favicon.png` (root) is a copy of `/assets/logo/hp-tile.png`; every page links it as `/favicon.png?v=5`. Bump that number on every page and in `scripts/dashboard_lib.py` when it changes.
 - Open Graph + Twitter Card meta tags live only on `index.html`; preview image is `/preview.jpg` (a 1200x630 screenshot of the desktop cover; retake it if the cover changes); canonical URL is `https://henrybpan.com/`.
 - New page: copy the `<head>` and shell from `now/index.html`.
 

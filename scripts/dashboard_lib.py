@@ -73,7 +73,7 @@ def _shell(title, inner):
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="/favicon.png?v=4">
+  <link rel="icon" type="image/png" href="/favicon.png?v=5">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
