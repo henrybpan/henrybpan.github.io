@@ -18,6 +18,8 @@
     .pick input { flex: none; width: 1.05rem; height: 1.05rem; accent-color: var(--rust); }
     .pick .row-meta { margin-left: auto; text-align: right; }
     .pick:hover .row-title { color: var(--rust); }
+    .gets { padding: 0 0 0.8rem 1.85rem; border-bottom: 1px solid var(--rule); }
+    .gets li { margin-bottom: 0.25em; }
     .ways .row-title { font-family: var(--body); font-weight: 400; font-size: inherit; }
     .note { max-width: 39rem; margin-bottom: 1.5rem; }
     .calendar { min-height: 32rem; }
@@ -32,7 +34,13 @@
       <fieldset>
         <legend>Which call?</legend>
         <label class="pick"><input type="radio" name="call" value="clarity-call" data-card="$100" data-direct="$97" checked><span class="row-title">Clarity call</span><span class="row-meta">30 minutes, just to yap</span></label>
-        <label class="pick"><input type="radio" name="call" value="content-consulting-call" data-card="$300" data-direct="$297"><span class="row-title">Content consulting call</span><span class="row-meta">1 hour</span></label>
+        <label class="pick"><input type="radio" name="call" value="content-consulting-call" data-card="$300" data-direct="$297" aria-describedby="consulting-gets"><span class="row-title">Content consulting call</span><span class="row-meta">1 hour</span></label>
+        <ul class="dashes gets" id="consulting-gets">
+          <li>Custom roadmap on how to achieve your content goals</li>
+          <li>Live call breakdown</li>
+          <li>Analysis of your entire profile, plus 3 reels minimum</li>
+          <li>Call notes and free extra resources</li>
+        </ul>
       </fieldset>
       <fieldset class="ways">
         <legend>How do you want to pay?</legend>

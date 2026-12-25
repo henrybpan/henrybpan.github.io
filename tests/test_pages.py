@@ -74,6 +74,12 @@ def test_call_page_offers_each_paid_call_both_ways():
         assert price in text
 
 
+def test_call_page_says_what_the_consulting_call_includes():
+    text = (ROOT / "call/index.html").read_text()
+    for part in ("Custom roadmap", "Live call breakdown", "3 reels minimum", "Call notes"):
+        assert part in text
+
+
 def test_no_page_gives_away_a_free_call():
     allowed = PAID_CALLS | {c + "-direct" for c in PAID_CALLS}
     pages = [*live_pages(), (HOME, (ROOT / HOME).read_text())]
