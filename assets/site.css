@@ -36,7 +36,10 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h1 { font-family: var(--head); font-weight: 700; }
+/* Page titles are Advercase; every smaller header is Newsreader italic. */
+h2, h3, .row-title, .step-title { font-family: var(--body); font-weight: 400; font-style: italic; }
 a { color: inherit; }
 a:hover { color: var(--rust); }
 :focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
@@ -45,19 +48,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---- Page column, name link, title ---- */
+/* ---- Page column, back link, title ---- */
 .wrap { max-width: 39rem; margin: 0 auto; padding: 2.6rem 1.5rem 4rem; }
 .wrap--wide { max-width: 65rem; }
 .home-link {
   display: block;
   width: fit-content;
-  margin-bottom: 2.4rem;
-  font-family: var(--head);
-  font-weight: 700;
-  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  color: var(--mut);
+  font-size: var(--small);
   line-height: 1.2;
   text-decoration: none;
 }
+.home-link:hover { color: var(--rust); }
 .title { font-size: 2.7rem; line-height: 1.04; letter-spacing: -0.015em; margin-bottom: 1.5rem; }
 .title:has(+ .meta, + .lede) { margin-bottom: 0.8rem; }
 .eyebrow { color: var(--mut); font-size: var(--small); margin-bottom: 0.4rem; }
@@ -92,7 +95,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .list { list-style: none; border-bottom: 1px solid var(--rule); }
 .list li { border-top: 1px solid var(--rule); }
 .list a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.1rem 1.2rem; padding: 0.8rem 0; text-decoration: none; }
-.row-title { font-family: var(--head); font-weight: 700; font-size: 1.35rem; line-height: 1.2; }
+.row-title { font-size: 1.35rem; line-height: 1.2; }
 .row-meta { color: var(--mut); font-size: var(--small); }
 .list a:hover .row-meta { color: inherit; }
 
@@ -100,7 +103,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .steps { list-style: none; counter-reset: step; margin: 1.2rem 0 1.8rem; border-bottom: 1px solid var(--rule); }
 .steps li { position: relative; counter-increment: step; padding: 0.9rem 0 0.9rem 2.4rem; border-top: 1px solid var(--rule); }
 .steps li::before { content: counter(step); position: absolute; left: 0; color: var(--rust); font-family: var(--head); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
-.step-title { display: block; font-family: var(--head); font-weight: 700; font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.25rem; text-wrap: balance; }
+.step-title { display: block; font-size: 1.3rem; line-height: 1.25; margin-bottom: 0.25rem; text-wrap: balance; }
 .step-body { display: block; color: var(--mut); }
 
 /* ---- Buttons ---- */
@@ -154,7 +157,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   body { font-size: 1.375rem; }
   .wrap { padding: 4rem 0.5rem 7rem; }
   .wrap--wide { padding-inline: 2rem; font-size: 1.25rem; }
-  .home-link { font-size: 1.5rem; margin-bottom: 3.6rem; }
+  .home-link { margin-bottom: 2.6rem; }
   .title { font-size: 4rem; margin-bottom: 2rem; }
   .title:has(+ .meta, + .lede) { margin-bottom: 1.1rem; }
   .prose h2 { font-size: 2rem; }
