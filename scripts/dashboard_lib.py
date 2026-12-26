@@ -62,7 +62,7 @@ def build_dates(devotionals, feed, last_essay):
 
 
 SITE_CSS_HREF = "/assets/site.css?v=4"
-PREVIEWS_SRC = "/assets/previews.js?v=1"  # link popups; index.html has its own tag
+PREVIEWS_SRC = "/assets/previews.js?v=2"  # link popups; index.html has its own tag
 
 # The footer on every page. After changing it, run: python3 scripts/sync_footer.py
 # The homepage has its own copy of these links; keep the two the same.

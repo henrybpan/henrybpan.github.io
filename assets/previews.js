@@ -1,13 +1,14 @@
 /* ============================================================
    PREVIEWS — Wikipedia-style popups when you rest the mouse on a link.
+   Only on links inside the writing, the project links and the latest video
+   (WHERE below). Never on menus, lists of essays, social links or buttons.
    - Links to other pages here: title, first lines and first photo, read
      from that page, so they are never out of date.
    - Footnote numbers: the footnote.
    - Outside links: only those in /assets/data/link-previews.json, plus
      YouTube videos.
-   Not on social icons, buttons, email or "← back" links. Mouse and keyboard
-   only; phones never load anything. Loaded by the shared footer
-   (scripts/dashboard_lib.py) and by /index.html.
+   Mouse and keyboard only; phones never load anything. Loaded by the shared
+   footer (scripts/dashboard_lib.py) and by /index.html.
 ============================================================ */
 
 const SHOW_AFTER = 350;
@@ -16,7 +17,8 @@ const GAP = 10;
 const EDGE = 12;
 const ENOUGH_TEXT = 220;
 const SAVED_URL = '/assets/data/link-previews.json';
-const SKIP = '.home-link, .button, .socials a, .card-name, .badge, [data-no-preview]';
+const WHERE = '.prose a[href], .words a[href], .project a[href], a[data-youtube-video]';
+const SKIP = '.button, [data-no-preview]';
 
 /* ---- Rules, no page needed (test/previews.test.mjs) ---- */
 
@@ -84,17 +86,13 @@ function plainText(element) {
 /** Title, first lines and picture of one of our own pages. */
 function readPage(doc) {
   const all = (selector) => [...doc.querySelectorAll(selector)];
-  const meta = (name) => doc.querySelector(`meta[name="${name}"], meta[property="${name}"]`)?.content || '';
-  const heading = doc.querySelector('h1.title:not(:has(span)), .letter h1.name');
+  const size = (name) => Number(photo.getAttribute(name));
+  const heading = doc.querySelector('h1.title:not(:has(span))');
   const photo = doc.querySelector('.prose figure img');
-  const rows = [...new Set(all('.list .row-title').map(plainText))].slice(0, 4).join(' · ');
-  const image = photo
-    ? { src: photo.getAttribute('src'), tall: Number(photo.getAttribute('height')) > Number(photo.getAttribute('width')) }
-    : { src: meta('og:image') && new URL(meta('og:image')).pathname, tall: false };
   return {
     title: heading ? plainText(heading) : doc.title.split(' — ')[0],
-    text: joinText(all('.lede, .prose > p, .words > p').map(plainText)) || rows || meta('description'),
-    ...(image.src ? { image: image.src, tall: image.tall } : {}),
+    text: joinText(all('.lede, .prose > p').map(plainText)) || doc.querySelector('meta[name="description"]')?.content,
+    ...(photo ? { image: photo.getAttribute('src'), tall: size('height') > size('width') } : {}),
   };
 }
 
@@ -188,9 +186,9 @@ function buildCard(link, preview) {
 
 /** Where the words of a full-width row end, or null for a link inside a sentence. */
 function wordsEnd(link) {
-  if (getComputedStyle(link).display === 'inline' || link.closest('nav')) return null;
+  if (getComputedStyle(link).display === 'inline') return null;
   const range = document.createRange();
-  range.selectNodeContents(link.querySelector('.row-title') || link);
+  range.selectNodeContents(link);
   return range.getBoundingClientRect().right;
 }
 
@@ -273,8 +271,8 @@ function start() {
   }
 
   const linkAt = (target) => {
-    const link = target.closest?.('a[href]');
-    return link && !link.matches(`${SKIP}, .preview`) ? link : null;
+    const link = target.closest?.(WHERE);
+    return link && !link.matches(SKIP) ? link : null;
   };
 
   let mouse = null;

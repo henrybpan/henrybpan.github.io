@@ -76,3 +76,17 @@ test('every saved preview is complete and its picture exists', () => {
   }
   assert.doesNotMatch(JSON.stringify(all), /family/i);
 });
+
+test('social links have no saved popup', () => {
+  const all = readFileSync(new URL('../assets/data/link-previews.json', import.meta.url), 'utf8');
+  assert.doesNotMatch(all, /instagram|x\.com|linkedin|substack|tiktok/);
+});
+
+test('project popups use the name on the Projects page', () => {
+  const all = JSON.parse(readFileSync(new URL('../assets/data/link-previews.json', import.meta.url)));
+  const page = readFileSync(new URL('../projects/index.html', import.meta.url), 'utf8');
+  const projects = [...page.matchAll(/<h2>(.*?)<\/h2>[\s\S]*?<\/article>/g)];
+  const named = projects.flatMap(([html, name]) => [...html.matchAll(/href="([^"]+)"/g)].filter(([, url]) => all[url]).map(([, url]) => [name, all[url].title]));
+  assert.equal(named.length, 2);
+  for (const [name, title] of named) assert.equal(title, name);
+});
