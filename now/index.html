@@ -10,44 +10,71 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
   <link rel="stylesheet" href="/assets/site.css?v=3">
+  <style>
+    .meta { display: block; }
+    figure { max-width: 26rem; margin: 0 0 2rem; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 0.6rem; color: var(--mut); font-size: var(--small); line-height: 1.35; text-wrap: pretty; }
+    .prose > figure + h2 { margin-top: 0; }
+    .prose p + figure { margin-top: 2.2rem; }
+    .prose .dashes { padding-left: 0; }
+    /* Wide screens: the photos hang in their own column, right of the text. */
+    @media (min-width: 1140px) {
+      .wrap { max-width: 69rem; }
+      .prose { max-width: 39rem; }
+      .prose > figure { float: right; clear: right; width: 24rem; margin: 0 -29rem 2.2rem 0; }
+      .prose > p + figure + h2 { margin-top: 1.6em; }
+    }
+  </style>
 </head>
 <body>
   <main class="wrap">
     <a class="home-link" href="/">← back home</a>
     <h1 class="title">Now</h1>
-    <!-- UPDATE this date every time the page changes -->
-    <p class="meta">Last updated November 19th, 2026</p>
+    <!-- UPDATE the date and location every time the page changes -->
+    <p class="meta">Last updated December 25th, 2026<br>Location: Taiwan</p>
 
     <div class="prose">
+      <figure>
+        <img src="/assets/now/sweet-moment.jpg" width="1200" height="1500" alt="Henry at a laptop with earphones in, looking to the side, in front of a white brick wall">
+        <figcaption>me being performative @ <a href="https://www.sweetmomentnyc.com/" target="_blank" rel="noopener noreferrer">sweet moment</a></figcaption>
+      </figure>
+
       <h2>Work</h2>
-      <p>Right now I'm running UGC operations <a href="https://www.launchpointhq.com/" target="_blank" rel="noopener noreferrer">Launchpoint</a>.
-      <p>I've realised that growing the personal brand is possibly the most important thing I can focus on right now. Check me out on X, LinkedIn, and Instagram.</p>
-      <p>My parents aren't letting me drop out of <a href="https://virginia.edu" target="_blank" rel="noopener noreferrer">UVA</a> so an economics degree in 3 years it is. 
+      <p>I'm currently working on automating UGC creative strategy at <a href="https://www.launchpointhq.com/" target="_blank" rel="noopener noreferrer">Launchpoint</a>.</p>
+      <p>I'm on winter break right now, and taking the time I have to post more. YT vlog dropping soon 👀</p>
+      <p>Looking forward to the next semester, I'm only taking two classes, which should make for a better work-school-life balance, but who knows.</p>
 
-      <h2>Location</h2>
-      <p>Right now, I'm in my beautiful college town of Charlottesville, VA.</p>
-      <p>I travel up to NYC often for work as well.</p>
-
+      <figure>
+        <img src="/assets/now/collective-gala.jpg" width="1200" height="1500" loading="lazy" alt="Henry and friends in tuxedos, photographed in an ornate wooden mirror">
+        <figcaption>me and my boys at the collective gala. my rented tux cost $240. not worth.</figcaption>
+      </figure>
 
       <h2>Personal</h2>
-      <p>I'm definitely in a recalibration phase right now. I'm working hard but I'm not sure what I'm working for. I want to keep on growing at this rate, but I'm not doing any reflection to see where that growth is oriented. I always say this, but I have to start writing more.</p>
+      <p>I'm in a much better spot right now. I have finally begun the process of writing and reading more and I hope I don't stop. But as my self-fulfillment has increased on some fronts, there are other battles that are not going as well. I still wish I spent more time reflecting, was more focused, and more importantly was more fervent and intentional with regards to my faith. But I find hope and joy in knowing that this is a process, and that I am becoming who I need to be.</p>
+      <p>I'm spending 9 days in Taiwan with 3 of my closest college friends. I've never traveled with them before, and I'm super excited for the experience. I've started to look into my heritage after starting my family tree project, and when I'm in Taipei, will be looking into my great-grandfather's military records. Also, I'm pretty sure I'm touse mogger in Taiwan. The Taipei dumplings are NOT ready. #hypeasl #getreadytaiwan #hpmogs</p>
 
       <h2>Goals</h2>
       <p>Neuroscience shows that setting goals increases the likelihood of achieving them by 42%. I have a couple of goals for 2027:</p>
       <ol>
         <li>Get 100k followers on <a href="https://www.instagram.com/henrybpan" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-        <li>Get 10k followers on <a href="https://www.x.com/henrybpan" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li>Get 10k followers on <a href="https://x.com/henrypanonx" target="_blank" rel="noopener noreferrer">X</a></li>
         <li>Get 10k followers on <a href="https://www.linkedin.com/in/henrybpan" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li>Bench 225, Squat 315, Deadlift 405 at 165 lbs</li>
         <li>Finish the Bible.</li>
       </ol>
-    </div>
 
-    <aside class="footnotes" aria-label="Footnotes">
-      <ol>
-        <li id="fn1">asian sugar mommies can disregard this statement <a href="#fnref1" aria-label="Back to text">↩</a></li>
-      </ol>
-    </aside>
+      <h2>Habits</h2>
+      <blockquote>Success is the product of daily habits—not once-in-a-lifetime transformations.<cite>James Clear</cite></blockquote>
+      <p>Quite notoriously, I've become known as "no ciggies no porn guy." As of today, it is day 142 of no ciggie no porn.</p>
+      <p>I have some other habits as well that I want to start keeping track of.</p>
+      <ul class="dashes">
+        <li>Morning Pages</li>
+        <li>Reading Bible</li>
+        <li>Prayer/Meditation</li>
+        <li>Gym 6x week</li>
+      </ul>
+    </div>
   </main>
 </body>
 </html>

@@ -62,7 +62,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - Social links use `target="_blank" rel="noopener noreferrer"` — maintain this on all external links.
 - Logo: the HP monogram with a cross, the site's `--paper` `#e8eaf0` on its `--ink` `#16211d`, with rounded corners on the letters and the tile. Vector files are in `/assets/logo/`. `/favicon.png` (root) is a copy of `/assets/logo/hp-tile.png`; every page links it as `/favicon.png?v=6`. Bump that number on every page and in `scripts/dashboard_lib.py` when it changes.
 - Open Graph + Twitter Card meta tags live only on `index.html`; preview image is `/preview.jpg` (a 1200x630 screenshot of the desktop cover; retake it if the cover changes); canonical URL is `https://henrybpan.com/`.
-- New page: copy the `<head>` and shell from `now/index.html`.
+- New page: copy the `<head>` and shell from `writings/index.html`. For photos beside the text, see the `<style>` in `now/index.html` (photos in `/assets/now/`, 1200px wide).
 
 ## Accountability dashboard
 
