@@ -15,7 +15,7 @@ Push to `main` → GitHub Pages auto-deploys. The custom domain `henrybpan.com` 
 The site is a collection of standalone HTML files. Every live page except the homepage and `/card` links one shared stylesheet, `/assets/site.css`. Layout used by a single page stays in that page's `<style>`, and JS is inlined.
 
 **Page structure:**
-- `index.html` — Landing page (Friedrich painting cover on desktop, a letter on phones; see "Home page" below)
+- `index.html` — Landing page (Friedrich painting cover, then a letter; see "Home page" below)
 - `card/index.html` — The old flip business card, preserved as an easter egg. `noindex`. Keeps its own cinematic dark aesthetic.
 - `director/index.html` — Paid offer page (DWY $750 / DFY $1,500). Has FAQ, testimonials grid, inverted final CTA block.
 - `director/welcome/index.html` — Post-payment welcome page (GitHub username capture form). `noindex`.
@@ -44,7 +44,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 
 **Home page (`index.html`) — "Wanderer above the Sea of Fog":**
 - Self-contained: does not link `site.css`. Advercase headings, Newsreader body. Colours are taken from the painting (fog, coat, rock).
-- **Phone (< 900px):** a plain letter — name, socials, intro, three links (video / essays / call), small link row. No painting, and phones do not download it.
+- **Phone (< 900px):** a smaller version of the desktop cover (`/assets/home/wanderer-phone.webp`, 1600px wide, made from `wanderer.jpg`), fading into the page, then the letter: About me, three links (video / essays / call), small link row, socials. It does not move, and phones do not download the fog or the big painting. Sizes are variables on `.cover` (`--tall`, `--f`, `--shift`); desktop overrides them.
 - **Desktop (≥ 900px):** full-screen painting (`/assets/home/wanderer.jpg`) with "Henry" and "Pan" either side of the man. Scrolling raises `/assets/home/fog.webp` over it (`--rise`, 0 to 1) and the same letter comes up out of the fog.
 - `--paper` must match the solid colour baked into `fog.webp` (`#e8eaf0`), or a seam shows.
 - `.fog-rises` on `<html>` turns the effect on. Without JS or with reduced motion, the cover is still and the text sits below it.

@@ -65,12 +65,19 @@ def test_footer_links_and_icons_exist():
         assert (ROOT / href.strip("/") / "index.html").exists()
 
 
-def test_homepage_has_the_same_socials_top_and_bottom_in_the_same_order():
+def test_homepage_has_the_same_socials_as_the_footer_in_the_same_order():
     home = (ROOT / HOME).read_text()
     lists = re.findall(r'<ul class="socials">(.*?)</ul>', home, re.S)
-    assert len(lists) == 2
-    for icons in lists:
-        assert re.findall(r'<a href="([^"]+)"', icons) == [href for _, _, href in SOCIALS]
+    assert len(lists) == 1
+    assert re.findall(r'<a href="([^"]+)"', lists[0]) == [href for _, _, href in SOCIALS]
+
+
+def test_homepage_cover_pictures_exist_and_the_name_is_there_once():
+    home = (ROOT / HOME).read_text()
+    pictures = set(re.findall(r"/assets/home/[\w.-]+\.(?:jpg|webp)", home))
+    assert pictures == {f"/assets/home/{n}" for n in ("wanderer.jpg", "wanderer-phone.webp", "fog.webp")}
+    assert all((ROOT / p.strip("/")).exists() for p in pictures)
+    assert home.count("<h1") == 1
 
 
 def test_every_page_loads_the_link_popups_once():
