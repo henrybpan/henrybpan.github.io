@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from scripts.dashboard_lib import slugify, parse_frontmatter, parse_youtube_rss, build_dates, render_devotional_page, render_archive_page, SITE_CSS_HREF
+from scripts.dashboard_lib import slugify, parse_frontmatter, parse_youtube_rss, build_dates, render_devotional_page, render_archive_page, FOOTER, SITE_CSS_HREF
 
 
 def test_slugify_basic():
@@ -65,3 +65,4 @@ def test_render_archive_lists_entries_newest_first():
     html = render_archive_page(entries)
     assert html.index("/devotionals/a") < html.index("/devotionals/b")  # newest first
     assert SITE_CSS_HREF in html
+    assert FOOTER in html

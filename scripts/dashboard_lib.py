@@ -61,7 +61,50 @@ def build_dates(devotionals, feed, last_essay):
     }
 
 
-SITE_CSS_HREF = "/assets/site.css?v=3"
+SITE_CSS_HREF = "/assets/site.css?v=4"
+
+# The footer on every page. After changing it, run: python3 scripts/sync_footer.py
+# The homepage has its own copy of these links; keep the two the same.
+EMAIL = "henry@launchpointhq.com"
+FOOTER_PAGES = (
+    ("Home", "/"),
+    ("Now", "/now/"),
+    ("Writings", "/writings/"),
+    ("Projects", "/projects/"),
+    ("UGC Deals", "/ugc-deals/"),
+    ("Bookshelf", "/bookshelf/"),
+    ("Book a call", "/call/"),
+)
+SOCIALS = (  # icon id in /assets/icons.svg, label, link
+    ("instagram", "Instagram", "https://www.instagram.com/henrybpan"),
+    ("youtube", "YouTube", "https://www.youtube.com/@henrybpan"),
+    ("substack", "Substack", "https://henrybpan.substack.com/"),
+    ("tiktok", "TikTok", "https://www.tiktok.com/@henrybpan"),
+    ("linkedin", "LinkedIn", "https://www.linkedin.com/in/henrybpan/"),
+    ("x", "X", "https://x.com/henrybpan"),
+    ("email", "Email", f"mailto:{EMAIL}"),
+)
+
+
+def _footer():
+    pages = "\n".join(f'        <a href="{href}">{label}</a>' for label, href in FOOTER_PAGES)
+    icons = "\n".join(
+        f'        <li><a href="{href}"'
+        + ("" if href.startswith("mailto:") else ' target="_blank" rel="noopener noreferrer"')
+        + f' aria-label="{label}"><svg aria-hidden="true"><use href="/assets/icons.svg#{name}"/></svg></a></li>'
+        for name, label, href in SOCIALS
+    )
+    return f"""    <footer class="site-foot">
+      <nav aria-label="Pages">
+{pages}
+      </nav>
+      <ul class="socials">
+{icons}
+      </ul>
+    </footer>"""
+
+
+FOOTER = _footer()
 FONT_HREF = (
     "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@"
     "0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
@@ -85,6 +128,7 @@ def _shell(title, inner):
   <main class="wrap">
     <a class="home-link" href="/">← back home</a>
 {inner}
+{FOOTER}
   </main>
 </body>
 </html>

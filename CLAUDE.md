@@ -25,6 +25,8 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - `projects/index.html` — Projects. The family tree entry must stay without links or names (it is private).
 - `writings/index.html`, `essays/index.html` — the same essay list, with and without an intro. Add new essays to both.
 - `about/` — archived; redirects to the homepage's "About me" (`/#about`). Original kept in `_archive/`.
+- `contact/`, `affiliates/` — removed; redirect to `/` and `/ugc-deals/`. People email `henry@launchpointhq.com` (envelope icon).
+- `ugc-deals/index.html` — UGC Deals: Launchpoint brand deals, the only affiliate page.
 - `library/`, `lindy-library/` — archived; both redirect to `/bookshelf/`. Originals kept in `_archive/`.
 - `testimonies-results/index.html` — video testimonial grid. `noindex` — accessible via direct link from `/director` only, not listed in nav.
 - `work-with-me/index.html` — Instant redirect to `/director` (`<meta http-equiv="refresh">` + JS `location.replace`). Not themed because it never renders for long.
@@ -34,6 +36,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - Colours and fonts are the homepage's: `--paper --ink --mut --rule --rust`, `--head` (Advercase, page titles only), `--body` (Newsreader; its italic is every smaller header and link row). The values are repeated in `:root` in `index.html`; a test keeps them equal.
 - Left-aligned 39rem column (`.wrap`, or `.wrap--wide` for grids). Small back link (`.home-link`: "← back home", or "← writings" on essays), then `h1.title`, then an optional `.meta` or `.lede`.
 - Shared parts: `.prose`, `.footnotes`, `.list` (ruled link rows), `.dashes`, `.steps`, `.button` (`--line`), `.field`, `.box` (`--ink`), `.cross`, `.more`. Use these before writing new CSS.
+- Footer: every live page ends with the same `.site-foot` (page links, socials, email). It is written once, in `FOOTER_PAGES` / `SOCIALS` / `EMAIL` in `scripts/dashboard_lib.py`; after a change run `python3 scripts/sync_footer.py`. Icons are in `/assets/icons.svg`. The homepage has its own copy of the links. `tests/test_pages.py` fails if a page is missing the footer.
 - One light look, no dark mode. No tracked caps, rounded pills or shadows.
 - The `/card` page keeps its cinematic dark aesthetic (`#1C0A06`); that's intentional and must stay.
 - `archive/`, `sandbox/`, `graph/` and `_archive/` are old and unlinked. They keep their old look; only they use `/assets/theme.css`.
@@ -62,7 +65,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - Social links use `target="_blank" rel="noopener noreferrer"` — maintain this on all external links.
 - Logo: the HP monogram with a cross, the site's `--paper` `#e8eaf0` on its `--ink` `#16211d`, with rounded corners on the letters and the tile. Vector files are in `/assets/logo/`. `/favicon.png` (root) is a copy of `/assets/logo/hp-tile.png`; every page links it as `/favicon.png?v=6`. Bump that number on every page and in `scripts/dashboard_lib.py` when it changes.
 - Open Graph + Twitter Card meta tags live only on `index.html`; preview image is `/preview.jpg` (a 1200x630 screenshot of the desktop cover; retake it if the cover changes); canonical URL is `https://henrybpan.com/`.
-- New page: copy the `<head>` and shell from `writings/index.html`. For photos beside the text, see the `<style>` in `now/index.html` (photos in `/assets/now/`, 1200px wide).
+- New page: copy the `<head>` and shell from `writings/index.html`, footer included. For photos beside the text, see the `<style>` in `now/index.html` (photos in `/assets/now/`, 1200px wide).
 
 ## Accountability dashboard
 

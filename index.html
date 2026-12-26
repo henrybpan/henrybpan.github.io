@@ -97,9 +97,9 @@
     }
     .go a:hover { color: var(--rust); }
 
-    .more { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.4rem 1.8rem; color: var(--mut); font-size: 1rem; }
+    .more { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; color: var(--mut); font-size: 1rem; }
     .more a:hover { color: var(--rust); }
-    .foot .socials { display: none; }
+    .foot .socials { margin-top: 1.4rem; }
 
     /* DESKTOP: the painting, then the letter comes up out of the fog. */
     @media (min-width: 900px) {
@@ -171,9 +171,9 @@
       .words h2 { font-size: 3.4rem; }
       .go { margin: 3.5rem 0 2rem; }
       .go a { font-size: 2.4rem; }
-      .more { display: flex; flex-wrap: wrap; gap: 0.3rem 0.85rem; }
+      .more { gap: 0.3rem 0.85rem; }
       .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-      .foot .socials { display: flex; }
+      .foot .socials { margin-top: 0; }
 
       .fog-rises .cover-stage { height: 185vh; }
       .fog-rises .cover { position: sticky; top: 0; }
@@ -229,6 +229,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
       </li>
+      <li>
+        <a href="mailto:henry@launchpointhq.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4H2C.9 4 0 4.9 0 6v12c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-.4 4.2L12 14.4 2.4 8.2V6.1L12 12.3l9.6-6.2z"/></svg>
+        </a>
+      </li>
     </ul>
 
     <div class="words">
@@ -261,9 +266,8 @@
       <nav class="more" aria-label="More pages">
         <a href="/now/">Now</a>
         <a href="/projects/">Projects</a>
-        <a href="/affiliates/">UGC Deals</a>
+        <a href="/ugc-deals/">UGC Deals</a>
         <a href="/bookshelf/">Bookshelf</a>
-        <a href="/contact/">Contact</a>
       </nav>
       <ul class="socials">
       <li>
@@ -294,6 +298,11 @@
       <li>
         <a href="https://x.com/henrybpan" target="_blank" rel="noopener noreferrer" aria-label="X">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:henry@launchpointhq.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4H2C.9 4 0 4.9 0 6v12c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-.4 4.2L12 14.4 2.4 8.2V6.1L12 12.3l9.6-6.2z"/></svg>
         </a>
       </li>
     </ul>

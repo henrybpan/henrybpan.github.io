@@ -3,7 +3,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from scripts.dashboard_lib import SITE_CSS_HREF
+from scripts.dashboard_lib import EMAIL, FOOTER, FOOTER_PAGES, SITE_CSS_HREF, SOCIALS
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_CSS = re.compile(r'href="/assets/site\.css\?v=(\d+)"')
@@ -51,6 +51,38 @@ def test_homepage_and_site_css_share_colours_and_fonts():
 
 def test_every_live_page_links_home():
     assert [n for n, text in live_pages() if "home-link" not in text] == []
+
+
+def test_every_live_page_ends_with_the_shared_footer():
+    assert [n for n, text in live_pages() if text.count(FOOTER) != 1] == []
+
+
+def test_footer_links_and_icons_exist():
+    icons = (ROOT / "assets/icons.svg").read_text()
+    for name, _, _ in SOCIALS:
+        assert f'id="{name}"' in icons
+    for _, href in FOOTER_PAGES:
+        assert (ROOT / href.strip("/") / "index.html").exists()
+
+
+def test_homepage_has_the_same_socials_top_and_bottom():
+    home = (ROOT / HOME).read_text()
+    for _, _, href in SOCIALS:
+        assert home.count(f'<a href="{href}"') == 2, href
+
+
+def test_nothing_links_to_removed_pages():
+    pages = [*live_pages(), (HOME, (ROOT / HOME).read_text())]
+    gone = re.compile(r'href="/(contact|affiliates)\b')
+    assert [n for n, text in pages if gone.search(text)] == []
+    for old, new in (("contact", "/"), ("affiliates", "/ugc-deals/")):
+        assert f"url={new}\"" in (ROOT / old / "index.html").read_text()
+
+
+def test_only_one_email_address():
+    pages = [*live_pages(), (HOME, (ROOT / HOME).read_text())]
+    found = {a for _, text in pages for a in re.findall(r'mailto:([^"?]+)', text)}
+    assert found == {EMAIL}
 
 
 def test_projects_page_gives_nothing_away_about_the_family_tree():

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
-  <link rel="stylesheet" href="/assets/site.css?v=3">
+  <link rel="stylesheet" href="/assets/site.css?v=4">
   <style>
     .quotes { list-style: none; }
     .quotes li { padding: 1.4rem 0; border-top: 1px solid var(--rule); }
@@ -21,6 +21,26 @@
     <a class="home-link" href="/">← back home</a>
     <h1 class="title">Quotes</h1>
     <ul class="quotes" id="quotes"></ul>
+    <footer class="site-foot">
+      <nav aria-label="Pages">
+        <a href="/">Home</a>
+        <a href="/now/">Now</a>
+        <a href="/writings/">Writings</a>
+        <a href="/projects/">Projects</a>
+        <a href="/ugc-deals/">UGC Deals</a>
+        <a href="/bookshelf/">Bookshelf</a>
+        <a href="/call/">Book a call</a>
+      </nav>
+      <ul class="socials">
+        <li><a href="https://www.instagram.com/henrybpan" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="/assets/icons.svg#instagram"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@henrybpan" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg aria-hidden="true"><use href="/assets/icons.svg#youtube"/></svg></a></li>
+        <li><a href="https://henrybpan.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Substack"><svg aria-hidden="true"><use href="/assets/icons.svg#substack"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@henrybpan" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg aria-hidden="true"><use href="/assets/icons.svg#tiktok"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/henrybpan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true"><use href="/assets/icons.svg#linkedin"/></svg></a></li>
+        <li><a href="https://x.com/henrybpan" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true"><use href="/assets/icons.svg#x"/></svg></a></li>
+        <li><a href="mailto:henry@launchpointhq.com" aria-label="Email"><svg aria-hidden="true"><use href="/assets/icons.svg#email"/></svg></a></li>
+      </ul>
+    </footer>
   </main>
   <script>
     fetch('/assets/data/quotes.json').then(function (r) { return r.json(); }).then(function (items) {

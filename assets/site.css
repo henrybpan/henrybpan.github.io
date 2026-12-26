@@ -152,6 +152,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .more { display: flex; flex-wrap: wrap; gap: 0.3rem 0.85rem; margin-top: 3rem; color: var(--mut); font-size: var(--small); }
 .more a { text-decoration: none; }
 
+/* ---- Footer: pages and socials (from scripts/dashboard_lib.py) ---- */
+.site-foot { clear: both; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--mut); font-size: var(--small); }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; }
+.site-foot nav a { text-decoration: none; }
+.socials { list-style: none; display: flex; gap: 1.3rem; }
+.socials a { display: block; padding: 0.35rem; margin: -0.35rem; }
+.socials svg { display: block; width: 19px; height: 19px; fill: currentColor; }
+
 @media (min-width: 900px) {
   :root { --small: 1.125rem; }
   body { font-size: 1.375rem; }
