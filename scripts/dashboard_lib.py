@@ -62,6 +62,7 @@ def build_dates(devotionals, feed, last_essay):
 
 
 SITE_CSS_HREF = "/assets/site.css?v=4"
+PREVIEWS_SRC = "/assets/previews.js?v=1"  # link popups; index.html has its own tag
 
 # The footer on every page. After changing it, run: python3 scripts/sync_footer.py
 # The homepage has its own copy of these links; keep the two the same.
@@ -78,10 +79,10 @@ FOOTER_PAGES = (
 SOCIALS = (  # icon id in /assets/icons.svg, label, link
     ("instagram", "Instagram", "https://www.instagram.com/henrybpan"),
     ("youtube", "YouTube", "https://www.youtube.com/@henrybpan"),
-    ("substack", "Substack", "https://henrybpan.substack.com/"),
-    ("tiktok", "TikTok", "https://www.tiktok.com/@henrybpan"),
-    ("linkedin", "LinkedIn", "https://www.linkedin.com/in/henrybpan/"),
     ("x", "X", "https://x.com/henrybpan"),
+    ("substack", "Substack", "https://henrybpan.substack.com/"),
+    ("linkedin", "LinkedIn", "https://www.linkedin.com/in/henrybpan/"),
+    ("tiktok", "TikTok", "https://www.tiktok.com/@henrybpan"),
     ("email", "Email", f"mailto:{EMAIL}"),
 )
 
@@ -101,6 +102,7 @@ def _footer():
       <ul class="socials">
 {icons}
       </ul>
+      <script type="module" src="{PREVIEWS_SRC}"></script>
     </footer>"""
 
 

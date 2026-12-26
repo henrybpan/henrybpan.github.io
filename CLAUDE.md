@@ -37,6 +37,7 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - Left-aligned 39rem column (`.wrap`, or `.wrap--wide` for grids). Small back link (`.home-link`: "← back home", or "← writings" on essays), then `h1.title`, then an optional `.meta` or `.lede`.
 - Shared parts: `.prose`, `.footnotes`, `.list` (ruled link rows), `.dashes`, `.steps`, `.button` (`--line`), `.field`, `.box` (`--ink`), `.cross`, `.more`. Use these before writing new CSS.
 - Footer: every live page ends with the same `.site-foot` (page links, socials, email). It is written once, in `FOOTER_PAGES` / `SOCIALS` / `EMAIL` in `scripts/dashboard_lib.py`; after a change run `python3 scripts/sync_footer.py`. Icons are in `/assets/icons.svg`. The homepage has its own copy of the links. `tests/test_pages.py` fails if a page is missing the footer.
+- Link popups (like Wikipedia): `/assets/previews.js`, loaded by the shared footer and by `index.html`. Popups for our own pages are read live from the page (title, first lines, first photo in `.prose`), footnotes from the note. Outside links only get one if they are in `/assets/data/link-previews.json` (pictures in `/assets/previews/`, 800px wide); YouTube videos work on their own. Add `data-no-preview` to a link to turn it off. After changing the script, bump `PREVIEWS_SRC` in `scripts/dashboard_lib.py`, run `sync_footer.py`, and bump the tag in `index.html`. Tests: `test/previews.test.mjs`.
 - One light look, no dark mode. No tracked caps, rounded pills or shadows.
 - The `/card` page keeps its cinematic dark aesthetic (`#1C0A06`); that's intentional and must stay.
 - `archive/`, `sandbox/`, `graph/` and `_archive/` are old and unlinked. They keep their old look; only they use `/assets/theme.css`.
@@ -88,7 +89,7 @@ broken without a rebuild.
 (bump `lastEssay` when a new essay ships so the monthly cell stays accurate).
 
 **Tests:** `python3 -m pytest tests` and
-`node --test test/scoreboard.test.mjs`.
+`node --test test/*.test.mjs`.
 
 ## Testimonies & Results page
 

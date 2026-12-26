@@ -1,0 +1,34 @@
+{
+  "https://www.launchpointhq.com": {
+    "title": "Launchpoint",
+    "text": "Launchpoint brings research, creative, and media buying together to help companies win more customers at a lower cost.",
+    "image": "/assets/previews/launchpoint.jpg"
+  },
+  "https://www.sweetmomentnyc.com": {
+    "title": "Sweet Moment"
+  },
+  "https://mandarin-coach-ebon.vercel.app": {
+    "title": "Lǎoshī",
+    "text": "Personal Mandarin tutor, tone trainer and flashcards",
+    "image": "/assets/previews/chinese-tutor.jpg"
+  },
+  "https://closet-edit-7721.vercel.app": {
+    "title": "Pegrail",
+    "text": "A digital wardrobe that builds outfits, packs trips and finds gaps, kept privately in your browser.",
+    "image": "/assets/previews/closet.jpg"
+  },
+  "https://henrybpan.substack.com": {
+    "title": "updates and epiphanies",
+    "text": "the unfiltered thoughts of a soon to be 20 year old. ambition, dating, content, and larping humanities.",
+    "image": "/assets/previews/substack.jpg"
+  },
+  "https://www.instagram.com/henrybpan": {
+    "title": "@henrybpan"
+  },
+  "https://x.com/henrybpan": {
+    "title": "@henrybpan"
+  },
+  "https://www.linkedin.com/in/henrybpan": {
+    "title": "Henry Pan"
+  }
+}

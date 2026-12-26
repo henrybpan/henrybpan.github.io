@@ -3,7 +3,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from scripts.dashboard_lib import EMAIL, FOOTER, FOOTER_PAGES, SITE_CSS_HREF, SOCIALS
+from scripts.dashboard_lib import EMAIL, FOOTER, FOOTER_PAGES, PREVIEWS_SRC, SITE_CSS_HREF, SOCIALS
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_CSS = re.compile(r'href="/assets/site\.css\?v=(\d+)"')
@@ -65,10 +65,18 @@ def test_footer_links_and_icons_exist():
         assert (ROOT / href.strip("/") / "index.html").exists()
 
 
-def test_homepage_has_the_same_socials_top_and_bottom():
+def test_homepage_has_the_same_socials_top_and_bottom_in_the_same_order():
     home = (ROOT / HOME).read_text()
-    for _, _, href in SOCIALS:
-        assert home.count(f'<a href="{href}"') == 2, href
+    lists = re.findall(r'<ul class="socials">(.*?)</ul>', home, re.S)
+    assert len(lists) == 2
+    for icons in lists:
+        assert re.findall(r'<a href="([^"]+)"', icons) == [href for _, _, href in SOCIALS]
+
+
+def test_every_page_loads_the_link_popups_once():
+    tag = f'<script type="module" src="{PREVIEWS_SRC}"></script>'
+    pages = [*live_pages(), (HOME, (ROOT / HOME).read_text())]
+    assert [n for n, text in pages if text.count(tag) != 1 or text.count("previews.js") != 1] == []
 
 
 def test_nothing_links_to_removed_pages():
