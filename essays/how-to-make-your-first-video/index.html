@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
-  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
   <main class="wrap">
@@ -31,10 +31,13 @@
       <p>Alright those are the 3 steps to making your first video. If you came here looking for technical advice, I'm sorry to say that there's none here. It's not like I don't have it, it's just that you don't need it right now. The technical stuff can come after you start, just focus on actually doing that.</p>
       <p>After you posted your first video, come back to this document and <a href="mailto:henry@launchpointhq.com">click this link</a>. It's a link to get in touch. Now I'm gonna be honest, I'm only looking to get on call with people that are willing to actually pay to work with me, but if you want your first video to be reviewed, you can shoot me a DM and I'll look at it for free.</p>
     </div>
-    <div class="cross">
-      <p class="section-label">Newsletter</p>
-      <a class="button" href="https://henrybpan.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack →</a>
-    </div>
+    <form class="signup" action="https://henrybpan.substack.com/subscribe" method="get" target="_blank">
+      <label for="signup-email">Get new essays by email</label>
+      <div class="signup-row">
+        <input type="email" id="signup-email" name="email" placeholder="Your email" required autocomplete="email">
+        <button class="button" type="submit">Subscribe</button>
+      </div>
+    </form>
     <footer class="site-foot">
       <nav aria-label="Pages">
         <a href="/">Home</a>

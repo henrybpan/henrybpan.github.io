@@ -80,6 +80,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .prose blockquote cite { display: block; margin-top: 0.5em; font-style: normal; font-size: var(--small); }
 .prose sup, .fn-ref { font-size: 0.7em; line-height: 0; vertical-align: super; color: var(--rust); }
 .prose sup a, .prose .fn-ref { color: var(--rust); text-decoration: none; }
+.prose figure { margin: 1.8em 0; }
+.prose figure img { display: block; height: auto; margin: 0 auto; }
+.prose figcaption { margin-top: 0.6rem; color: var(--mut); font-size: var(--small); line-height: 1.35; }
+.footnotes li p { display: inline; }
 .footnotes { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--mut); font-size: var(--small); }
 .footnotes ol { padding-left: 1.3em; }
 .footnotes li { margin-bottom: 0.4em; }
@@ -138,6 +142,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .field textarea { min-height: 8rem; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus, .search:focus { outline: 0; border-color: var(--ink); }
 ::placeholder { color: var(--mut); opacity: 1; }
+
+/* ---- Email signup (SIGNUP in scripts/dashboard_lib.py) ---- */
+.signup { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+.signup label { display: block; margin-bottom: 0.7rem; color: var(--mut); }
+.signup-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.signup input { flex: 1 1 14rem; min-width: 0; padding: 0.65rem 0.75rem; border: 1px solid var(--rule); border-radius: 0; background: transparent; font-size: 1.125rem; line-height: 1.4; }
+.signup input:focus { outline: 0; border-color: var(--ink); }
+.list + .signup, .lede + .signup { border-top: 0; padding-top: 0; }
+.lede + .signup { margin-top: 0; }
 
 /* ---- Boxes ---- */
 .box { border: 1px solid var(--rule); padding: 1.4rem; }

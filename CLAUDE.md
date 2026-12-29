@@ -23,7 +23,8 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - `call/index.html` — "Book a call" from the homepage. Embeds four Cal.com calendars: two calls, each by card (Stripe, $100 / $300) or by Venmo/Zelle/wire (`-direct`, $97 / $297, Henry confirms by hand once paid). Prices live in Cal.com and are repeated on this page. The repo is public: never put a free call's Cal link in it (a test checks the pages).
 - `community/index.html` — Two rooms (free Bible study + paid content review). `noindex` — hidden until deliverable is defined.
 - `projects/index.html` — Projects. The family tree entry must stay without links or names (it is private).
-- `writings/index.html`, `essays/index.html` — the same essay list, with and without an intro. Add new essays to both.
+- `writings/index.html`, `essays/index.html` — the same essay list, with and without an intro. New essays come from Substack (see below); a hand-written one must be added to both.
+- `newsletter/index.html` — email signup page. `subscribe/` redirects to it. Never store subscriber emails in this repo (it is public); Substack holds the list.
 - `about/` — archived; redirects to the homepage's "About me" (`/#about`). Original kept in `_archive/`.
 - `contact/`, `affiliates/` — removed; redirect to `/` and `/ugc-deals/`. People email `henry@launchpointhq.com` (envelope icon).
 - `ugc-deals/index.html` — UGC Deals: Launchpoint brand deals, the only affiliate page.
@@ -67,6 +68,15 @@ The site is a collection of standalone HTML files. Every live page except the ho
 - Logo: the HP monogram with a cross, the site's `--paper` `#e8eaf0` on its `--ink` `#16211d`, with rounded corners on the letters and the tile. Vector files are in `/assets/logo/`. `/favicon.png` (root) is a copy of `/assets/logo/hp-tile.png`; every page links it as `/favicon.png?v=6`. Bump that number on every page and in `scripts/dashboard_lib.py` when it changes.
 - Open Graph + Twitter Card meta tags live only on `index.html`; preview image is `/preview.jpg` (a 1200x630 screenshot of the desktop cover; retake it if the cover changes); canonical URL is `https://henrybpan.com/`.
 - New page: copy the `<head>` and shell from `writings/index.html`, footer included. For photos beside the text, see the `<style>` in `now/index.html` (photos in `/assets/now/`, 1200px wide).
+
+## Essays from Substack
+
+Henry publishes on Substack; `.github/workflows/sync-essays.yml` runs `scripts/sync_essays.py` every hour, which writes `essays/<slug>/index.html` in our design and adds a row to `/writings` and `/essays`. Every Substack post becomes an essay here.
+
+- Pages with the "synced from Substack" comment follow edits made on Substack: change the text there, not here. Pages without it (the first six) are never touched by the sync.
+- `scripts/substack.py` turns Substack's HTML into ours (only tags in `KEEP` get through; embeds become links). Tests: `tests/test_sync_essays.py`.
+- Run by hand: `python3 scripts/sync_essays.py`. Deleting a post on Substack does not delete it here. GitHub pauses hourly jobs after 60 days without a commit.
+- The signup box is `SIGNUP` in `scripts/dashboard_lib.py`; after a change run `python3 scripts/sync_footer.py`. It opens Substack's page with the email filled in.
 
 ## Accountability dashboard
 

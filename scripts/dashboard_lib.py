@@ -61,8 +61,10 @@ def build_dates(devotionals, feed, last_essay):
     }
 
 
-SITE_CSS_HREF = "/assets/site.css?v=4"
+SITE_CSS_HREF = "/assets/site.css?v=5"
 PREVIEWS_SRC = "/assets/previews.js?v=2"  # link popups; index.html has its own tag
+
+SUBSTACK = "https://henrybpan.substack.com"
 
 # The footer on every page. After changing it, run: python3 scripts/sync_footer.py
 # The homepage has its own copy of these links; keep the two the same.
@@ -80,7 +82,7 @@ SOCIALS = (  # icon id in /assets/icons.svg, label, link
     ("instagram", "Instagram", "https://www.instagram.com/henrybpan"),
     ("youtube", "YouTube", "https://www.youtube.com/@henrybpan"),
     ("x", "X", "https://x.com/henrybpan"),
-    ("substack", "Substack", "https://henrybpan.substack.com/"),
+    ("substack", "Substack", f"{SUBSTACK}/"),
     ("linkedin", "LinkedIn", "https://www.linkedin.com/in/henrybpan/"),
     ("tiktok", "TikTok", "https://www.tiktok.com/@henrybpan"),
     ("email", "Email", f"mailto:{EMAIL}"),
@@ -107,20 +109,31 @@ def _footer():
 
 
 FOOTER = _footer()
+
+# The email signup box. Substack holds the list: this opens its page with the
+# email filled in. After changing it, run: python3 scripts/sync_footer.py
+SIGNUP = f"""    <form class="signup" action="{SUBSTACK}/subscribe" method="get" target="_blank">
+      <label for="signup-email">Get new essays by email</label>
+      <div class="signup-row">
+        <input type="email" id="signup-email" name="email" placeholder="Your email" required autocomplete="email">
+        <button class="button" type="submit">Subscribe</button>
+      </div>
+    </form>"""
 FONT_HREF = (
     "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@"
     "0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
 )
 
 
-def _shell(title, inner):
+def _shell(title, inner, back=("/", "back home"), description=None):
+    about = f'  <meta name="description" content="{html.escape(description)}">\n' if description else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" href="/favicon.png?v=6">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title}</title>
+{about}  <title>{title}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{FONT_HREF}">
@@ -128,13 +141,30 @@ def _shell(title, inner):
 </head>
 <body>
   <main class="wrap">
-    <a class="home-link" href="/">← back home</a>
+    <a class="home-link" href="{back[0]}">← {back[1]}</a>
 {inner}
 {FOOTER}
   </main>
 </body>
 </html>
 """
+
+
+def render_essay_page(post, body_html, marker):
+    """An essay from Substack (scripts/sync_essays.py), in the site's own design."""
+    title = html.escape(post["title"])
+    date = f'{post["date"]:%b} {post["date"].day}, {post["date"].year}'
+    inner = f"""    {marker}
+    <h1 class="title">{title}</h1>
+    <div class="meta">
+      <span>{date}</span>
+      <a href="{html.escape(post["url"])}" target="_blank" rel="noopener noreferrer">Read on Substack ↗</a>
+    </div>
+    <div class="prose">
+{body_html}
+    </div>
+{SIGNUP}"""
+    return _shell(f"{title} — Henry Pan", inner, ("/writings/", "writings"), post["description"] or None)
 
 
 def render_devotional_page(title, date, body_html):

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
-  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body>
   <main class="wrap">
@@ -28,10 +28,13 @@
       <p>This is not to say that this is all what girl friendships are good for. I can say I owe a great deal of my emotional maturity and perspective to my homegirls. For someone like me, who is ambitious and quite blunt and brash, my girl friends provide a much needed emotional complement.</p>
       <p>With girls, the expectation is just different. We aren’t in this to make it out together, I don’t expect that of them and they don’t expect that of me. It’s an amazing way to fulfill social interaction outside of the grind without having to possibly sacrifice it.</p>
     </div>
-    <div class="cross">
-      <p class="section-label">Newsletter</p>
-      <a class="button" href="https://henrybpan.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack →</a>
-    </div>
+    <form class="signup" action="https://henrybpan.substack.com/subscribe" method="get" target="_blank">
+      <label for="signup-email">Get new essays by email</label>
+      <div class="signup-row">
+        <input type="email" id="signup-email" name="email" placeholder="Your email" required autocomplete="email">
+        <button class="button" type="submit">Subscribe</button>
+      </div>
+    </form>
     <footer class="site-foot">
       <nav aria-label="Pages">
         <a href="/">Home</a>
