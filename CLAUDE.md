@@ -71,11 +71,11 @@ The site is a collection of standalone HTML files. Every live page except the ho
 
 ## Essays from Substack
 
-Henry publishes on Substack; `.github/workflows/sync-essays.yml` runs `scripts/sync_essays.py` every hour, which writes `essays/<slug>/index.html` in our design and adds a row to `/writings` and `/essays`. Every Substack post becomes an essay here.
+Henry publishes on Substack, then `scripts/publish_essays.sh` is run on Henry's computer: it runs `scripts/sync_essays.py`, commits and pushes. (Not a GitHub Action: Substack answers GitHub's servers with 403.) The sync writes `essays/<slug>/index.html` in our design and adds a row to `/writings` and `/essays`. Every Substack post becomes an essay here.
 
 - Pages with the "synced from Substack" comment follow edits made on Substack: change the text there, not here. Pages without it (the first six) are never touched by the sync.
 - `scripts/substack.py` turns Substack's HTML into ours (only tags in `KEEP` get through; embeds become links). Tests: `tests/test_sync_essays.py`.
-- Run by hand: `python3 scripts/sync_essays.py`. Deleting a post on Substack does not delete it here. GitHub pauses hourly jobs after 60 days without a commit.
+- To only write the files, without publishing: `python3 scripts/sync_essays.py`. Deleting a post on Substack does not delete it here.
 - The signup box is `SIGNUP` in `scripts/dashboard_lib.py`; after a change run `python3 scripts/sync_footer.py`. It opens Substack's page with the email filled in.
 
 ## Accountability dashboard
