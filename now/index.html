@@ -16,6 +16,8 @@
     figure img { display: block; width: 100%; height: auto; }
     figcaption { margin-top: 0.6rem; color: var(--mut); font-size: var(--small); line-height: 1.35; text-wrap: pretty; }
     .prose > figure + h2 { margin-top: 0; }
+    /* Vision board: the full width of the text column on phones and narrow screens. */
+    .prose > figure.full { float: none; clear: both; max-width: none; width: 100%; margin: 2.6rem 0 0; }
     .prose p + figure { margin-top: 2.2rem; }
     .prose .dashes { padding-left: 0; }
     /* Wide screens: the photos hang in their own column, right of the text. */
@@ -24,6 +26,8 @@
       .prose { max-width: 39rem; }
       .prose > figure { float: right; clear: right; width: 24rem; margin: 0 -29rem 2.2rem 0; }
       .prose > p + figure + h2 { margin-top: 1.6em; }
+      /* Vision board: beside the goals, in the free column to the right of the text. */
+      .prose > figure.full { float: right; clear: right; width: 28rem; margin: 0 -29rem 2.2rem 1rem; }
     }
   </style>
 </head>
@@ -81,6 +85,10 @@
         <li>Start prioritizing my sleep</li>
         <li>Get a girlfriend</li>
       </ol>
+
+      <figure class="full">
+        <a href="/assets/now/vision-board.jpg" target="_blank" rel="noopener noreferrer"><img src="/assets/now/vision-board.jpg" width="1600" height="900" loading="lazy" alt="My 2027 vision board: a shirtless mirror photo, a watch, an Instagram profile showing 100K followers, a street fit, a stack of books, a Kanye West still, a man reading, the words 2027!, a Chi Rho symbol, a city-night window view, the name 潘镜仁, an Apple Be different ad, a painted icon, and the list of goals, over a Caspar David Friedrich painting"></a>
+      </figure>
     </div>
     <footer class="site-foot">
       <nav aria-label="Pages">
